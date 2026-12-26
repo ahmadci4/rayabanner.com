@@ -1,609 +1,199 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RAYA BANNER — Pusat Percetakan & Digital Printing</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --primary: #0B3C96;
-      --accent: #FF7A00;
-      --text: #111827;
-      --muted: #6B7280;
-      --bg: #FFFFFF;
-      --border: #1F2937;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      overflow-x: hidden;
-    }
-
-    /* ================= 1. HERO SECTION ================= */
-    .hero {
-      width: 100%;
-      position: relative;
-      background-color: var(--primary);
-      overflow: hidden;
-    }
-
-    .hero img {
-      width: 100%;
-      height: auto;
-      display: block;
-      object-fit: cover;
-      /* Tinggi fallback jika gambar belum diupload */
-      min-height: 260px;
-    }
-
-    /* ================= 2. TENTANG KAMI ================= */
-    .about-section {
-      max-width: 820px;
-      margin: 0 auto;
-      padding: 64px 24px 72px;
-      text-align: center;
-    }
-
-    .about-section h2 {
-      font-size: clamp(28px, 4vw, 38px);
-      font-weight: 800;
-      color: #000000;
-      margin-bottom: 24px;
-      letter-spacing: -0.02em;
-    }
-
-    .about-section p {
-      font-size: clamp(15px, 2vw, 18px);
-      font-weight: 600;
-      color: #111827;
-      line-height: 1.75;
-    }
-
-    /* ================= 3. GALLERY / KATALOG SLIDER ================= */
-    .gallery-wrapper {
-      max-width: 1200px;
-      margin: 0 auto 64px;
-      padding: 56px 24px 48px;
-      background: #FFFFFF;
-      border-radius: 36px;
-      box-shadow: 0 -2px 24px rgba(0, 0, 0, 0.04);
-      text-align: center;
-    }
-
-    .gallery-label {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-
-    .gallery-title {
-      font-size: clamp(26px, 4vw, 36px);
-      font-weight: 700;
-      color: #111827;
-      letter-spacing: -0.02em;
-      margin-bottom: 10px;
-    }
-
-    .gallery-subtitle {
-      font-size: 14px;
-      color: var(--muted);
-      max-width: 420px;
-      margin: 0 auto 32px;
-      line-height: 1.5;
-    }
-
-    /* Filter Pills */
-    .filter-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 40px;
-    }
-
-    .filter-pill {
-      appearance: none;
-      border: 1px solid #374151;
-      background: #FFFFFF;
-      color: #111827;
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 500;
-      padding: 8px 18px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .filter-pill:hover {
-      background: #F3F4F6;
-    }
-
-    .filter-pill.active {
-      background: #0F172A;
-      color: #FFFFFF;
-      border-color: #0F172A;
-      font-weight: 600;
-    }
-
-    .filter-pill.view-more {
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    /* Perspective Carousel */
-    .carousel-stage {
-      position: relative;
-      width: 100%;
-      height: 360px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      margin-bottom: 28px;
-      user-select: none;
-    }
-
-    .slide-card {
-      position: absolute;
-      border-radius: 22px;
-      overflow: hidden;
-      cursor: pointer;
-      background: #E5E7EB;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.14);
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-                  opacity 0.45s ease,
-                  width 0.45s ease,
-                  height 0.45s ease,
-                  filter 0.45s ease;
-    }
-
-    .slide-card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .slide-caption {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      padding: 20px 16px 14px;
-      background: linear-gradient(transparent, rgba(0, 0, 0, 0.72));
-      color: #FFFFFF;
-      text-align: left;
-      opacity: 0;
-      transition: opacity 0.3s ease;
-    }
-
-    .slide-card.pos-0 .slide-caption {
-      opacity: 1;
-    }
-
-    .slide-caption .cat {
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #FDBA74;
-      font-weight: 700;
-    }
-
-    .slide-caption .name {
-      font-size: 15px;
-      font-weight: 700;
-    }
-
-    /* Posisi 5 kartu (tengah = pos-0) */
-    .slide-card.pos-0 {
-      width: 340px;
-      height: 330px;
-      transform: translateX(0) scale(1);
-      z-index: 5;
-      opacity: 1;
-    }
-
-    .slide-card.pos--1 {
-      width: 260px;
-      height: 270px;
-      transform: translateX(-250px) scale(0.95);
-      z-index: 4;
-      opacity: 0.92;
-    }
-
-    .slide-card.pos-1 {
-      width: 260px;
-      height: 270px;
-      transform: translateX(250px) scale(0.95);
-      z-index: 4;
-      opacity: 0.92;
-    }
-
-    .slide-card.pos--2 {
-      width: 210px;
-      height: 220px;
-      transform: translateX(-440px) scale(0.9);
-      z-index: 2;
-      opacity: 0.7;
-      filter: blur(1px);
-    }
-
-    .slide-card.pos-2 {
-      width: 210px;
-      height: 220px;
-      transform: translateX(440px) scale(0.9);
-      z-index: 2;
-      opacity: 0.7;
-      filter: blur(1px);
-    }
-
-    .slide-card.hidden {
-      opacity: 0;
-      pointer-events: none;
-      transform: translateX(0) scale(0.6);
-      z-index: 1;
-    }
-
-    /* Circular Arrows */
-    .carousel-nav {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-    }
-
-    .nav-btn {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      border: 1px solid #1F2937;
-      background: #FFFFFF;
-      color: #111827;
-      font-size: 16px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .nav-btn:hover {
-      background: #0F172A;
-      color: #FFFFFF;
-    }
-
-    /* ================= LIGHTBOX MODAL ================= */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.82);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 999;
-      backdrop-filter: blur(4px);
-    }
-
-    .modal-overlay.open {
-      display: flex;
-    }
-
-    .modal-box {
-      background: #FFFFFF;
-      border-radius: 20px;
-      max-width: 780px;
-      width: 100%;
-      overflow: hidden;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
-      animation: modalIn 0.25s ease;
-    }
-
-    @keyframes modalIn {
-      from { transform: scale(0.92); opacity: 0; }
-      to { transform: scale(1); opacity: 1; }
-    }
-
-    .modal-img-wrap {
-      background: #0F172A;
-      max-height: 60vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-    }
-
-    .modal-img-wrap img {
-      max-width: 100%;
-      max-height: 60vh;
-      object-fit: contain;
-      display: block;
-    }
-
-    .modal-close {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: none;
-      background: rgba(255, 255, 255, 0.9);
-      color: #111827;
-      font-size: 20px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .modal-body {
-      padding: 20px 24px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .modal-info .m-cat {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--primary);
-      letter-spacing: 0.08em;
-    }
-
-    .modal-info h3 {
-      font-size: 20px;
-      font-weight: 800;
-      color: #111827;
-    }
-
-    .btn-order {
-      background: var(--accent);
-      color: #FFFFFF;
-      border: none;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 700;
-      padding: 12px 24px;
-      border-radius: 999px;
-      cursor: pointer;
-      text-decoration: none;
-      transition: background 0.2s ease;
-    }
-
-    .btn-order:hover {
-      background: #E06900;
-    }
-
-    /* Mobile Responsive */
-    @media (max-width: 768px) {
-      .carousel-stage {
-        height: 290px;
-      }
-      .slide-card.pos-0 {
-        width: 240px;
-        height: 260px;
-      }
-      .slide-card.pos--1 {
-        width: 180px;
-        height: 200px;
-        transform: translateX(-160px) scale(0.92);
-      }
-      .slide-card.pos-1 {
-        width: 180px;
-        height: 200px;
-        transform: translateX(160px) scale(0.92);
-      }
-      .slide-card.pos--2,
-      .slide-card.pos-2 {
-        opacity: 0;
-        pointer-events: none;
-      }
-    }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RAYA BANNER — Percetakan, Desain & Layanan Digital</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
 
-  <!-- ================= 1. HERO SECTION ================= -->
-  <header class="hero">
-    <!-- Upload banner utama Anda ke folder images/ dengan nama hero-banner.jpg -->
-    <img src="images/hero-banner.jpg" alt="RAYA BANNER - Pusat Percetakan & Digital Printing" />
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="nav-brand">RAYA <span>BANNER</span></div>
+    <nav class="nav-links">
+      <a href="#hero">Beranda</a>
+      <a href="#layanan">Layanan</a>
+      <a href="#keunggulan">Detail</a>
+      <a href="https://wa.me/6281234567890?text=Halo%20RAYA%20BANNER,%20saya%20ingin%20konsultasi" target="_blank" class="btn-nav">Konsultasi WA</a>
+    </nav>
   </header>
 
-  <!-- ================= 2. TENTANG KAMI ================= -->
-  <section class="about-section">
-    <h2>Tentang Kami</h2>
-    <p>
-      RAYA BANNER adalah pusat percetakan dan digital printing terpercaya di Kecamatan Bayan, Kabupaten Lombok Utara.
-      Kami melayani cetak spanduk, baliho, banner promosi, X-Banner, Roll-Up Banner, stiker, brosur, hingga kartu nama
-      dengan hasil tajam, bahan berkualitas, pengerjaan cepat, dan harga bersahabat untuk mendukung usaha, acara, serta instansi Anda.
-    </p>
-  </section>
-
-  <!-- ================= 3. GALLERY / SLIDER ================= -->
-  <section class="gallery-wrapper">
-    <div class="gallery-label">KATALOG DESAIN</div>
-    <h2 class="gallery-title">Galeri Karya Kami</h2>
-    <p class="gallery-subtitle">
-      Pilih kategori lalu geser contoh desain. Klik gambar di tengah untuk memperbesar dan memesan jenis banner ini.
-    </p>
-
-    <!-- Baris Tombol Filter -->
-    <div class="filter-row" id="filterRow">
-      <button class="filter-pill active" data-cat="Semua">Semua</button>
-      <button class="filter-pill" data-cat="Spanduk Jualan">Spanduk Jualan</button>
-      <button class="filter-pill" data-cat="Spanduk Pemilu">Spanduk Pemilu</button>
-      <button class="filter-pill" data-cat="Spanduk Acara">Spanduk Acara</button>
-      <button class="filter-pill" data-cat="Stand Banner">Stand Banner</button>
-      <button class="filter-pill" data-cat="Baliho">Baliho</button>
-      <button class="filter-pill" data-cat="Banner Toko">Banner Toko</button>
-      <button class="filter-pill view-more" id="btnViewMore">Lihat Semua →</button>
-    </div>
-
-    <!-- Stage Carousel -->
-    <div class="carousel-stage" id="carouselStage"></div>
-
-    <!-- Tombol Navigasi Panah -->
-    <div class="carousel-nav">
-      <button class="nav-btn" id="prevBtn" aria-label="Sebelumnya">&#8592;</button>
-      <button class="nav-btn" id="nextBtn" aria-label="Berikutnya">&#8594;</button>
-    </div>
-  </section>
-
-  <!-- ================= MODAL PREVIEW BESAR ================= -->
-  <div class="modal-overlay" id="modalOverlay">
-    <div class="modal-box">
-      <div class="modal-img-wrap">
-        <button class="modal-close" id="modalClose">&times;</button>
-        <img id="modalImg" src="" alt="Preview Desain" />
-      </div>
-      <div class="modal-body">
-        <div class="modal-info">
-          <div class="m-cat" id="modalCat">Kategori</div>
-          <h3 id="modalTitle">Judul Desain</h3>
+  <!-- SECTION 1: HERO INTERAKTIF -->
+  <section id="hero" class="hero-section theme-blue">
+    <div class="hero-bg-text" id="heroBgText">RAYA</div>
+    
+    <div class="hero-content">
+      <div class="hero-left">
+        <span class="hero-badge">Percetakan & Solusi Digital</span>
+        <h1 class="hero-title" id="heroTitle">Cetak Berkualitas<br>untuk Bisnis Anda</h1>
+        <p class="hero-subtitle" id="heroSubtitle">Spanduk, Baliho, Stand Banner, hingga Web App modern dalam satu tempat.</p>
+        <div class="hero-actions">
+          <a href="#layanan" class="btn-primary">Lihat Layanan</a>
+          <a href="https://wa.me/6281234567890" target="_blank" class="btn-ghost">Pesan Sekarang</a>
         </div>
-        <a href="#pilih-jenis" class="btn-order" id="modalOrderBtn">Pilih Jenis Banner Ini →</a>
+      </div>
+
+      <div class="hero-center">
+        <!-- Ganti src dengan gambar produk transparan PNG Anda di folder images/ -->
+        <div class="hero-visual-card" id="heroVisualCard">
+          <img src="images/hero-banner.png" alt="RAYA BANNER Showcase" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="img-fallback">
+            <span>RAYA BANNER</span>
+            <small>Letakkan gambar di images/hero-banner.png</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <p class="hero-desc">
+          Kami membantu UMKM, instansi, dan acara di Lombok Utara dan sekitarnya tampil profesional lewat cetak presisi tinggi dan layanan digital terpercaya.
+        </p>
       </div>
     </div>
-  </div>
 
-  <script>
-    // Data contoh desain — tinggal ganti/upload file di folder images/
-    const designs = [
-      { title: "Spanduk Ayam Bakar & Penyet", cat: "Spanduk Jualan", img: "images/spanduk-1.jpg" },
-      { title: "Festival Musik Pemuda 2026", cat: "Spanduk Acara", img: "images/spanduk-2.jpg" },
-      { title: "Turnamen Futsal Cup 2026", cat: "Spanduk Acara", img: "images/spanduk-3.jpg" },
-      { title: "Grand Opening Toko Sepatu", cat: "Banner Toko", img: "images/spanduk-4.jpg" },
-      { title: "Marhaban Ya Ramadhan", cat: "Baliho", img: "images/spanduk-5.jpg" },
-      { title: "Bengkel Motor & Cuci Steam", cat: "Spanduk Jualan", img: "images/spanduk-6.jpg" },
-      { title: "PPDB SMK 2026/2027", cat: "Baliho", img: "images/spanduk-7.jpg" },
-      { title: "Stand Banner Promosi", cat: "Stand Banner", img: "images/spanduk-8.jpg" },
-      { title: "Spanduk Pemilu / Kampanye", cat: "Spanduk Pemilu", img: "images/spanduk-9.jpg" },
-      { title: "Kopi Teras Senja & Bistro", cat: "Banner Toko", img: "images/spanduk-10.jpg" }
-    ];
+    <!-- Pemilih Tema/Produk (Swatch di bawah seperti di video) -->
+    <div class="hero-swatches">
+      <button class="swatch active" data-theme="theme-blue" data-bgtext="RAYA" data-title="Cetak Berkualitas<br>untuk Bisnis Anda" data-sub="Spanduk, Baliho, Stand Banner, hingga Web App modern dalam satu tempat." title="Spanduk & Baliho"></button>
+      <button class="swatch" data-theme="theme-coral" data-bgtext="PROMO" data-title="Stand & X-Banner<br>Menarik Perhatian" data-sub="Solusi display portabel untuk event, pameran, dan promosi toko Anda." title="Stand Banner"></button>
+      <button class="swatch" data-theme="theme-sage" data-bgtext="STIKER" data-title="Stiker & Label<br>Kemasan Rapi" data-sub="Cetak stiker vinyl, chromo, dan cutting presisi untuk branding produk." title="Stiker & Label"></button>
+      <button class="swatch" data-theme="theme-violet" data-bgtext="DIGITAL" data-title="Web App &<br>Layanan Digital" data-sub="Pembuatan website, aplikasi kasir, desain grafis, NPWP, NIB & proposal." title="Web & Digital"></button>
+    </div>
+  </section>
 
-    let activeCategory = "Semua";
-    let filtered = [...designs];
-    let currentIndex = 2; // Mulai dari kartu tengah
+  <!-- SECTION 2: 4-COLUMN EXPANDING ACCORDION SHOWCASE -->
+  <section id="layanan" class="accordion-section">
+    <div class="accordion-container">
+      
+      <!-- Panel 1 -->
+      <div class="acc-panel active" style="--panel-bg: #7A95B0;">
+        <div class="acc-bg-word">SPANDUK</div>
+        <div class="acc-media">
+          <img src="images/spanduk.jpg" alt="Spanduk & Baliho" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="acc-fallback">Spanduk & Baliho</div>
+        </div>
+        <div class="acc-info">
+          <span class="acc-price">Mulai Rp25.000/m</span>
+          <h2>Spanduk & Baliho</h2>
+          <p>Bahan Flexi China, Korea, hingga Jerman dengan hasil cetak tajam & tahan cuaca.</p>
+          <a href="https://wa.me/6281234567890?text=Halo,%20saya%20mau%20pesan%20Spanduk/Baliho" target="_blank" class="btn-acc">Pesan Sekarang</a>
+        </div>
+      </div>
 
-    const stage = document.getElementById("carouselStage");
-    const filterRow = document.getElementById("filterRow");
-    const prevBtn = document.getElementById("prevBtn");
-    const nextBtn = document.getElementById("nextBtn");
+      <!-- Panel 2 -->
+      <div class="acc-panel" style="--panel-bg: #E5A09A;">
+        <div class="acc-bg-word">BANNER</div>
+        <div class="acc-media">
+          <img src="images/stand-banner.jpg" alt="Roll Up & X-Banner" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="acc-fallback">Stand Banner</div>
+        </div>
+        <div class="acc-info">
+          <span class="acc-price">Mulai Rp85.000</span>
+          <h2>Roll Up & X-Banner</h2>
+          <p>Praktis, ringan, dan kokoh. Cocok untuk promosi di depan toko, kafe, atau event.</p>
+          <a href="https://wa.me/6281234567890?text=Halo,%20saya%20mau%20pesan%20Stand%20Banner" target="_blank" class="btn-acc">Pesan Sekarang</a>
+        </div>
+      </div>
 
-    // Modal
-    const modalOverlay = document.getElementById("modalOverlay");
-    const modalImg = document.getElementById("modalImg");
-    const modalCat = document.getElementById("modalCat");
-    const modalTitle = document.getElementById("modalTitle");
-    const modalClose = document.getElementById("modalClose");
+      <!-- Panel 3 -->
+      <div class="acc-panel" style="--panel-bg: #A7B3A5;">
+        <div class="acc-bg-word">STIKER</div>
+        <div class="acc-media">
+          <img src="images/stiker.jpg" alt="Stiker & Label" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="acc-fallback">Stiker & Label</div>
+        </div>
+        <div class="acc-info">
+          <span class="acc-price">Mulai Rp15.000/A3+</span>
+          <h2>Stiker & Label</h2>
+          <p>Cetak stiker kemasan anti air, label botol, dan cutting sesuai bentuk logo Anda.</p>
+          <a href="https://wa.me/6281234567890?text=Halo,%20saya%20mau%20pesan%20Stiker" target="_blank" class="btn-acc">Pesan Sekarang</a>
+        </div>
+      </div>
 
-    function renderCarousel() {
-      stage.innerHTML = "";
-      const total = filtered.length;
-      if (total === 0) return;
+      <!-- Panel 4 -->
+      <div class="acc-panel" style="--panel-bg: #A69EC4;">
+        <div class="acc-bg-word">DIGITAL</div>
+        <div class="acc-media">
+          <img src="images/webapp.jpg" alt="Web App & Digital" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="acc-fallback">Web App & Digital</div>
+        </div>
+        <div class="acc-info">
+          <span class="acc-price">Custom Harga</span>
+          <h2>Web App & Digital</h2>
+          <p>Website bisnis, aplikasi kasir (POS), desain grafis, serta bantuan NPWP, NIB & proposal.</p>
+          <a href="https://wa.me/6281234567890?text=Halo,%20saya%20mau%20konsultasi%20Web%20App" target="_blank" class="btn-acc">Konsultasi</a>
+        </div>
+      </div>
 
-      filtered.forEach((item, idx) => {
-        // Hitung offset melingkar relatif terhadap currentIndex
-        let diff = idx - currentIndex;
-        if (diff > total / 2) diff -= total;
-        if (diff < -total / 2) diff += total;
+    </div>
+  </section>
 
-        let posClass = "hidden";
-        if (diff === 0) posClass = "pos-0";
-        else if (diff === -1) posClass = "pos--1";
-        else if (diff === 1) posClass = "pos-1";
-        else if (diff === -2) posClass = "pos--2";
-        else if (diff === 2) posClass = "pos-2";
+  <!-- SECTION 3: ALTERNATING ZIG-ZAG DETAIL & KEUNGGULAN -->
+  <section id="keunggulan" class="features-section">
+    
+    <!-- Row 1: Teks Kiri, Gambar Kanan -->
+    <div class="feature-row reveal">
+      <div class="feature-text">
+        <span class="feature-icon">✦</span>
+        <h3>Desain Grafis<br>Eksklusif</h3>
+        <p>Belum punya file desain? Tim kami siap merancang spanduk, logo, menu kafe, stempel digital, hingga materi promosi yang rapi dan siap cetak.</p>
+      </div>
+      <div class="feature-image">
+        <img src="images/desain.jpg" alt="Desain Grafis" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="feat-fallback">Workshop Desain Grafis</div>
+      </div>
+    </div>
 
-        const card = document.createElement("div");
-        card.className = `slide-card ${posClass}`;
-        card.innerHTML = `
-          <img src="${item.img}" alt="${item.title}" />
-          <div class="slide-caption">
-            <div class="cat">${item.cat}</div>
-            <div class="name">${item.title}</div>
-          </div>
-        `;
+    <!-- Row 2: Gambar Kiri, Teks Kanan -->
+    <div class="feature-row reverse reveal">
+      <div class="feature-text">
+        <span class="feature-icon">◈</span>
+        <h3>Bantuan NPWP<br>& NIB Usaha</h3>
+        <p>Lengkapi legalitas usaha Anda dengan mudah tanpa ribet. Kami bantu proses pendaftaran NPWP dan NIB (Nomor Induk Berusaha) secara cepat dan terarah.</p>
+      </div>
+      <div class="feature-image">
+        <img src="images/npwp.jpg" alt="Layanan NPWP & NIB" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="feat-fallback">Layanan Legalitas Usaha</div>
+      </div>
+    </div>
 
-        card.addEventListener("click", () => {
-          if (diff === 0) {
-            openModal(item);
-          } else {
-            currentIndex = idx;
-            renderCarousel();
-          }
-        });
+    <!-- Row 3: Teks Kiri, Gambar Kanan -->
+    <div class="feature-row reveal">
+      <div class="feature-text">
+        <span class="feature-icon">▤</span>
+        <h3>Penyusunan<br>Proposal Bisnis</h3>
+        <p>Butuh proposal kegiatan, pengajuan dana desa, atau profil usaha yang meyakinkan? Kami bantu menyusun layout, struktur, hingga cetak jilid profesional.</p>
+      </div>
+      <div class="feature-image">
+        <img src="images/proposal.jpg" alt="Proposal Bisnis" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="feat-fallback">Dokumen & Proposal</div>
+      </div>
+    </div>
 
-        stage.appendChild(card);
-      });
-    }
+    <!-- Row 4: Gambar Kiri, Teks Kanan -->
+    <div class="feature-row reverse reveal">
+      <div class="feature-text">
+        <span class="feature-icon">●</span>
+        <h3>Tentang<br>RAYA BANNER</h3>
+        <p>Berbasis di Bayan, Lombok Utara, RAYA BANNER hadir sebagai mitra kreatif satu atap—menggabungkan kualitas cetak fisik dengan efisiensi solusi digital.</p>
+        <a href="https://wa.me/6281234567890" target="_blank" class="btn-dark">Hubungi Kami</a>
+      </div>
+      <div class="feature-image">
+        <img src="images/kualitas.jpg" alt="RAYA BANNER Workshop" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="feat-fallback">RAYA BANNER Studio</div>
+      </div>
+    </div>
 
-    function openModal(item) {
-      modalImg.src = item.img;
-      modalCat.textContent = item.cat;
-      modalTitle.textContent = item.title;
-      modalOverlay.classList.add("open");
-    }
+  </section>
 
-    function closeModal() {
-      modalOverlay.classList.remove("open");
-    }
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-brand">RAYA <span>BANNER</span></div>
+    <p>&copy; 2026 RAYA BANNER — Kecamatan Bayan, Lombok Utara. All rights reserved.</p>
+  </footer>
 
-    // Event Filter Pills
-    filterRow.addEventListener("click", (e) => {
-      const btn = e.target.closest(".filter-pill");
-      if (!btn || btn.id === "btnViewMore") return;
-
-      document.querySelectorAll(".filter-pill").forEach(p => p.classList.remove("active"));
-      btn.classList.add("active");
-
-      activeCategory = btn.dataset.cat;
-      filtered = activeCategory === "Semua"
-        ? [...designs]
-        : designs.filter(d => d.cat === activeCategory);
-
-      currentIndex = Math.floor(filtered.length / 2);
-      renderCarousel();
-    });
-
-    // Navigasi Panah
-    prevBtn.addEventListener("click", () => {
-      currentIndex = (currentIndex - 1 + filtered.length) % filtered.length;
-      renderCarousel();
-    });
-
-    nextBtn.addEventListener("click", () => {
-      currentIndex = (currentIndex + 1) % filtered.length;
-      renderCarousel();
-    });
-
-    // Tutup Modal
-    modalClose.addEventListener("click", closeModal);
-    modalOverlay.addEventListener("click", (e) => {
-      if (e.target === modalOverlay) closeModal();
-    });
-
-    renderCarousel();
-  </script>
+  <script src="script.js"></script>
 </body>
 </html>
