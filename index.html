@@ -2,197 +2,58 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RAYA BANNER — Percetakan, Desain & Layanan Digital</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>RAYA BANNER — Katalog Kategori Desain</title>
   <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 </head>
 <body>
 
-  <!-- NAVBAR -->
-  <header class="navbar">
-    <div class="nav-brand">RAYA <span>BANNER</span></div>
-    <nav class="nav-links">
-      <a href="#hero">Beranda</a>
-      <a href="#layanan">Layanan</a>
-      <a href="#keunggulan">Detail</a>
-      <a href="https://wa.me/6281234567890?text=Halo%20RAYA%20BANNER,%20saya%20ingin%20konsultasi" target="_blank" class="btn-nav">Konsultasi WA</a>
-    </nav>
-  </header>
+  <!-- Watermark Background -->
+  <div class="bg-watermark">
+    <span>RAYA</span>
+    <span>BANNER</span>
+  </div>
 
-  <!-- SECTION 1: HERO INTERAKTIF -->
-  <section id="hero" class="hero-section theme-blue">
-    <div class="hero-bg-text" id="heroBgText">RAYA</div>
-    
-    <div class="hero-content">
-      <div class="hero-left">
-        <span class="hero-badge">Percetakan & Solusi Digital</span>
-        <h1 class="hero-title" id="heroTitle">Cetak Berkualitas<br>untuk Bisnis Anda</h1>
-        <p class="hero-subtitle" id="heroSubtitle">Spanduk, Baliho, Stand Banner, hingga Web App modern dalam satu tempat.</p>
-        <div class="hero-actions">
-          <a href="#layanan" class="btn-primary">Lihat Layanan</a>
-          <a href="https://wa.me/6281234567890" target="_blank" class="btn-ghost">Pesan Sekarang</a>
-        </div>
-      </div>
+  <!-- VIEW 1: DAFTAR KATEGORI DESAIN -->
+  <main id="viewCategories" class="view active">
+    <header class="page-header">
+      <h1>Kategori desain</h1>
+      <p>Sesuaikan Dengan Kebutuhanmu</p>
+    </header>
 
-      <div class="hero-center">
-        <!-- Ganti src dengan gambar produk transparan PNG Anda di folder images/ -->
-        <div class="hero-visual-card" id="heroVisualCard">
-          <img src="images/hero-banner.png" alt="RAYA BANNER Showcase" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-          <div class="img-fallback">
-            <span>RAYA BANNER</span>
-            <small>Letakkan gambar di images/hero-banner.png</small>
-          </div>
-        </div>
-      </div>
+    <section class="category-list" id="categoryList">
+      <!-- Item kategori di-render otomatis oleh script.js -->
+    </section>
 
-      <div class="hero-right">
-        <p class="hero-desc">
-          Kami membantu UMKM, instansi, dan acara di Lombok Utara dan sekitarnya tampil profesional lewat cetak presisi tinggi dan layanan digital terpercaya.
-        </p>
-      </div>
+    <footer class="bottom-cta">
+      <p>TEKAN UNTUK MELIHAT DESAIN<br>MASING-MASING KATEGORI</p>
+    </footer>
+  </main>
+
+  <!-- VIEW 2: GALERI CONTOH DESAIN PER KATEGORI -->
+  <main id="viewGallery" class="view">
+    <header class="gallery-header">
+      <button id="btnBack" class="btn-back" aria-label="Kembali">&#8592; Kembali</button>
+      <h1 id="galleryTitle">Spanduk Acara</h1>
+      <p>Tekan untuk memperbesar</p>
+    </header>
+
+    <section class="gallery-list" id="galleryList">
+      <!-- Contoh desain di-render otomatis oleh script.js -->
+    </section>
+  </main>
+
+  <!-- MODAL LIGHTBOX (MEMPERBESAR GAMBAR) -->
+  <div id="lightbox" class="lightbox">
+    <button id="closeLightbox" class="btn-close">&times;</button>
+    <div class="lightbox-content">
+      <img id="lightboxImg" src="" alt="Preview Desain">
+      <div id="lightboxCaption" class="lightbox-caption"></div>
+      <a id="btnOrderWA" href="#" target="_blank" class="btn-wa">Pesan Desain Ini via WhatsApp</a>
     </div>
-
-    <!-- Pemilih Tema/Produk (Swatch di bawah seperti di video) -->
-    <div class="hero-swatches">
-      <button class="swatch active" data-theme="theme-blue" data-bgtext="RAYA" data-title="Cetak Berkualitas<br>untuk Bisnis Anda" data-sub="Spanduk, Baliho, Stand Banner, hingga Web App modern dalam satu tempat." title="Spanduk & Baliho"></button>
-      <button class="swatch" data-theme="theme-coral" data-bgtext="PROMO" data-title="Stand & X-Banner<br>Menarik Perhatian" data-sub="Solusi display portabel untuk event, pameran, dan promosi toko Anda." title="Stand Banner"></button>
-      <button class="swatch" data-theme="theme-sage" data-bgtext="STIKER" data-title="Stiker & Label<br>Kemasan Rapi" data-sub="Cetak stiker vinyl, chromo, dan cutting presisi untuk branding produk." title="Stiker & Label"></button>
-      <button class="swatch" data-theme="theme-violet" data-bgtext="DIGITAL" data-title="Web App &<br>Layanan Digital" data-sub="Pembuatan website, aplikasi kasir, desain grafis, NPWP, NIB & proposal." title="Web & Digital"></button>
-    </div>
-  </section>
-
-  <!-- SECTION 2: 4-COLUMN EXPANDING ACCORDION SHOWCASE -->
-  <section id="layanan" class="accordion-section">
-    <div class="accordion-container">
-      
-      <!-- Panel 1 -->
-      <div class="acc-panel active" style="--panel-bg: #7A95B0;">
-        <div class="acc-bg-word">SPANDUK</div>
-        <div class="acc-media">
-          <img src="images/spanduk.jpg" alt="Spanduk & Baliho" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-          <div class="acc-fallback">Spanduk & Baliho</div>
-        </div>
-        <div class="acc-info">
-          <span class="acc-price">Mulai Rp25.000/m</span>
-          <h2>Spanduk & Baliho</h2>
-          <p>Bahan Flexi China, Korea, hingga Jerman dengan hasil cetak tajam & tahan cuaca.</p>
-          <a href="https://wa.me/6281234567890?text=Halo,%20saya%20mau%20pesan%20Spanduk/Baliho" target="_blank" class="btn-acc">Pesan Sekarang</a>
-        </div>
-      </div>
-
-      <!-- Panel 2 -->
-      <div class="acc-panel" style="--panel-bg: #E5A09A;">
-        <div class="acc-bg-word">BANNER</div>
-        <div class="acc-media">
-          <img src="images/stand-banner.jpg" alt="Roll Up & X-Banner" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-          <div class="acc-fallback">Stand Banner</div>
-        </div>
-        <div class="acc-info">
-          <span class="acc-price">Mulai Rp85.000</span>
-          <h2>Roll Up & X-Banner</h2>
-          <p>Praktis, ringan, dan kokoh. Cocok untuk promosi di depan toko, kafe, atau event.</p>
-          <a href="https://wa.me/6281234567890?text=Halo,%20saya%20mau%20pesan%20Stand%20Banner" target="_blank" class="btn-acc">Pesan Sekarang</a>
-        </div>
-      </div>
-
-      <!-- Panel 3 -->
-      <div class="acc-panel" style="--panel-bg: #A7B3A5;">
-        <div class="acc-bg-word">STIKER</div>
-        <div class="acc-media">
-          <img src="images/stiker.jpg" alt="Stiker & Label" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-          <div class="acc-fallback">Stiker & Label</div>
-        </div>
-        <div class="acc-info">
-          <span class="acc-price">Mulai Rp15.000/A3+</span>
-          <h2>Stiker & Label</h2>
-          <p>Cetak stiker kemasan anti air, label botol, dan cutting sesuai bentuk logo Anda.</p>
-          <a href="https://wa.me/6281234567890?text=Halo,%20saya%20mau%20pesan%20Stiker" target="_blank" class="btn-acc">Pesan Sekarang</a>
-        </div>
-      </div>
-
-      <!-- Panel 4 -->
-      <div class="acc-panel" style="--panel-bg: #A69EC4;">
-        <div class="acc-bg-word">DIGITAL</div>
-        <div class="acc-media">
-          <img src="images/webapp.jpg" alt="Web App & Digital" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-          <div class="acc-fallback">Web App & Digital</div>
-        </div>
-        <div class="acc-info">
-          <span class="acc-price">Custom Harga</span>
-          <h2>Web App & Digital</h2>
-          <p>Website bisnis, aplikasi kasir (POS), desain grafis, serta bantuan NPWP, NIB & proposal.</p>
-          <a href="https://wa.me/6281234567890?text=Halo,%20saya%20mau%20konsultasi%20Web%20App" target="_blank" class="btn-acc">Konsultasi</a>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- SECTION 3: ALTERNATING ZIG-ZAG DETAIL & KEUNGGULAN -->
-  <section id="keunggulan" class="features-section">
-    
-    <!-- Row 1: Teks Kiri, Gambar Kanan -->
-    <div class="feature-row reveal">
-      <div class="feature-text">
-        <span class="feature-icon">✦</span>
-        <h3>Desain Grafis<br>Eksklusif</h3>
-        <p>Belum punya file desain? Tim kami siap merancang spanduk, logo, menu kafe, stempel digital, hingga materi promosi yang rapi dan siap cetak.</p>
-      </div>
-      <div class="feature-image">
-        <img src="images/desain.jpg" alt="Desain Grafis" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-        <div class="feat-fallback">Workshop Desain Grafis</div>
-      </div>
-    </div>
-
-    <!-- Row 2: Gambar Kiri, Teks Kanan -->
-    <div class="feature-row reverse reveal">
-      <div class="feature-text">
-        <span class="feature-icon">◈</span>
-        <h3>Bantuan NPWP<br>& NIB Usaha</h3>
-        <p>Lengkapi legalitas usaha Anda dengan mudah tanpa ribet. Kami bantu proses pendaftaran NPWP dan NIB (Nomor Induk Berusaha) secara cepat dan terarah.</p>
-      </div>
-      <div class="feature-image">
-        <img src="images/npwp.jpg" alt="Layanan NPWP & NIB" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-        <div class="feat-fallback">Layanan Legalitas Usaha</div>
-      </div>
-    </div>
-
-    <!-- Row 3: Teks Kiri, Gambar Kanan -->
-    <div class="feature-row reveal">
-      <div class="feature-text">
-        <span class="feature-icon">▤</span>
-        <h3>Penyusunan<br>Proposal Bisnis</h3>
-        <p>Butuh proposal kegiatan, pengajuan dana desa, atau profil usaha yang meyakinkan? Kami bantu menyusun layout, struktur, hingga cetak jilid profesional.</p>
-      </div>
-      <div class="feature-image">
-        <img src="images/proposal.jpg" alt="Proposal Bisnis" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-        <div class="feat-fallback">Dokumen & Proposal</div>
-      </div>
-    </div>
-
-    <!-- Row 4: Gambar Kiri, Teks Kanan -->
-    <div class="feature-row reverse reveal">
-      <div class="feature-text">
-        <span class="feature-icon">●</span>
-        <h3>Tentang<br>RAYA BANNER</h3>
-        <p>Berbasis di Bayan, Lombok Utara, RAYA BANNER hadir sebagai mitra kreatif satu atap—menggabungkan kualitas cetak fisik dengan efisiensi solusi digital.</p>
-        <a href="https://wa.me/6281234567890" target="_blank" class="btn-dark">Hubungi Kami</a>
-      </div>
-      <div class="feature-image">
-        <img src="images/kualitas.jpg" alt="RAYA BANNER Workshop" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-        <div class="feat-fallback">RAYA BANNER Studio</div>
-      </div>
-    </div>
-
-  </section>
-
-  <!-- FOOTER -->
-  <footer class="footer">
-    <div class="footer-brand">RAYA <span>BANNER</span></div>
-    <p>&copy; 2026 RAYA BANNER — Kecamatan Bayan, Lombok Utara. All rights reserved.</p>
-  </footer>
+  </div>
 
   <script src="script.js"></script>
 </body>
