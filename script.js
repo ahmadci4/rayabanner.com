@@ -369,3 +369,86 @@ function sendToWhatsApp(event) {
 
 selectCategory(CATEGORIES[0]);
 updateCalcFields();
+// 6. MODE DISPLAY / VIDEO OTOMATIS UNTUK LAYAR STUDIO
+let isDisplayPlaying = false;
+let displayScrollTimer = null;
+let displayPauseTimer = null;
+let galleryAutoTimer = null;
+
+function toggleDisplayMode() {
+  const btn = document.getElementById("btnDisplayMode");
+  const icon = document.getElementById("displayModeIcon");
+  const text = document.getElementById("displayModeText");
+
+  if (!isDisplayPlaying) {
+    isDisplayPlaying = true;
+    btn.classList.add("playing");
+    icon.textContent = "❚❚";
+    text.textContent = "Stop";
+
+    // Masuk fullscreen (jika didukung browser)
+    if (document.documentElement.requestFullscreen) {
+      document.documentElement.requestFullscreen().catch(() => {});
+    }
+
+    // Geser otomatis galeri layanan setiap 3.5 detik
+    galleryAutoTimer = setInterval(() => {
+      if (activeSlides.length > 1) {
+        activeIndex = (activeIndex + 1) % activeSlides.length;
+        updateCoverflowPositions();
+      }
+    }, 3500);
+
+    // Mulai auto-scroll mulus dari atas
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    setTimeout(startAutoScrollLoop, 1200);
+  } else {
+    stopDisplayMode();
+  }
+}
+
+function startAutoScrollLoop() {
+  if (!isDisplayPlaying) return;
+  clearInterval(displayScrollTimer);
+
+  displayScrollTimer = setInterval(() => {
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    if (window.scrollY >= maxScroll - 2) {
+      // Sampai paling bawah: jeda 4 detik lalu ulang dari atas
+      clearInterval(displayScrollTimer);
+      displayPauseTimer = setTimeout(() => {
+        if (!isDisplayPlaying) return;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        setTimeout(startAutoScrollLoop, 2000);
+      }, 4000);
+    } else {
+      window.scrollBy(0, 1); // kecepatan scroll: 1 = pelan & mulus, 2 = lebih cepat
+    }
+  }, 18);
+}
+
+function stopDisplayMode() {
+  isDisplayPlaying = false;
+  clearInterval(displayScrollTimer);
+  clearTimeout(displayPauseTimer);
+  clearInterval(galleryAutoTimer);
+
+  const btn = document.getElementById("btnDisplayMode");
+  const icon = document.getElementById("displayModeIcon");
+  const text = document.getElementById("displayModeText");
+  if (btn) btn.classList.remove("playing");
+  if (icon) icon.textContent = "▶";
+  if (text) text.textContent = "Play Display";
+
+  if (document.fullscreenElement && document.exitFullscreen) {
+    document.exitFullscreen().catch(() => {});
+  }
+}
+
+// Otomatis berhenti kalau user keluar fullscreen pakai tombol ESC
+document.addEventListener("fullscreenchange", () => {
+  if (!document.fullscreenElement && isDisplayPlaying) {
+    stopDisplayMode();
+  }
+});
+
