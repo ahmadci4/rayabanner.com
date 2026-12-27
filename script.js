@@ -28,14 +28,47 @@ const observer = new IntersectionObserver((entries) => {
 }, { threshold: 0.14 });
 document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 
-// 3. KATEGORI LAYANAN & AUTO-SCAN FILE ex-[kategori]1.jpg s/d 20.jpg
+// 3. DAFTAR GAMBAR ASLI DI FOLDER images/ (Sesuai Screenshot Anda)
+const ALL_EXISTING_IMAGES = [
+  { title: "Spanduk Acara", src: "images/acara.jpg", service: "spanduk" },
+  { title: "Baliho", src: "images/baliho.jpg", service: "baliho" },
+  { title: "Spanduk Hari Besar", src: "images/haribesar.jpg", service: "spanduk" },
+  { title: "Lainnya", src: "images/lainnya.jpg", service: "stand-banner" },
+  { title: "Spanduk Pemilu", src: "images/pemilu.jpg", service: "baliho" },
+  { title: "Spanduk", src: "images/spanduk.jpg", service: "spanduk" },
+  { title: "Stand Banner", src: "images/stand-banner.jpg", service: "stand-banner" },
+  { title: "Studio RAYA BANNER", src: "images/studio.jpg", service: "spanduk" },
+  { title: "Spanduk UMKM", src: "images/umkm.jpg", service: "spanduk" },
+  { title: "Pembuatan Website", src: "images/web-app.jpg", service: "web-app" }
+];
+
 const CATEGORIES = [
-  { id: "spanduk", label: "Spanduk", prefix: "ex-spanduk", baseImg: "images/spanduk.jpg", service: "spanduk" },
-  { id: "baliho", label: "Baliho", prefix: "ex-baliho", baseImg: "images/baliho.jpg", service: "baliho" },
-  { id: "stand-banner", label: "Stand Banner", prefix: "ex-standbanner", baseImg: "images/stand-banner.jpg", service: "stand-banner" },
-  { id: "web-app", label: "Pembuatan Website", prefix: "ex-website", baseImg: "images/web-app.jpg", service: "web-app" },
-  { id: "npwp", label: "NPWP / NIB", prefix: "ex-npwp", baseImg: "images/npwp-nib.jpg", service: "npwp" },
-  { id: "proposal", label: "Proposal", prefix: "ex-proposal", baseImg: "images/proposal.jpg", service: "proposal" }
+  { id: "semua", label: "Semua", prefix: null, baseImgs: ALL_EXISTING_IMAGES, service: "spanduk" },
+  { id: "spanduk", label: "Spanduk", prefix: "ex-spanduk", baseImgs: [
+    { title: "Spanduk", src: "images/spanduk.jpg", service: "spanduk" },
+    { title: "Spanduk Acara", src: "images/acara.jpg", service: "spanduk" },
+    { title: "Spanduk UMKM", src: "images/umkm.jpg", service: "spanduk" },
+    { title: "Spanduk Hari Besar", src: "images/haribesar.jpg", service: "spanduk" },
+    { title: "Spanduk Pemilu", src: "images/pemilu.jpg", service: "spanduk" }
+  ], service: "spanduk" },
+  { id: "baliho", label: "Baliho", prefix: "ex-baliho", baseImgs: [
+    { title: "Baliho", src: "images/baliho.jpg", service: "baliho" },
+    { title: "Baliho Pemilu", src: "images/pemilu.jpg", service: "baliho" },
+    { title: "Baliho Acara", src: "images/acara.jpg", service: "baliho" }
+  ], service: "baliho" },
+  { id: "stand-banner", label: "Stand Banner", prefix: "ex-standbanner", baseImgs: [
+    { title: "Stand Banner", src: "images/stand-banner.jpg", service: "stand-banner" },
+    { title: "Lainnya", src: "images/lainnya.jpg", service: "stand-banner" }
+  ], service: "stand-banner" },
+  { id: "web-app", label: "Pembuatan Website", prefix: "ex-website", baseImgs: [
+    { title: "Pembuatan Website", src: "images/web-app.jpg", service: "web-app" }
+  ], service: "web-app" },
+  { id: "npwp", label: "NPWP / NIB", prefix: "ex-npwp", baseImgs: [
+    { title: "Layanan NPWP / NIB", src: "images/studio.jpg", service: "npwp" }
+  ], service: "npwp" },
+  { id: "proposal", label: "Proposal", prefix: "ex-proposal", baseImgs: [
+    { title: "Pembuatan Proposal", src: "images/studio.jpg", service: "proposal" }
+  ], service: "proposal" }
 ];
 
 const categoryPills = document.getElementById("categoryPills");
@@ -59,22 +92,14 @@ function checkImageExists(url) {
 }
 
 async function loadCategorySlides(cat) {
-  const found = [];
-  // Gambar utama kategori selalu tampil
-  if (await checkImageExists(cat.baseImg)) {
-    found.push({ title: `${cat.label} — Utama`, src: cat.baseImg });
-  }
-  // Otomatis cari ex-[prefix]1.jpg s/d ex-[prefix]20.jpg tanpa edit kode!
-  for (let i = 1; i <= 20; i++) {
-    const path = `images/${cat.prefix}${i}.jpg`;
-    const exists = await checkImageExists(path);
-    if (exists) {
-      found.push({ title: `${cat.label} #${i}`, src: path });
+  const found = [...cat.baseImgs];
+  if (cat.prefix) {
+    for (let i = 1; i <= 20; i++) {
+      const path = `images/${cat.prefix}${i}.jpg`;
+      if (await checkImageExists(path)) {
+        found.push({ title: `${cat.label} #${i}`, src: path, service: cat.service });
+      }
     }
-  }
-  // Fallback jika file belum ada sama sekali
-  if (found.length === 0) {
-    found.push({ title: `${cat.label}`, src: "images/studio.jpg" });
   }
   return found;
 }
@@ -94,7 +119,7 @@ async function selectCategory(cat) {
   currentCategory = cat;
   renderPills();
   activeSlides = await loadCategorySlides(cat);
-  activeIndex = 0;
+  activeIndex = Math.min(2, Math.floor(activeSlides.length / 2));
   renderCoverflow();
 }
 
@@ -158,7 +183,7 @@ nextSlideBtn.addEventListener("click", () => {
 
 btnOrderActive.addEventListener("click", () => {
   const currentItem = activeSlides[activeIndex];
-  openOrderModal(currentCategory.service, currentItem ? currentItem.title : currentCategory.label);
+  openOrderModal(currentItem ? currentItem.service : currentCategory.service, currentItem ? currentItem.title : currentCategory.label);
 });
 
 // 4. FULLSCREEN LIGHTBOX
@@ -174,19 +199,12 @@ function openLightbox(item, category) {
   lightboxCaption.textContent = item.title;
   lightbox.classList.add("open");
 }
-
-function closeLightbox() {
-  lightbox.classList.remove("open");
-}
-
-lightbox.addEventListener("click", (e) => {
-  if (e.target === lightbox) closeLightbox();
-});
-
+function closeLightbox() { lightbox.classList.remove("open"); }
+lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
 btnOrderFromLightbox.addEventListener("click", () => {
   if (!lightboxSelection) return;
   closeLightbox();
-  openOrderModal(lightboxSelection.category.service, lightboxSelection.item.title);
+  openOrderModal(lightboxSelection.item.service || lightboxSelection.category.service, lightboxSelection.item.title);
 });
 
 // 5. FORM PEMESANAN MENGAMBANG & KALKULATOR
@@ -219,11 +237,7 @@ const PRICES = {
   webApp: 1000000
 };
 
-function setSize(p, l) {
-  bannerPanjang.value = p;
-  bannerLebar.value = l;
-  calculatePrice();
-}
+function setSize(p, l) { bannerPanjang.value = p; bannerLebar.value = l; calculatePrice(); }
 
 function openOrderModal(serviceId = "spanduk", templateLabel = "") {
   serviceSelect.value = serviceId;
@@ -240,11 +254,7 @@ function openOrderModal(serviceId = "spanduk", templateLabel = "") {
 
 function closeOrderModal() { orderModal.classList.remove("open"); }
 orderModal.addEventListener("click", (e) => { if (e.target === orderModal) closeOrderModal(); });
-
-function clearSelectedTemplate() {
-  selectedTemplateName = "";
-  selectedTemplateBox.style.display = "none";
-}
+function clearSelectedTemplate() { selectedTemplateName = ""; selectedTemplateBox.style.display = "none"; }
 
 function toggleDesignFee() {
   includeDesignFee = !includeDesignFee;
@@ -303,12 +313,10 @@ function calculatePrice() {
     total = PRICES.nib;
     priceNote.textContent = "*Penerbitan Nomor Induk Berusaha (NIB) resmi.";
   } else if (service === "proposal") {
-    total = PRICES.proposal;
     priceNote.textContent = "*Mulai Rp300.000 tergantung kerumitan & ketebalan.";
     totalPriceDisplay.textContent = "Mulai Rp300.000";
     return;
   } else if (service === "web-app") {
-    total = PRICES.webApp;
     priceNote.textContent = "*Mulai Rp1.000.000 tergantung fitur.";
     totalPriceDisplay.textContent = "Mulai Rp1.000.000";
     return;
@@ -327,7 +335,6 @@ function sendToWhatsApp(event) {
   const estTotal = totalPriceDisplay.textContent;
 
   let detailOrder = selectedTemplateName ? `\n- Contoh Desain: ${selectedTemplateName}` : "";
-
   if (serviceValue === "spanduk" || serviceValue === "baliho") {
     detailOrder += `\n- Ukuran: ${bannerPanjang.value}m x ${bannerLebar.value}m\n- Jumlah: ${bannerQty.value} Pcs\n- Jasa Desain: ${includeDesignFee ? "Ya (+Rp15.000)" : "Tidak (Punya file sendiri)"}`;
   } else if (serviceValue === "stand-banner") {
@@ -346,6 +353,5 @@ function sendToWhatsApp(event) {
   window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
 }
 
-// Inisialisasi Awal
 selectCategory(CATEGORIES[0]);
 updateCalcFields();
