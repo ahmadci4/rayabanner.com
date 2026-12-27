@@ -1,5 +1,3 @@
-const WHATSAPP_NUMBER = "6281234567890";
-
 // 1. Hero Theme & Text Switcher
 const heroSection = document.getElementById('hero');
 const heroBgText = document.getElementById('heroBgText');
@@ -23,17 +21,15 @@ swatches.forEach((swatch) => {
   });
 });
 
-// 2. 4-Column Expanding Accordion
+// 2. Accordion Interaction (Menjaga struktur horizontal di desktop & mobile)
 const panels = document.querySelectorAll('.acc-panel');
 panels.forEach((panel) => {
-  panel.addEventListener('mouseenter', () => {
+  const activatePanel = () => {
     panels.forEach((p) => p.classList.remove('active'));
     panel.classList.add('active');
-  });
-  panel.addEventListener('click', () => {
-    panels.forEach((p) => p.classList.remove('active'));
-    panel.classList.add('active');
-  });
+  };
+  panel.addEventListener('mouseenter', activatePanel);
+  panel.addEventListener('click', activatePanel);
 });
 
 // 3. Scroll Reveal
@@ -44,133 +40,138 @@ const observer = new IntersectionObserver(
       if (entry.isIntersecting) entry.target.classList.add('visible');
     });
   },
-  { threshold: 0.18 }
+  { threshold: 0.15 }
 );
 reveals.forEach((el) => observer.observe(el));
 
-// 4. Data Galeri Kategori (muncul hanya saat tombol kategori diklik)
-const CATALOG_DATA = [
-  {
-    id: "acara",
-    title: "Spanduk Acara",
-    items: [
-      { title: "Spanduk Acara 1", src: "images/acara-1.jpg" },
-      { title: "Spanduk Acara 2", src: "images/acara-2.jpg" },
-      { title: "Spanduk Acara 3", src: "images/acara-3.jpg" },
-      { title: "Spanduk Acara 4", src: "images/acara-4.jpg" }
-    ]
-  },
-  {
-    id: "partai",
-    title: "Spanduk Partai",
-    items: [
-      { title: "Spanduk Partai 1", src: "images/partai-1.jpg" },
-      { title: "Spanduk Partai 2", src: "images/partai-2.jpg" },
-      { title: "Spanduk Partai 3", src: "images/partai-3.jpg" },
-      { title: "Spanduk Partai 4", src: "images/partai-4.jpg" }
-    ]
-  },
-  {
-    id: "umkm",
-    title: "Spanduk UMKM",
-    items: [
-      { title: "Spanduk UMKM 1", src: "images/umkm-1.jpg" },
-      { title: "Spanduk UMKM 2", src: "images/umkm-2.jpg" },
-      { title: "Spanduk UMKM 3", src: "images/umkm-3.jpg" },
-      { title: "Spanduk UMKM 4", src: "images/umkm-4.jpg" }
-    ]
-  },
-  {
-    id: "haribesar",
-    title: "Spanduk Hari Besar",
-    items: [
-      { title: "Spanduk Hari Besar 1", src: "images/haribesar-1.jpg" },
-      { title: "Spanduk Hari Besar 2", src: "images/haribesar-2.jpg" },
-      { title: "Spanduk Hari Besar 3", src: "images/haribesar-3.jpg" },
-      { title: "Spanduk Hari Besar 4", src: "images/haribesar-4.jpg" }
-    ]
-  },
-  {
-    id: "lainnya",
-    title: "Dan Lain Lain",
-    items: [
-      { title: "Desain Lainnya 1", src: "images/lainnya-1.jpg" },
-      { title: "Desain Lainnya 2", src: "images/lainnya-2.jpg" },
-      { title: "Desain Lainnya 3", src: "images/lainnya-3.jpg" },
-      { title: "Desain Lainnya 4", src: "images/lainnya-4.jpg" }
-    ]
+// 4. Kalkulator & Form Pemesanan WhatsApp
+const serviceSelect = document.getElementById('serviceSelect');
+const printFields = document.getElementById('printFields');
+const designOptionField = document.getElementById('designOptionField');
+const standFields = document.getElementById('standFields');
+const bannerPanjang = document.getElementById('bannerPanjang');
+const bannerLebar = document.getElementById('bannerLebar');
+const bannerQty = document.getElementById('bannerQty');
+const needDesign = document.getElementById('needDesign');
+const standType = document.getElementById('standType');
+const totalPriceDisplay = document.getElementById('totalPriceDisplay');
+const priceNote = document.getElementById('priceNote');
+
+const PRICES = {
+  meterSpanduk: 35000,
+  desainSpanduk: 15000,
+  npwp: 100000,
+  nib: 300000,
+  proposal: 0, // Kustom / Sesuai kesepakatan
+  webApp: 1000000
+};
+
+function selectServiceForCalc(serviceId) {
+  serviceSelect.value = serviceId;
+  updateCalcFields();
+  document.getElementById('kalkulator').scrollIntoView({ behavior: 'smooth' });
+}
+
+function updateCalcFields() {
+  const service = serviceSelect.value;
+
+  if (service === 'spanduk' || service === 'baliho') {
+    printFields.style.display = 'flex';
+    designOptionField.style.display = 'block';
+    standFields.style.display = 'none';
+    priceNote.textContent = '*Harga: Rp35.000 / m² + Jasa Desain Rp15.000 per spanduk.';
+  } else if (service === 'stand-banner') {
+    printFields.style.display = 'none';
+    designOptionField.style.display = 'none';
+    standFields.style.display = 'block';
+    priceNote.textContent = '*Termasuk tiang/stand portabel & cetak banner.';
+  } else {
+    printFields.style.display = 'none';
+    designOptionField.style.display = 'none';
+    standFields.style.display = 'none';
+
+    if (service === 'npwp') {
+      priceNote.textContent = '*Urus NPWP resmi + cetak menjadi kartu fisik.';
+    } else if (service === 'nib') {
+      priceNote.textContent = '*Penerbitan Nomor Induk Berusaha (NIB) resmi.';
+    } else if (service === 'proposal') {
+      priceNote.textContent = '*Estimasi mulai Rp150.000 (disesuaikan dengan ketebalan & kerumitan).';
+    } else if (service === 'web-app') {
+      priceNote.textContent = '*Estimasi mulai Rp1.000.000 tergantung fitur & tingkat kompleksitas.';
+    }
   }
-];
 
-const drawer = document.getElementById("categoryDrawer");
-const drawerTabs = document.getElementById("drawerTabs");
-const drawerGrid = document.getElementById("drawerGrid");
-const drawerTitle = document.getElementById("drawerTitle");
-
-const lightbox = document.getElementById("lightbox");
-const lightboxImg = document.getElementById("lightboxImg");
-const lightboxCaption = document.getElementById("lightboxCaption");
-const closeLightbox = document.getElementById("closeLightbox");
-const btnOrderWA = document.getElementById("btnOrderWA");
-
-function openCategoryDrawer(categoryId = "acara") {
-  drawer.classList.add("open");
-  renderTabs(categoryId);
-  renderGallery(categoryId);
+  calculatePrice();
 }
 
-function closeCategoryDrawer() {
-  drawer.classList.remove("open");
+function calculatePrice() {
+  const service = serviceSelect.value;
+  let total = 0;
+
+  if (service === 'spanduk' || service === 'baliho') {
+    const p = parseFloat(bannerPanjang.value) || 0;
+    const l = parseFloat(bannerLebar.value) || 0;
+    const qty = parseInt(bannerQty.value) || 1;
+    const luas = p * l;
+    
+    let basePrice = luas * PRICES.meterSpanduk;
+    if (needDesign.checked) {
+      basePrice += PRICES.desainSpanduk;
+    }
+    total = Math.round(basePrice * qty);
+  } else if (service === 'stand-banner') {
+    total = parseInt(standType.value);
+  } else if (service === 'npwp') {
+    total = PRICES.npwp;
+  } else if (service === 'nib') {
+    total = PRICES.nib;
+  } else if (service === 'web-app') {
+    total = PRICES.webApp;
+  } else if (service === 'proposal') {
+    totalPriceDisplay.textContent = 'Hubungi WA (Custom)';
+    return;
+  }
+
+  totalPriceDisplay.textContent = 'Rp' + total.toLocaleString('id-ID');
 }
 
-drawer.addEventListener("click", (e) => {
-  if (e.target === drawer) closeCategoryDrawer();
-});
+function sendToWhatsApp(event) {
+  event.preventDefault();
 
-function renderTabs(activeId) {
-  drawerTabs.innerHTML = "";
-  CATALOG_DATA.forEach((cat) => {
-    const btn = document.createElement("button");
-    btn.className = "tab-btn" + (cat.id === activeId ? " active" : "");
-    btn.textContent = cat.title;
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      renderGallery(cat.id);
-    });
-    drawerTabs.appendChild(btn);
-  });
+  const serviceText = serviceSelect.options[serviceSelect.selectedIndex].text;
+  const serviceValue = serviceSelect.value;
+  const custName = document.getElementById('custName').value.trim();
+  const custPhone = document.getElementById('custPhone').value.trim();
+  const notes = document.getElementById('orderNotes').value.trim();
+  const estTotal = totalPriceDisplay.textContent;
+
+  let detailOrder = '';
+
+  if (serviceValue === 'spanduk' || serviceValue === 'baliho') {
+    const p = bannerPanjang.value;
+    const l = bannerLebar.value;
+    const qty = bannerQty.value;
+    const designNeeded = needDesign.checked ? 'Ya (+ Rp15.000)' : 'Tidak (Sudah ada file)';
+    detailOrder = `\n- Ukuran: ${p}m x ${l}m\n- Jumlah: ${qty} Pcs\n- Jasa Desain: ${designNeeded}`;
+  } else if (serviceValue === 'stand-banner') {
+    const tipe = standType.options[standType.selectedIndex].text;
+    detailOrder = `\n- Tipe: ${tipe}`;
+  }
+
+  const message = `*PESANAN BARU — RAYA BANNER*
+----------------------------------------
+*Nama Pemesan:* ${custName}
+*No. HP / WA:* ${custPhone}
+*Layanan:* ${serviceText}${detailOrder}
+*Catatan:* ${notes ? notes : '-'}
+----------------------------------------
+*Estimasi Total Biaya:* ${estTotal}
+----------------------------------------
+Mohon diproses untuk konsultasi & konfirmasi selanjutnya. Terima kasih!`;
+
+  const waUrl = `https://wa.me/6285956684081?text=${encodeURIComponent(message)}`;
+  window.open(waUrl, '_blank');
 }
 
-function renderGallery(categoryId) {
-  const cat = CATALOG_DATA.find((c) => c.id === categoryId) || CATALOG_DATA[0];
-  drawerTitle.textContent = cat.title;
-  drawerGrid.innerHTML = "";
-
-  cat.items.forEach((item) => {
-    const card = document.createElement("div");
-    card.className = "design-card";
-    card.innerHTML = `
-      <img src="${item.src}" alt="${item.title}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-      <div class="design-fallback" style="display:none;">
-        <span>${item.title}</span>
-        <small>${item.src}</small>
-      </div>
-    `;
-    card.addEventListener("click", () => openLightbox(item, cat.title));
-    drawerGrid.appendChild(card);
-  });
-}
-
-function openLightbox(item, categoryName) {
-  lightboxImg.src = item.src;
-  lightboxCaption.textContent = `${categoryName} — ${item.title}`;
-  const msg = encodeURIComponent(`Halo RAYA BANNER, saya ingin pesan desain "${item.title}" dari kategori ${categoryName}.`);
-  btnOrderWA.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
-  lightbox.classList.add("open");
-}
-
-closeLightbox.addEventListener("click", () => lightbox.classList.remove("open"));
-lightbox.addEventListener("click", (e) => {
-  if (e.target === lightbox) lightbox.classList.remove("open");
-});
+// Inisialisasi awal
+updateCalcFields();
