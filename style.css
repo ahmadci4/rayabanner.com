@@ -38,6 +38,7 @@ body {
   box-shadow: 0 2px 14px rgba(0, 27, 66, 0.08);
   border-bottom: 1px solid #e5e7eb;
 }
+
 .logo-img {
   height: 44px;
   width: auto;
@@ -54,6 +55,15 @@ body {
   gap: 14px;
   overflow-x: auto;
   scrollbar-width: none;
+}
+.nav-links::-webkit-scrollbar { display: none; }
+.nav-links a {
+  text-decoration: none;
+  color: var(--dark-blue);
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: color 0.2s;
 }
 .nav-links a:hover { color: var(--accent-orange); }
 .btn-nav {
@@ -118,7 +128,7 @@ body {
 .swatch[data-theme="theme-violet"] { background: #503d9e; }
 .swatch.active { transform: scale(1.22); border-color: #fff; }
 
-/* 2. LAYANAN — COVERFLOW GALLERY (PERSIS REFERENSI) */
+/* 2. LAYANAN — COVERFLOW GALLERY */
 .gallery-section {
   padding: 84px 4% 72px;
   background: #ffffff;
@@ -179,7 +189,6 @@ body {
 }
 .cf-card.pos-center .cf-card-zoom { opacity: 1; }
 
-/* Posisi Tumpuk 5 Kartu seperti My Visual Diary */
 .cf-card.pos-center  { transform: translate(-50%, -50%) scale(1.06); z-index: 10; opacity: 1; }
 .cf-card.pos-left-1  { transform: translate(-112%, -50%) scale(0.84); z-index: 7; opacity: 0.92; }
 .cf-card.pos-right-1 { transform: translate(12%, -50%) scale(0.84); z-index: 7; opacity: 0.92; }
