@@ -18,12 +18,13 @@
     <nav class="nav-links">
       <a href="#hero">Beranda</a>
       <a href="#layanan">Layanan</a>
-      <a href="#detail-layanan">Detail</a>
+      <a href="#workshop">Workshop</a>
+      <a href="#lokasi">Lokasi</a>
       <button type="button" class="btn-nav" onclick="openOrderModal('spanduk')">Pesan & Hitung</button>
     </nav>
   </header>
 
-  <!-- SECTION 1: HERO INTERAKTIF -->
+  <!-- 1. HERO SECTION -->
   <section id="hero" class="hero-section theme-blue">
     <div class="hero-bg-text" id="heroBgText">RAYA</div>
     
@@ -31,9 +32,9 @@
       <div class="hero-left">
         <span class="hero-badge">Percetakan & Solusi Digital Bayan</span>
         <h1 class="hero-title" id="heroTitle">Cetak Berkualitas<br>untuk Bisnis Anda</h1>
-        <p class="hero-subtitle" id="heroSubtitle">Spanduk, Baliho, Stand Banner, hingga Web App modern dalam satu tempat.</p>
+        <p class="hero-subtitle" id="heroSubtitle">Spanduk, Baliho, Stand Banner, Website, NPWP/NIB hingga Proposal dalam satu tempat.</p>
         <div class="hero-actions">
-          <button type="button" class="btn-primary" onclick="openCategoryDrawer('acara')">Pilih Kategori Desain</button>
+          <a href="#layanan" class="btn-primary">Lihat Layanan</a>
           <button type="button" class="btn-orange" onclick="openOrderModal('spanduk')">Hitung & Pesan</button>
         </div>
       </div>
@@ -56,102 +57,47 @@
     </div>
 
     <div class="hero-swatches">
-      <button class="swatch active" data-theme="theme-blue" data-bgtext="RAYA" data-title="Cetak Berkualitas<br>untuk Bisnis Anda" data-sub="Spanduk, Baliho, Stand Banner, hingga Web App modern dalam satu tempat." title="Spanduk"></button>
+      <button class="swatch active" data-theme="theme-blue" data-bgtext="RAYA" data-title="Cetak Berkualitas<br>untuk Bisnis Anda" data-sub="Spanduk, Baliho, Stand Banner, Website, NPWP/NIB hingga Proposal dalam satu tempat." title="Spanduk"></button>
       <button class="swatch" data-theme="theme-darkblue" data-bgtext="BALIHO" data-title="Baliho Besar<br>Promosi Luas" data-sub="Konstruksi kuat dan hasil cetak tajam untuk promosi outdoor skala besar." title="Baliho"></button>
       <button class="swatch" data-theme="theme-orange" data-bgtext="BANNER" data-title="Stand & X-Banner<br>Praktis & Menarik" data-sub="Solusi display portabel untuk event, pameran, dan promosi toko Anda." title="Stand Banner"></button>
-      <button class="swatch" data-theme="theme-violet" data-bgtext="WEB" data-title="Web App &<br>Sistem Digital" data-sub="Aplikasi kasir, website bisnis, dan solusi digital kustom." title="Web App"></button>
+      <button class="swatch" data-theme="theme-violet" data-bgtext="WEB" data-title="Website &<br>Sistem Digital" data-sub="Aplikasi kasir, website bisnis, dan solusi digital kustom." title="Website"></button>
     </div>
   </section>
 
-  <!-- SECTION 2: ACCORDION SHOWCASE (Horizontal di Desktop & Mobile) -->
-  <section id="layanan" class="accordion-section">
-    <h2 class="section-heading">Layanan Unggulan Kami</h2>
-    <div class="accordion-container">
-      
-      <!-- Spanduk -->
-      <div class="acc-panel active" style="--panel-bg: #0056C6;">
-        <div class="acc-bg-word">SPANDUK</div>
-        <div class="acc-media">
-          <img src="images/spanduk.jpg" alt="Spanduk" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-          <div class="acc-fallback">Spanduk</div>
-        </div>
-        <div class="acc-info">
-          <span class="acc-price">Rp35.000 / m²</span>
-          <h2>Spanduk</h2>
-          <p>Bahan Flexi berkualitas dengan cetak tajam & tahan cuaca.</p>
-          <div class="acc-btns">
-            <button type="button" class="btn-acc" onclick="event.stopPropagation(); openCategoryDrawer('acara')">Lihat Template</button>
-            <button type="button" class="btn-acc-outline" onclick="event.stopPropagation(); openOrderModal('spanduk')">Pesan</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Baliho -->
-      <div class="acc-panel" style="--panel-bg: #003B8E;">
-        <div class="acc-bg-word">BALIHO</div>
-        <div class="acc-media">
-          <img src="images/baliho.jpg" alt="Baliho" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-          <div class="acc-fallback">Baliho</div>
-        </div>
-        <div class="acc-info">
-          <span class="acc-price">Rp35.000 / m²</span>
-          <h2>Baliho</h2>
-          <p>Cetak baliho ukuran besar untuk kampanye & event akbar.</p>
-          <div class="acc-btns">
-            <button type="button" class="btn-acc" onclick="event.stopPropagation(); openCategoryDrawer('pemilu')">Lihat Template</button>
-            <button type="button" class="btn-acc-outline" onclick="event.stopPropagation(); openOrderModal('baliho')">Pesan</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Stand Banner -->
-      <div class="acc-panel" style="--panel-bg: #FF7A00;">
-        <div class="acc-bg-word">STAND</div>
-        <div class="acc-media">
-          <img src="images/stand-banner.jpg" alt="Stand Banner" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-          <div class="acc-fallback">Stand Banner</div>
-        </div>
-        <div class="acc-info">
-          <span class="acc-price">Mulai Rp85.000</span>
-          <h2>Stand Banner</h2>
-          <p>Ringan & praktis untuk promosi di depan toko atau pameran.</p>
-          <div class="acc-btns">
-            <button type="button" class="btn-acc" onclick="event.stopPropagation(); openCategoryDrawer('umkm')">Lihat Template</button>
-            <button type="button" class="btn-acc-outline" onclick="event.stopPropagation(); openOrderModal('stand-banner')">Pesan</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Web App -->
-      <div class="acc-panel" style="--panel-bg: #111827;">
-        <div class="acc-bg-word">WEB APP</div>
-        <div class="acc-media">
-          <img src="images/web-app.jpg" alt="Web App" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-          <div class="acc-fallback">Web App</div>
-        </div>
-        <div class="acc-info">
-          <span class="acc-price">Mulai Rp1.000.000</span>
-          <h2>Web App</h2>
-          <p>Website bisnis & aplikasi kasir kustom sesuai kebutuhan.</p>
-          <div class="acc-btns">
-            <button type="button" class="btn-acc" onclick="event.stopPropagation(); openOrderModal('web-app')">Pesan Sekarang</button>
-          </div>
-        </div>
-      </div>
-
+  <!-- 2. LAYANAN (COVERFLOW GALLERY STYLE) -->
+  <section id="layanan" class="gallery-section">
+    <div class="gallery-header-wrap">
+      <span class="gallery-eyebrow">LAYANAN & KATALOG</span>
+      <h2 class="gallery-heading">Pilih Kategori Layanan</h2>
+      <p class="gallery-sub">Lihat contoh desain atau tekan gambar di tengah untuk memperbesar layar penuh</p>
     </div>
+
+    <!-- Tab Pill Kategori -->
+    <div class="category-pills" id="categoryPills"></div>
+
+    <!-- Coverflow Stage -->
+    <div class="coverflow-wrapper">
+      <div class="coverflow-stage" id="coverflowStage"></div>
+    </div>
+
+    <!-- Tombol Navigasi Panah & Aksi -->
+    <div class="coverflow-controls">
+      <button type="button" class="circle-nav-btn" id="prevSlide" aria-label="Sebelumnya">&#8592;</button>
+      <button type="button" class="btn-order-active" id="btnOrderActive">Pesan Layanan Ini</button>
+      <button type="button" class="circle-nav-btn" id="nextSlide" aria-label="Berikutnya">&#8594;</button>
+    </div>
+
+    <p class="coverflow-counter" id="coverflowCounter">1 / 1</p>
   </section>
 
-  <!-- SECTION 3: ZIG-ZAG DETAIL -->
-  <section id="detail-layanan" class="features-section">
-    
-    <!-- Workshop Desain Grafis (Video) -->
+  <!-- 3. WORKSHOP DESAIN GRAFIS -->
+  <section id="workshop" class="features-section">
     <div class="feature-row reveal">
       <div class="feature-text">
         <span class="feature-icon">✦</span>
         <h3>Workshop<br>Desain Grafis</h3>
-        <p>Belum punya file desain? Tim kami siap merancang desain spanduk, baliho, dan materi promosi yang rapi, menarik, dan siap cetak.</p>
-        <button type="button" class="btn-dark" onclick="openCategoryDrawer('acara')">Pilih Kategori Desain</button>
+        <p>Belum punya file desain? Tim kami siap merancang desain spanduk, baliho, dan materi promosi yang rapi, menarik, dan siap cetak dengan biaya terjangkau.</p>
+        <button type="button" class="btn-dark" onclick="openOrderModal('spanduk')">Konsultasi Desain</button>
       </div>
       <div class="feature-video-container">
         <video class="feature-video" autoplay muted loop playsinline controls>
@@ -160,40 +106,12 @@
       </div>
     </div>
 
-    <!-- NPWP & NIB -->
-    <div class="feature-row reverse reveal">
-      <div class="feature-text">
-        <span class="feature-icon">◈</span>
-        <h3>Bantuan Legalitas<br>NPWP & NIB Usaha</h3>
-        <p>Pendaftaran NPWP (Rp100.000 termasuk cetak kartu fisik) dan penerbitan NIB resmi (Rp300.000) untuk usaha Anda tanpa ribet.</p>
-        <button type="button" class="btn-dark" onclick="openOrderModal('npwp')">Pesan NPWP / NIB</button>
-      </div>
-      <div class="feature-image clickable-card" onclick="openOrderModal('npwp')">
-        <img src="images/npwp-nib.jpg" alt="NPWP & NIB Usaha" onerror="this.onerror=null; this.src='images/studio.jpg';">
-        <div class="click-hint">Tekan untuk memesan</div>
-      </div>
-    </div>
-
-    <!-- Proposal Bisnis -->
-    <div class="feature-row reveal">
-      <div class="feature-text">
-        <span class="feature-icon">▤</span>
-        <h3>Penyusunan<br>Proposal Bisnis</h3>
-        <p>Pembuatan proposal bisnis, profil usaha, atau kegiatan yang tersusun rapi, profesional, dan siap cetak jilid.</p>
-        <button type="button" class="btn-dark" onclick="openOrderModal('proposal')">Pesan Proposal</button>
-      </div>
-      <div class="feature-image clickable-card" onclick="openOrderModal('proposal')">
-        <img src="images/proposal.jpg" alt="Proposal Bisnis" onerror="this.onerror=null; this.src='images/studio.jpg';">
-        <div class="click-hint">Tekan untuk memesan</div>
-      </div>
-    </div>
-
-    <!-- Studio -->
+    <!-- 4. STUDIO -->
     <div class="feature-row reverse reveal">
       <div class="feature-text">
         <span class="feature-icon">●</span>
         <h3>Studio<br>RAYA BANNER</h3>
-        <p>Berbasis di Kecamatan Bayan, Lombok Utara. Mitra cetak fisik & solusi digital satu atap untuk bisnis Anda.</p>
+        <p>Berbasis di Kecamatan Bayan, Lombok Utara. Mitra cetak fisik & solusi digital satu atap yang siap melayani kebutuhan UMKM, sekolah, desa, dan instansi.</p>
         <button type="button" class="btn-dark" onclick="openOrderModal('spanduk')">Buka Form Pemesanan</button>
       </div>
       <div class="feature-image clickable-card" onclick="openOrderModal('spanduk')">
@@ -201,7 +119,60 @@
         <div class="click-hint">Tekan untuk memesan</div>
       </div>
     </div>
+  </section>
 
+  <!-- 5. LOKASI (GOOGLE MAPS) -->
+  <section id="lokasi" class="map-section reveal">
+    <div class="map-header">
+      <span class="gallery-eyebrow">LOKASI KAMI</span>
+      <h2>Kunjungi Workshop RAYA BANNER</h2>
+      <p>Kecamatan Bayan, Kabupaten Lombok Utara, Nusa Tenggara Barat</p>
+    </div>
+    <div class="map-card">
+      <iframe
+        src="https://maps.google.com/maps?q=Bayan,Lombok%20Utara&t=&z=14&ie=UTF8&iwloc=&output=embed"
+        width="100%"
+        height="380"
+        style="border:0;"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Lokasi RAYA BANNER di Google Maps">
+      </iframe>
+      <div class="map-footer">
+        <span>Klik tombol di samping untuk rute langsung ke lokasi kami.</span>
+        <a href="https://maps.app.goo.gl/TN7LhW2WCjj9n3DM8" target="_blank" rel="noopener" class="btn-orange">Buka di Google Maps</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. KENAPA MEMILIH KAMI -->
+  <section id="keunggulan" class="why-section reveal">
+    <div class="why-container">
+      <span class="why-eyebrow">KENAPA MEMILIH KAMI</span>
+      <h2>Baru Hadir, Namun Berpengalaman<br>Lebih dari 5 Tahun</h2>
+      <p class="why-lead">
+        Meskipun <strong>RAYA BANNER</strong> tergolong usaha baru yang hadir di tengah Anda, keahlian kami bukanlah hal baru. Di balik setiap pesanan, ada pengalaman <strong>lebih dari 5 tahun</strong> di bidang desain banner, desain grafis, dan kebutuhan visual digital—sehingga setiap karya yang kami kerjakan selalu rapi, tepat sasaran, dan berstandar profesional.
+      </p>
+
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="why-num">5+ Thn</div>
+          <h3>Pengalaman Desain</h3>
+          <p>Terbiasa menangani berbagai konsep spanduk, baliho, UMKM, acara, hingga kebutuhan digital.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-num">Presisi</div>
+          <h3>Hasil Tajam & Rapi</h3>
+          <p>Komposisi warna, tipografi, dan ukuran cetak diperhitungkan dengan cermat sebelum diproduksi.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-num">1 Atap</div>
+          <h3>Cetak & Digital</h3>
+          <p>Dari spanduk, stand banner, hingga website, NPWP/NIB, dan proposal bisnis dalam satu tempat.</p>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- FOOTER -->
@@ -213,34 +184,15 @@
     <p>&copy; 2026 RAYA BANNER — Kecamatan Bayan, Lombok Utara. All rights reserved.</p>
   </footer>
 
-  <!-- DRAWER KATEGORI DESAIN (Dengan Background Sesuai Kategori) -->
-  <div id="categoryDrawer" class="drawer-overlay">
-    <div class="drawer-panel" id="drawerPanel">
-      <div class="drawer-bg" id="drawerBg"></div>
-      <div class="drawer-content">
-        <div class="drawer-header">
-          <div>
-            <h2 id="drawerTitle">Spanduk Acara</h2>
-            <p>Tekan contoh desain untuk memperbesar & memesan</p>
-          </div>
-          <button type="button" class="drawer-close" onclick="closeCategoryDrawer()">&times;</button>
-        </div>
-
-        <div class="drawer-tabs" id="drawerTabs"></div>
-        <div class="drawer-grid" id="drawerGrid"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- LIGHTBOX PERBESAR CONTOH DESAIN -->
+  <!-- FULLSCREEN LIGHTBOX (Bebas Portrait / Landscape) -->
   <div id="lightbox" class="lightbox">
     <button type="button" class="btn-close" onclick="closeLightbox()">&times;</button>
     <div class="lightbox-content">
-      <img id="lightboxImg" src="" alt="Preview Desain">
-      <div id="lightboxCaption" class="lightbox-caption"></div>
-      <button type="button" class="btn-order-from-lightbox" id="btnOrderFromLightbox">
-        Pesan Desain Ini
-      </button>
+      <img id="lightboxImg" src="" alt="Preview Desain Fullscreen">
+      <div class="lightbox-bar">
+        <span id="lightboxCaption"></span>
+        <button type="button" class="btn-orange" id="btnOrderFromLightbox">Pesan Desain Ini</button>
+      </div>
     </div>
   </div>
 
@@ -261,51 +213,55 @@
           <select id="serviceSelect" required onchange="updateCalcFields()">
             <option value="spanduk">Spanduk (Rp35.000 / m²)</option>
             <option value="baliho">Baliho (Rp35.000 / m²)</option>
-            <option value="stand-banner">Stand & X-Banner (Mulai Rp85.000)</option>
-            <option value="npwp">NPWP + Cetak Kartu (Rp100.000)</option>
-            <option value="nib">NIB - Nomor Induk Berusaha (Rp300.000)</option>
-            <option value="proposal">Penyusunan Proposal Bisnis</option>
-            <option value="web-app">Web App / Website Bisnis (Mulai Rp1.000.000)</option>
+            <option value="stand-banner">Stand Banner (Rp120.000)</option>
+            <option value="web-app">Pembuatan Website / Web App (Mulai Rp1.000.000)</option>
+            <option value="npwp">Pembuatan NPWP + Cetak Kartu (Rp100.000)</option>
+            <option value="nib">Pembuatan NIB (Rp300.000)</option>
+            <option value="proposal">Pembuatan Proposal (Mulai Rp300.000)</option>
           </select>
         </div>
 
-        <!-- Template terpilih (jika datang dari lightbox) -->
         <div id="selectedTemplateBox" class="selected-template-box" style="display: none;">
-          <span id="selectedTemplateLabel">Template: -</span>
+          <span id="selectedTemplateLabel">Contoh Desain: -</span>
           <button type="button" onclick="clearSelectedTemplate()">Hapus</button>
         </div>
 
-        <!-- Ukuran Spanduk / Baliho -->
-        <div id="printFields" class="form-row">
-          <div class="form-group col">
-            <label for="bannerPanjang">Panjang (m)</label>
-            <input type="number" id="bannerPanjang" min="0.1" step="0.1" value="3" oninput="calculatePrice()">
+        <!-- Ukuran Cepat + Manual untuk Spanduk & Baliho -->
+        <div id="printFields">
+          <div class="quick-sizes">
+            <span class="qs-label">Ukuran Cepat:</span>
+            <button type="button" class="qs-btn" onclick="setSize(3, 1)">3×1 m</button>
+            <button type="button" class="qs-btn" onclick="setSize(2, 1)">2×1 m</button>
+            <button type="button" class="qs-btn" onclick="setSize(1, 1)">1×1 m</button>
+            <button type="button" class="qs-btn" onclick="setSize(4, 1)">4×1 m</button>
           </div>
-          <div class="form-group col">
-            <label for="bannerLebar">Lebar (m)</label>
-            <input type="number" id="bannerLebar" min="0.1" step="0.1" value="1" oninput="calculatePrice()">
+          <div class="form-row">
+            <div class="form-group col">
+              <label for="bannerPanjang">Panjang (m)</label>
+              <input type="number" id="bannerPanjang" min="0.1" step="0.1" value="3" oninput="calculatePrice()">
+            </div>
+            <div class="form-group col">
+              <label for="bannerLebar">Lebar (m)</label>
+              <input type="number" id="bannerLebar" min="0.1" step="0.1" value="1" oninput="calculatePrice()">
+            </div>
+            <div class="form-group col">
+              <label for="bannerQty">Jumlah</label>
+              <input type="number" id="bannerQty" min="1" value="1" oninput="calculatePrice()">
+            </div>
           </div>
-          <div class="form-group col">
-            <label for="bannerQty">Jumlah</label>
-            <input type="number" id="bannerQty" min="1" value="1" oninput="calculatePrice()">
-          </div>
+        </div>
+
+        <!-- Jumlah untuk Stand Banner -->
+        <div id="standQtyField" class="form-group" style="display: none;">
+          <label for="standQty">Jumlah Stand Banner (Rp120.000 / unit)</label>
+          <input type="number" id="standQty" min="1" value="1" oninput="calculatePrice()">
         </div>
 
         <!-- Tombol Khusus Tambah Jasa Desain (Terpisah) -->
-        <div id="designToggleWrap" class="design-toggle-wrap">
+        <div id="designToggleWrap">
           <button type="button" id="btnToggleDesign" class="btn-toggle-design" onclick="toggleDesignFee()">
             <span id="toggleDesignText">+ Tambah Jasa Desain (Belum punya desain) — Rp15.000</span>
           </button>
-        </div>
-
-        <!-- Tipe Stand Banner -->
-        <div id="standFields" class="form-group" style="display: none;">
-          <label for="standType">Tipe Stand Banner</label>
-          <select id="standType" onchange="calculatePrice()">
-            <option value="85000">X-Banner Standar (Rp85.000)</option>
-            <option value="120000">X-Banner Premium (Rp120.000)</option>
-            <option value="250000">Roll Up Banner Aluminium (Rp250.000)</option>
-          </select>
         </div>
 
         <div class="form-row">
