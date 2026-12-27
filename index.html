@@ -60,7 +60,7 @@
     </div>
   </section>
 
-  <!-- 2. LAYANAN (PERSIS GAYA COVERFLOW "MY VISUAL DIARY") -->
+  <!-- 2. LAYANAN (COVERFLOW GALLERY) -->
   <section id="layanan" class="gallery-section">
     <div class="gallery-header-wrap">
       <span class="gallery-eyebrow">GALLERY & LAYANAN</span>
@@ -68,15 +68,12 @@
       <p class="gallery-sub">Pilih kategori layanan atau geser kartu di bawah. Tekan gambar di tengah untuk memperbesar.</p>
     </div>
 
-    <!-- Tab Pill Kategori -->
     <div class="category-pills" id="categoryPills"></div>
 
-    <!-- Coverflow Stage -->
     <div class="coverflow-wrapper">
       <div class="coverflow-stage" id="coverflowStage"></div>
     </div>
 
-    <!-- Tombol Panah Bulat & Pesan -->
     <div class="coverflow-controls">
       <button type="button" class="circle-nav-btn" id="prevSlide" aria-label="Sebelumnya">&#8592;</button>
       <button type="button" class="circle-nav-btn" id="nextSlide" aria-label="Berikutnya">&#8594;</button>
@@ -88,7 +85,7 @@
     <p class="coverflow-counter" id="coverflowCounter">1 / 1</p>
   </section>
 
-  <!-- 3. WORKSHOP DESAIN GRAFIS -->
+  <!-- 3. WORKSHOP DESAIN GRAFIS (Tanpa controls agar autoplay mulus) -->
   <section id="workshop" class="features-section">
     <div class="feature-row reveal">
       <div class="feature-text">
@@ -182,7 +179,7 @@
     <p>&copy; 2026 RAYA BANNER — Kecamatan Bayan, Lombok Utara. All rights reserved.</p>
   </footer>
 
-  <!-- FULLSCREEN LIGHTBOX (Bebas Portrait / Landscape) -->
+  <!-- FULLSCREEN LIGHTBOX -->
   <div id="lightbox" class="lightbox">
     <button type="button" class="btn-close" onclick="closeLightbox()">&times;</button>
     <div class="lightbox-content">
@@ -222,7 +219,61 @@
         <div id="selectedTemplateBox" class="selected-template-box" style="display: none;">
           <span id="selectedTemplateLabel">Contoh Desain: -</span>
           <button type="button" onclick="clearSelectedTemplate()">Hapus</button>
-        </div>       
+        </div>
+
+        <div id="printFields">
+          <div class="quick-sizes">
+            <span class="qs-label">Ukuran Cepat:</span>
+            <button type="button" class="qs-btn" onclick="setSize(3, 'm', 1, 'm')">3×1 m</button>
+            <button type="button" class="qs-btn" onclick="setSize(2, 'm', 1, 'm')">2×1 m</button>
+            <button type="button" class="qs-btn" onclick="setSize(1, 'm', 1, 'm')">1×1 m</button>
+            <button type="button" class="qs-btn" onclick="setSize(4, 'm', 1, 'm')">4×1 m</button>
+            <button type="button" class="qs-btn" onclick="setSize(1, 'm', 60, 'cm')">1m×60cm</button>
+            <button type="button" class="qs-btn" onclick="setSize(1, 'm', 60, 'mm')">1m×60mm</button>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group col">
+              <label for="bannerPanjang">Panjang</label>
+              <div style="display:flex; gap:6px;">
+                <input type="number" id="bannerPanjang" min="0.1" step="0.1" value="3" oninput="calculatePrice()" style="width:100%;">
+                <select id="unitPanjang" onchange="calculatePrice()" style="width:72px; padding:8px 6px;">
+                  <option value="m" selected>m</option>
+                  <option value="cm">cm</option>
+                  <option value="mm">mm</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group col">
+              <label for="bannerLebar">Lebar</label>
+              <div style="display:flex; gap:6px;">
+                <input type="number" id="bannerLebar" min="0.1" step="0.1" value="1" oninput="calculatePrice()" style="width:100%;">
+                <select id="unitLebar" onchange="calculatePrice()" style="width:72px; padding:8px 6px;">
+                  <option value="m" selected>m</option>
+                  <option value="cm">cm</option>
+                  <option value="mm">mm</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-top:8px;">
+            <label for="bannerQty">Jumlah (Pcs)</label>
+            <input type="number" id="bannerQty" min="1" value="1" oninput="calculatePrice()">
+          </div>
+        </div>
+
+        <div id="standQtyField" class="form-group" style="display: none;">
+          <label for="standQty">Jumlah Stand Banner (Rp120.000 / unit)</label>
+          <input type="number" id="standQty" min="1" value="1" oninput="calculatePrice()">
+        </div>
+
+        <div id="designToggleWrap">
+          <button type="button" id="btnToggleDesign" class="btn-toggle-design" onclick="toggleDesignFee()">
+            <span id="toggleDesignText">+ Tambah Jasa Desain (Belum punya desain) — Rp15.000</span>
+          </button>
+        </div>
 
         <div class="form-row">
           <div class="form-group col">
@@ -245,7 +296,7 @@
             <span>Estimasi Biaya:</span>
             <span class="price-value" id="totalPriceDisplay">Rp105.000</span>
           </div>
-          <p class="price-note" id="priceNote">*Harga cetak Rp35.000/m² (belum termasuk jasa desain).</p>
+          <p class="price-note" id="priceNote">*Luas 3.000 m² | Cetak Rp35.000/m² (belum termasuk desain).</p>
         </div>
 
         <button type="submit" class="btn-submit-wa">Kirim Pesanan ke WhatsApp</button>
