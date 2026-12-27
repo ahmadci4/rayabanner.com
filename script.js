@@ -28,7 +28,7 @@ const observer = new IntersectionObserver((entries) => {
 }, { threshold: 0.14 });
 document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 
-// 3. DAFTAR GAMBAR ASLI DI FOLDER images/ (Sesuai Screenshot Anda)
+// 3. DAFTAR GAMBAR ASLI DI FOLDER images/
 const ALL_EXISTING_IMAGES = [
   { title: "Spanduk Acara", src: "images/acara.jpg", service: "spanduk" },
   { title: "Baliho", src: "images/baliho.jpg", service: "baliho" },
@@ -207,7 +207,7 @@ btnOrderFromLightbox.addEventListener("click", () => {
   openOrderModal(lightboxSelection.item.service || lightboxSelection.category.service, lightboxSelection.item.title);
 });
 
-// 5. FORM PEMESANAN MENGAMBANG & KALKULATOR
+// 5. FORM PEMESANAN MENGAMBANG & KALKULATOR (Dukung m, cm, mm)
 const orderModal = document.getElementById("orderModal");
 const serviceSelect = document.getElementById("serviceSelect");
 const printFields = document.getElementById("printFields");
@@ -217,6 +217,8 @@ const btnToggleDesign = document.getElementById("btnToggleDesign");
 const toggleDesignText = document.getElementById("toggleDesignText");
 const bannerPanjang = document.getElementById("bannerPanjang");
 const bannerLebar = document.getElementById("bannerLebar");
+const unitPanjang = document.getElementById("unitPanjang");
+const unitLebar = document.getElementById("unitLebar");
 const bannerQty = document.getElementById("bannerQty");
 const standQty = document.getElementById("standQty");
 const totalPriceDisplay = document.getElementById("totalPriceDisplay");
@@ -237,7 +239,19 @@ const PRICES = {
   webApp: 1000000
 };
 
-function setSize(p, l) { bannerPanjang.value = p; bannerLebar.value = l; calculatePrice(); }
+function setSize(p, up = "m", l = 1, ul = "m") {
+  bannerPanjang.value = p;
+  unitPanjang.value = up;
+  bannerLebar.value = l;
+  unitLebar.value = ul;
+  calculatePrice();
+}
+
+function toMeter(nilai, satuan) {
+  if (satuan === "cm") return nilai / 100;
+  if (satuan === "mm") return nilai / 1000;
+  return nilai;
+}
 
 function openOrderModal(serviceId = "spanduk", templateLabel = "") {
   serviceSelect.value = serviceId;
@@ -291,15 +305,15 @@ function calculatePrice() {
   let total = 0;
 
   if (service === "spanduk" || service === "baliho") {
-    const p = parseFloat(bannerPanjang.value) || 0;
-    const l = parseFloat(bannerLebar.value) || 0;
+    const pMeter = toMeter(parseFloat(bannerPanjang.value) || 0, unitPanjang.value);
+    const lMeter = toMeter(parseFloat(bannerLebar.value) || 0, unitLebar.value);
     const qty = parseInt(bannerQty.value) || 1;
-    let hargaPerPcs = p * l * PRICES.meterSpanduk;
+    let hargaPerPcs = pMeter * lMeter * PRICES.meterSpanduk;
     if (includeDesignFee) hargaPerPcs += PRICES.desainSpanduk;
     total = Math.round(hargaPerPcs * qty);
     priceNote.textContent = includeDesignFee
-      ? "*Cetak Rp35.000/m² + Jasa Desain Rp15.000."
-      : "*Hanya biaya cetak Rp35.000/m² (belum termasuk jasa desain).";
+      ? `*Luas ${(pMeter * lMeter).toFixed(3)} m² | Cetak Rp35.000/m² + Desain Rp15.000.`
+      : `*Luas ${(pMeter * lMeter).toFixed(3)} m² | Cetak Rp35.000/m² (belum termasuk desain).`;
   } else if (service === "stand-banner") {
     const qty = parseInt(standQty.value) || 1;
     total = (PRICES.standBanner + (includeDesignFee ? PRICES.desainSpanduk : 0)) * qty;
@@ -336,7 +350,7 @@ function sendToWhatsApp(event) {
 
   let detailOrder = selectedTemplateName ? `\n- Contoh Desain: ${selectedTemplateName}` : "";
   if (serviceValue === "spanduk" || serviceValue === "baliho") {
-    detailOrder += `\n- Ukuran: ${bannerPanjang.value}m x ${bannerLebar.value}m\n- Jumlah: ${bannerQty.value} Pcs\n- Jasa Desain: ${includeDesignFee ? "Ya (+Rp15.000)" : "Tidak (Punya file sendiri)"}`;
+    detailOrder += `\n- Ukuran: ${bannerPanjang.value} ${unitPanjang.value} x ${bannerLebar.value} ${unitLebar.value}\n- Jumlah: ${bannerQty.value} Pcs\n- Jasa Desain: ${includeDesignFee ? "Ya (+Rp15.000)" : "Tidak (Punya file sendiri)"}`;
   } else if (serviceValue === "stand-banner") {
     detailOrder += `\n- Jumlah: ${standQty.value} Unit\n- Jasa Desain: ${includeDesignFee ? "Ya (+Rp15.000)" : "Tidak"}`;
   }
