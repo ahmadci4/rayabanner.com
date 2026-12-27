@@ -36,7 +36,7 @@ function setupRichAnimations() {
 
     // Workshop Desain Grafis (Teks dari kiri, Video efek tirai dari kanan)
     { selector: "#workshop .feature-row:not(.reverse) .feature-text", effect: "anim-left", delay: 100 },
-    { selector: "#workshop .feature-row:not(.reverse) .feature-video-container", effect: "anim-curtain", delay: 200 },
+    { selector: "#workshop .feature-row:not(.reverse) .feature-video-container", effect: "anim-zoom-in", delay: 180 },
 
     // Studio RAYA BANNER (Gambar zoom-out, Teks dari kanan)
     { selector: "#workshop .feature-row.reverse .feature-image", effect: "anim-zoom-out", delay: 100 },
