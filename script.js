@@ -22,11 +22,67 @@ swatches.forEach((swatch) => {
   });
 });
 
-// 2. Scroll Reveal
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add('visible'); });
-}, { threshold: 0.14 });
-document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+// 2. SCROLL REVEAL VARIATIF (ALA UNDANGAN DIGITAL)
+function setupRichAnimations() {
+  // Daftar pasangan selector + jenis animasi + jeda (delay)
+  const animConfigs = [
+    // Layanan (Header, Pills, Coverflow)
+    { selector: ".gallery-eyebrow", effect: "anim-blur-up", delay: 0 },
+    { selector: ".gallery-heading", effect: "anim-blur-up", delay: 120 },
+    { selector: ".gallery-sub", effect: "anim-blur-up", delay: 220 },
+    { selector: ".category-pills", effect: "anim-zoom-in", delay: 280 },
+    { selector: ".coverflow-wrapper", effect: "anim-pop", delay: 320 },
+    { selector: ".coverflow-controls", effect: "anim-blur-up", delay: 400 },
+
+    // Workshop Desain Grafis (Teks dari kiri, Video efek tirai dari kanan)
+    { selector: "#workshop .feature-row:not(.reverse) .feature-text", effect: "anim-left", delay: 100 },
+    { selector: "#workshop .feature-row:not(.reverse) .feature-video-container", effect: "anim-curtain", delay: 200 },
+
+    // Studio RAYA BANNER (Gambar zoom-out, Teks dari kanan)
+    { selector: "#workshop .feature-row.reverse .feature-image", effect: "anim-zoom-out", delay: 100 },
+    { selector: "#workshop .feature-row.reverse .feature-text", effect: "anim-right", delay: 220 },
+
+    // Lokasi Maps
+    { selector: ".map-header", effect: "anim-blur-up", delay: 100 },
+    { selector: ".map-card", effect: "anim-zoom-in", delay: 220 },
+
+    // Kenapa Memilih Kami (Teks + 3 kartu muncul bergantian)
+    { selector: ".why-eyebrow", effect: "anim-blur-up", delay: 0 },
+    { selector: ".why-section h2", effect: "anim-blur-up", delay: 120 },
+    { selector: ".why-lead", effect: "anim-blur-up", delay: 220 }
+  ];
+
+  animConfigs.forEach(({ selector, effect, delay }) => {
+    document.querySelectorAll(selector).forEach((el) => {
+      el.classList.add("anim-item", effect);
+      el.style.transitionDelay = `${delay}ms`;
+    });
+  });
+
+  // 3 kartu keunggulan muncul satu per satu (staggered)
+  document.querySelectorAll(".why-card").forEach((card, i) => {
+    card.classList.add("anim-item", "anim-pop");
+    card.style.transitionDelay = `${150 + i * 160}ms`;
+  });
+
+  // Observer untuk memicu animasi saat elemen masuk layar
+  const animObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("in-view");
+        animObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.14 });
+
+  document.querySelectorAll(".anim-item").forEach((el) => animObserver.observe(el));
+
+  // Pastikan section .reveal tetap langsung terlihat agar tidak dobel sembunyi
+  document.querySelectorAll(".reveal").forEach((el) => el.classList.add("visible"));
+}
+
+setupRichAnimations();
+
 
 // 3. DAFTAR GAMBAR ASLI DI FOLDER images/
 const ALL_EXISTING_IMAGES = [
