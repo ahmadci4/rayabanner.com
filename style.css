@@ -434,4 +434,85 @@ body {
 .btn-display-mode.playing:hover {
   opacity: 1;
 }
+/* =========================================
+   ANIMASI PREMIUM ALA UNDANGAN DIGITAL
+   (Variatif & Tidak Monoton)
+   ========================================= */
+
+/* Keyframes untuk Hero saat pertama dibuka */
+@keyframes heroBlurUp {
+  0% { opacity: 0; transform: translateY(26px); filter: blur(8px); }
+  100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+@keyframes heroZoomFade {
+  0% { opacity: 0; transform: scale(0.86) rotate(-2deg); filter: blur(6px); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); filter: blur(0); }
+}
+
+@keyframes heroPopBounce {
+  0% { opacity: 0; transform: scale(0.8) translateY(14px); }
+  70% { opacity: 1; transform: scale(1.04) translateY(-2px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Terapkan animasi berurutan di Hero */
+.hero-badge {
+  opacity: 0;
+  animation: heroBlurUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+}
+.hero-title {
+  opacity: 0;
+  animation: heroBlurUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
+}
+.hero-subtitle {
+  opacity: 0;
+  animation: heroBlurUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.4s forwards;
+}
+.hero-actions {
+  opacity: 0;
+  animation: heroPopBounce 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards;
+}
+.hero-visual-card {
+  opacity: 0;
+  animation:
+    heroZoomFade 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.3s forwards,
+    floatAnim 5s ease-in-out 1.4s infinite;
+}
+.hero-desc {
+  opacity: 0;
+  animation: heroBlurUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards;
+}
+.hero-swatches {
+  opacity: 0;
+  animation: heroPopBounce 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.7s forwards;
+}
+
+/* Kelas dasar animasi scroll (ditambahkan otomatis oleh JS) */
+.anim-item {
+  opacity: 0;
+  will-change: transform, opacity, filter, clip-path;
+  transition:
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    clip-path 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Variasi gerakan masuk */
+.anim-blur-up   { transform: translateY(34px); filter: blur(6px); }
+.anim-left      { transform: translateX(-48px); }
+.anim-right     { transform: translateX(48px); }
+.anim-zoom-in   { transform: scale(0.88); }
+.anim-zoom-out  { transform: scale(1.08); }
+.anim-curtain   { clip-path: inset(0 100% 0 0 round 20px); transform: scale(1.03); }
+.anim-pop       { transform: translateY(28px) scale(0.9); }
+
+/* Saat elemen masuk layar (.in-view) */
+.anim-item.in-view {
+  opacity: 1;
+  transform: translate(0, 0) scale(1);
+  filter: blur(0);
+  clip-path: inset(0 0 0 0 round 20px);
+}
 
