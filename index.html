@@ -10,17 +10,17 @@
 </head>
 <body>
 
-  <!-- NAVBAR -->
+  <!-- NAVBAR PUTIH (Sama di Mobile & Laptop) -->
   <header class="navbar">
     <div class="nav-brand">
-      <img src="images/logo.png" alt="RAYA BANNER" class="logo-img" onerror="this.onerror=null; this.src='images/logo-rayabanner.png';">
+      <img src="images/logo.png" alt="RAYA BANNER" class="logo-img">
     </div>
     <nav class="nav-links">
       <a href="#hero">Beranda</a>
       <a href="#layanan">Layanan</a>
       <a href="#workshop">Workshop</a>
       <a href="#lokasi">Lokasi</a>
-      <button type="button" class="btn-nav" onclick="openOrderModal('spanduk')">Pesan & Hitung</button>
+      <button type="button" class="btn-nav" onclick="openOrderModal('spanduk')">Pesan</button>
     </nav>
   </header>
 
@@ -41,11 +41,7 @@
 
       <div class="hero-center">
         <div class="hero-visual-card">
-          <img src="images/hero-banner.png" alt="RAYA BANNER Showcase" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-          <div class="img-fallback">
-            <span>RAYA BANNER</span>
-            <small>images/hero-banner.png</small>
-          </div>
+          <img src="images/hero-banner.png" alt="RAYA BANNER Showcase">
         </div>
       </div>
 
@@ -64,12 +60,12 @@
     </div>
   </section>
 
-  <!-- 2. LAYANAN (COVERFLOW GALLERY STYLE) -->
+  <!-- 2. LAYANAN (PERSIS GAYA COVERFLOW "MY VISUAL DIARY") -->
   <section id="layanan" class="gallery-section">
     <div class="gallery-header-wrap">
-      <span class="gallery-eyebrow">LAYANAN & KATALOG</span>
-      <h2 class="gallery-heading">Pilih Kategori Layanan</h2>
-      <p class="gallery-sub">Lihat contoh desain atau tekan gambar di tengah untuk memperbesar layar penuh</p>
+      <span class="gallery-eyebrow">GALLERY & LAYANAN</span>
+      <h2 class="gallery-heading">Katalog Desain Kami</h2>
+      <p class="gallery-sub">Pilih kategori layanan atau geser kartu di bawah. Tekan gambar di tengah untuk memperbesar.</p>
     </div>
 
     <!-- Tab Pill Kategori -->
@@ -80,11 +76,13 @@
       <div class="coverflow-stage" id="coverflowStage"></div>
     </div>
 
-    <!-- Tombol Navigasi Panah & Aksi -->
+    <!-- Tombol Panah Bulat & Pesan -->
     <div class="coverflow-controls">
       <button type="button" class="circle-nav-btn" id="prevSlide" aria-label="Sebelumnya">&#8592;</button>
-      <button type="button" class="btn-order-active" id="btnOrderActive">Pesan Layanan Ini</button>
       <button type="button" class="circle-nav-btn" id="nextSlide" aria-label="Berikutnya">&#8594;</button>
+    </div>
+    <div style="margin-top: 14px;">
+      <button type="button" class="btn-order-active" id="btnOrderActive">Pesan Layanan Ini</button>
     </div>
 
     <p class="coverflow-counter" id="coverflowCounter">1 / 1</p>
@@ -178,7 +176,7 @@
   <!-- FOOTER -->
   <footer class="footer">
     <div class="footer-brand">
-      <img src="images/logo.png" alt="RAYA BANNER" class="footer-logo" onerror="this.style.display='none';">
+      <img src="images/logo.png" alt="RAYA BANNER" class="footer-logo">
       <span>RAYA BANNER</span>
     </div>
     <p>&copy; 2026 RAYA BANNER — Kecamatan Bayan, Lombok Utara. All rights reserved.</p>
@@ -226,7 +224,6 @@
           <button type="button" onclick="clearSelectedTemplate()">Hapus</button>
         </div>
 
-        <!-- Ukuran Cepat + Manual untuk Spanduk & Baliho -->
         <div id="printFields">
           <div class="quick-sizes">
             <span class="qs-label">Ukuran Cepat:</span>
@@ -251,13 +248,11 @@
           </div>
         </div>
 
-        <!-- Jumlah untuk Stand Banner -->
         <div id="standQtyField" class="form-group" style="display: none;">
           <label for="standQty">Jumlah Stand Banner (Rp120.000 / unit)</label>
           <input type="number" id="standQty" min="1" value="1" oninput="calculatePrice()">
         </div>
 
-        <!-- Tombol Khusus Tambah Jasa Desain (Terpisah) -->
         <div id="designToggleWrap">
           <button type="button" id="btnToggleDesign" class="btn-toggle-design" onclick="toggleDesignFee()">
             <span id="toggleDesignText">+ Tambah Jasa Desain (Belum punya desain) — Rp15.000</span>
