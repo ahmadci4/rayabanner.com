@@ -396,3 +396,42 @@ body {
   .feature-row.reverse .feature-text { order: unset; }
   .why-grid { grid-template-columns: 1fr; }
 }
+/* TOMBOL MODE DISPLAY / VIDEO OTOMATIS */
+.btn-display-mode {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  background: rgba(0, 59, 142, 0.9);
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 24px rgba(0, 27, 66, 0.3);
+  transition: all 0.25s ease;
+}
+
+.btn-display-mode:hover {
+  background: var(--accent-orange);
+  border-color: var(--accent-orange);
+  transform: translateY(-2px);
+}
+
+.btn-display-mode.playing {
+  background: rgba(220, 38, 38, 0.88);
+  border-color: rgba(255, 255, 255, 0.5);
+  opacity: 0.55; /* agak transparan biar tidak mengganggu tampilan saat diputar */
+}
+
+.btn-display-mode.playing:hover {
+  opacity: 1;
+}
+
