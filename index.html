@@ -18,6 +18,7 @@
     <nav class="nav-links">
       <a href="#hero">Beranda</a>
       <a href="#layanan">Layanan</a>
+      <a href="#layanan-lainnya">Lainnya</a>
       <a href="#workshop">Workshop</a>
       <a href="#lokasi">Lokasi</a>
       <button type="button" class="btn-nav" onclick="openOrderModal('spanduk')">Pesan</button>
@@ -56,20 +57,22 @@
       <button class="swatch active" data-theme="theme-blue" data-bgtext="RAYA" data-title="Cetak Berkualitas<br>untuk Bisnis Anda" data-sub="Spanduk, Baliho, Stand Banner, Website, NPWP/NIB hingga Proposal dalam satu tempat." title="Spanduk"></button>
       <button class="swatch" data-theme="theme-darkblue" data-bgtext="BALIHO" data-title="Baliho Besar<br>Promosi Luas" data-sub="Konstruksi kuat dan hasil cetak tajam untuk promosi outdoor skala besar." title="Baliho"></button>
       <button class="swatch" data-theme="theme-orange" data-bgtext="BANNER" data-title="Stand & X-Banner<br>Praktis & Menarik" data-sub="Solusi display portabel untuk event, pameran, dan promosi toko Anda." title="Stand Banner"></button>
-      <button class="swatch" data-theme="theme-violet" data-bgtext="WEB" data-title="Website &<br>Sistem Digital" data-sub="Aplikasi kasir, website bisnis, dan solusi digital kustom." title="Website"></button>
+      <button class="swatch" data-theme="theme-violet" data-bgtext="WEB" data-title="Website &<br>Sistem Digital" data-sub="Aplikasi kasir, website bisnis, dan solusi digital kustom via SemetonWeb." title="Website"></button>
     </div>
   </section>
 
-  <!-- 2. LAYANAN (COVERFLOW GALLERY) -->
+  <!-- 2. LAYANAN CETAK (COVERFLOW GALLERY -> KLIK MUNCUL DAFTAR MENURUN) -->
   <section id="layanan" class="gallery-section">
     <div class="gallery-header-wrap">
-      <span class="gallery-eyebrow">GALLERY & LAYANAN</span>
+      <span class="gallery-eyebrow">GALLERY & LAYANAN CETAK</span>
       <h2 class="gallery-heading">Katalog Desain Kami</h2>
-      <p class="gallery-sub">Pilih kategori layanan atau geser kartu di bawah. Tekan gambar di tengah untuk memperbesar.</p>
+      <p class="gallery-sub">Geser kiri/kanan untuk mencari kategori (mis. Spanduk UMKM), lalu klik gambar di tengah atau judul di bawahnya untuk melihat daftar contoh desain.</p>
     </div>
 
+    <!-- Judul Kategori -->
     <div class="category-pills" id="categoryPills"></div>
 
+    <!-- Coverflow -->
     <div class="coverflow-wrapper">
       <div class="coverflow-stage" id="coverflowStage"></div>
     </div>
@@ -79,13 +82,75 @@
       <button type="button" class="circle-nav-btn" id="nextSlide" aria-label="Berikutnya">&#8594;</button>
     </div>
     <div style="margin-top: 14px;">
-      <button type="button" class="btn-order-active" id="btnOrderActive">Pesan Layanan Ini</button>
+      <button type="button" class="btn-order-active" id="btnViewDesigns">Lihat Daftar Desain</button>
     </div>
 
     <p class="coverflow-counter" id="coverflowCounter">1 / 1</p>
+
+    <!-- DAFTAR DESAIN MENURUN (Muncul saat kategori/kartu diklik) -->
+    <div id="designListSection" class="design-list-section" style="display: none;">
+      <div class="design-list-header">
+        <span class="dl-eyebrow">CONTOH DESAIN</span>
+        <h3 id="designListTitle">Daftar Desain</h3>
+        <p class="dl-hint">Klik gambar untuk memperbesar</p>
+        <div class="dl-actions">
+          <button type="button" class="btn-orange" id="btnOrderFromList">Pesan Kategori Ini</button>
+          <button type="button" class="btn-close-list" onclick="closeDesignList()">Tutup Daftar</button>
+        </div>
+      </div>
+      <div id="designListContainer" class="design-list-container"></div>
+    </div>
   </section>
 
-  <!-- 3. WORKSHOP DESAIN GRAFIS (Tanpa controls agar autoplay mulus) -->
+  <!-- 3. LAYANAN LAINNYA (Selain Cetak Banner) -->
+  <section id="layanan-lainnya" class="other-services-section">
+    <div class="other-header">
+      <span class="gallery-eyebrow">SOLUSI DIGITAL & LEGALITAS</span>
+      <h2>LAYANAN LAINNYA</h2>
+      <p>Selain percetakan spanduk, baliho, dan stand banner, kami juga melayani kebutuhan digital dan administrasi usaha Anda.</p>
+    </div>
+
+    <div class="other-grid">
+      <!-- Pembuatan Website -> langsung ke semetonweb.store -->
+      <a href="https://semetonweb.store" target="_blank" rel="noopener" class="other-card highlight-web">
+        <div class="other-badge">Anak Perusahaan RAYA BANNER</div>
+        <div class="other-icon">🌐</div>
+        <h3>Pembuatan Website & Web App</h3>
+        <p>Jasa pembuatan website bisnis, toko online, kasir, e-learning, dan aplikasi kustom profesional bersama <strong>semetonweb.store</strong>.</p>
+        <span class="other-price">Mulai Rp1.000.000</span>
+        <span class="other-cta">Kunjungi semetonweb.store →</span>
+      </a>
+
+      <!-- NPWP -->
+      <div class="other-card" onclick="openOrderModal('npwp')">
+        <div class="other-icon">🪪</div>
+        <h3>Pembuatan NPWP + Cetak Kartu</h3>
+        <p>Pengurusan pendaftaran NPWP resmi secara cepat dan praktis, sudah termasuk cetak kartu fisik siap pakai.</p>
+        <span class="other-price">Rp100.000</span>
+        <span class="other-cta">Pesan Sekarang →</span>
+      </div>
+
+      <!-- NIB -->
+      <div class="other-card" onclick="openOrderModal('nib')">
+        <div class="other-icon">📄</div>
+        <h3>Pembuatan NIB</h3>
+        <p>Penerbitan Nomor Induk Berusaha (NIB) resmi untuk legalitas UMKM, toko, maupun usaha Anda.</p>
+        <span class="other-price">Rp300.000</span>
+        <span class="other-cta">Pesan Sekarang →</span>
+      </div>
+
+      <!-- Proposal -->
+      <div class="other-card" onclick="openOrderModal('proposal')">
+        <div class="other-icon">📘</div>
+        <h3>Pembuatan Proposal</h3>
+        <p>Penyusunan proposal kegiatan, bisnis, maupun pendanaan yang rapi, terstruktur, dan siap diajukan.</p>
+        <span class="other-price">Mulai Rp300.000</span>
+        <span class="other-cta">Pesan Sekarang →</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. WORKSHOP DESAIN GRAFIS (Autoplay tanpa controls) -->
   <section id="workshop" class="features-section">
     <div class="feature-row reveal">
       <div class="feature-text">
@@ -101,7 +166,7 @@
       </div>
     </div>
 
-    <!-- 4. STUDIO -->
+    <!-- 5. STUDIO -->
     <div class="feature-row reverse reveal">
       <div class="feature-text">
         <span class="feature-icon">●</span>
@@ -116,7 +181,7 @@
     </div>
   </section>
 
-  <!-- 5. LOKASI (GOOGLE MAPS) -->
+  <!-- 6. LOKASI (GOOGLE MAPS) -->
   <section id="lokasi" class="map-section reveal">
     <div class="map-header">
       <span class="gallery-eyebrow">LOKASI KAMI</span>
@@ -141,7 +206,7 @@
     </div>
   </section>
 
-  <!-- 6. KENAPA MEMILIH KAMI -->
+  <!-- 7. KENAPA MEMILIH KAMI -->
   <section id="keunggulan" class="why-section reveal">
     <div class="why-container">
       <span class="why-eyebrow">KENAPA MEMILIH KAMI</span>
@@ -164,7 +229,7 @@
         <div class="why-card">
           <div class="why-num">1 Atap</div>
           <h3>Cetak & Digital</h3>
-          <p>Dari spanduk, stand banner, hingga website, NPWP/NIB, dan proposal bisnis dalam satu tempat.</p>
+          <p>Dari spanduk, stand banner, hingga website (<a href="https://semetonweb.store" target="_blank" rel="noopener" style="color:var(--bright-orange); text-decoration:none; font-weight:700;">semetonweb.store</a>), NPWP/NIB, dan proposal bisnis.</p>
         </div>
       </div>
     </div>
@@ -303,12 +368,14 @@
       </form>
     </div>
   </div>
-  <script src="script.js"></script>
-    <!-- TOMBOL MODE VIDEO / DISPLAY STUDIO -->
-  <button type="button" id="btnDisplayMode" class="btn-display-mode" onclick="toggleDisplayMode()" title="Putar otomatis untuk layar studio">
+
+  <!-- TOMBOL MODE DISPLAY (IKON SAJA, HANYA MUNCUL DI DESKTOP) -->
+  <button type="button" id="btnDisplayMode" class="btn-display-mode" onclick="toggleDisplayMode()" title="Play Display Studio">
     <span id="displayModeIcon">▶</span>
-    <span id="displayModeText">Play Display</span>
   </button>
+
+  <script src="script.js"></script>
+
   <!-- CHATBASE AI ASSISTANT: LESTARI (RAYA BANNER) -->
   <script>
     (function(){
