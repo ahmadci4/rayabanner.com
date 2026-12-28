@@ -85,7 +85,7 @@ const PRINT_CATEGORIES = [
   { id: "spanduk-acara", label: "Spanduk Acara", cover: "images/acara.jpg", prefix: "ex-acara", service: "spanduk" },
   { id: "spanduk-haribesar", label: "Spanduk Hari Besar", cover: "images/haribesar.jpg", prefix: "ex-haribesar", service: "spanduk" },
   { id: "spanduk-pemilu", label: "Spanduk Pemilu", cover: "images/pemilu.jpg", prefix: "ex-pemilu", service: "baliho" },
-  { id: "spanduk-umum", label: "Spanduk Umum", cover: "images/spanduk.jpg", prefix: "ex-spanduk", service: "spanduk" },
+  { id: "spanduk-lainnya", label: "Spanduk Lainnya", cover: "images/lainnya.jpg", prefix: "ex-spanduk", service: "spanduk" },
   { id: "baliho", label: "Baliho", cover: "images/baliho.jpg", prefix: "ex-baliho", service: "baliho" },
   { id: "stand-banner", label: "Stand Banner", cover: "images/stand-banner.jpg", prefix: "ex-standbanner", service: "stand-banner" },
   { id: "lainnya", label: "Lainnya", cover: "images/lainnya.jpg", prefix: "ex-lainnya", service: "stand-banner" }
