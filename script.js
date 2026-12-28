@@ -24,32 +24,28 @@ swatches.forEach((swatch) => {
 
 // 2. SCROLL REVEAL VARIATIF (ALA UNDANGAN DIGITAL)
 function setupRichAnimations() {
-  // Daftar pasangan selector + jenis animasi + jeda (delay)
   const animConfigs = [
-    // Layanan (Header, Pills, Coverflow)
     { selector: ".gallery-eyebrow", effect: "anim-blur-up", delay: 0 },
-    { selector: ".gallery-heading", effect: "anim-blur-up", delay: 120 },
-    { selector: ".gallery-sub", effect: "anim-blur-up", delay: 220 },
-    { selector: ".category-pills", effect: "anim-zoom-in", delay: 280 },
-    { selector: ".coverflow-wrapper", effect: "anim-pop", delay: 320 },
-    { selector: ".coverflow-controls", effect: "anim-blur-up", delay: 400 },
+    { selector: ".gallery-heading", effect: "anim-blur-up", delay: 100 },
+    { selector: ".gallery-sub", effect: "anim-blur-up", delay: 180 },
+    { selector: ".category-pills", effect: "anim-zoom-in", delay: 220 },
+    { selector: ".coverflow-wrapper", effect: "anim-pop", delay: 260 },
+    { selector: ".coverflow-controls", effect: "anim-blur-up", delay: 320 },
 
-    // Workshop Desain Grafis (Teks dari kiri, Video efek tirai dari kanan)
+    { selector: ".other-header", effect: "anim-blur-up", delay: 100 },
+
     { selector: "#workshop .feature-row:not(.reverse) .feature-text", effect: "anim-left", delay: 100 },
     { selector: "#workshop .feature-row:not(.reverse) .feature-video-container", effect: "anim-zoom-in", delay: 180 },
 
-    // Studio RAYA BANNER (Gambar zoom-out, Teks dari kanan)
     { selector: "#workshop .feature-row.reverse .feature-image", effect: "anim-zoom-out", delay: 100 },
-    { selector: "#workshop .feature-row.reverse .feature-text", effect: "anim-right", delay: 220 },
+    { selector: "#workshop .feature-row.reverse .feature-text", effect: "anim-right", delay: 200 },
 
-    // Lokasi Maps
     { selector: ".map-header", effect: "anim-blur-up", delay: 100 },
-    { selector: ".map-card", effect: "anim-zoom-in", delay: 220 },
+    { selector: ".map-card", effect: "anim-zoom-in", delay: 200 },
 
-    // Kenapa Memilih Kami (Teks + 3 kartu muncul bergantian)
     { selector: ".why-eyebrow", effect: "anim-blur-up", delay: 0 },
-    { selector: ".why-section h2", effect: "anim-blur-up", delay: 120 },
-    { selector: ".why-lead", effect: "anim-blur-up", delay: 220 }
+    { selector: ".why-section h2", effect: "anim-blur-up", delay: 100 },
+    { selector: ".why-lead", effect: "anim-blur-up", delay: 180 }
   ];
 
   animConfigs.forEach(({ selector, effect, delay }) => {
@@ -59,13 +55,16 @@ function setupRichAnimations() {
     });
   });
 
-  // 3 kartu keunggulan muncul satu per satu (staggered)
-  document.querySelectorAll(".why-card").forEach((card, i) => {
+  document.querySelectorAll(".other-card").forEach((card, i) => {
     card.classList.add("anim-item", "anim-pop");
-    card.style.transitionDelay = `${150 + i * 160}ms`;
+    card.style.transitionDelay = `${100 + i * 120}ms`;
   });
 
-  // Observer untuk memicu animasi saat elemen masuk layar
+  document.querySelectorAll(".why-card").forEach((card, i) => {
+    card.classList.add("anim-item", "anim-pop");
+    card.style.transitionDelay = `${120 + i * 140}ms`;
+  });
+
   const animObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
@@ -73,58 +72,23 @@ function setupRichAnimations() {
         animObserver.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.14 });
+  }, { threshold: 0.12 });
 
   document.querySelectorAll(".anim-item").forEach((el) => animObserver.observe(el));
-
-  // Pastikan section .reveal tetap langsung terlihat agar tidak dobel sembunyi
   document.querySelectorAll(".reveal").forEach((el) => el.classList.add("visible"));
 }
-
 setupRichAnimations();
 
-
-// 3. DAFTAR GAMBAR ASLI DI FOLDER images/
-const ALL_EXISTING_IMAGES = [
-  { title: "Spanduk Acara", src: "images/acara.jpg", service: "spanduk" },
-  { title: "Baliho", src: "images/baliho.jpg", service: "baliho" },
-  { title: "Spanduk Hari Besar", src: "images/haribesar.jpg", service: "spanduk" },
-  { title: "Lainnya", src: "images/lainnya.jpg", service: "stand-banner" },
-  { title: "Spanduk Pemilu", src: "images/pemilu.jpg", service: "baliho" },
-  { title: "Spanduk", src: "images/spanduk.jpg", service: "spanduk" },
-  { title: "Stand Banner", src: "images/stand-banner.jpg", service: "stand-banner" },
-  { title: "Studio RAYA BANNER", src: "images/studio.jpg", service: "spanduk" },
-  { title: "Spanduk UMKM", src: "images/umkm.jpg", service: "spanduk" },
-  { title: "Pembuatan Website", src: "images/web-app.jpg", service: "web-app" }
-];
-
-const CATEGORIES = [
-  { id: "semua", label: "Semua", prefix: null, baseImgs: ALL_EXISTING_IMAGES, service: "spanduk" },
-  { id: "spanduk", label: "Spanduk", prefix: "ex-spanduk", baseImgs: [
-    { title: "Spanduk", src: "images/spanduk.jpg", service: "spanduk" },
-    { title: "Spanduk Acara", src: "images/acara.jpg", service: "spanduk" },
-    { title: "Spanduk UMKM", src: "images/umkm.jpg", service: "spanduk" },
-    { title: "Spanduk Hari Besar", src: "images/haribesar.jpg", service: "spanduk" },
-    { title: "Spanduk Pemilu", src: "images/pemilu.jpg", service: "spanduk" }
-  ], service: "spanduk" },
-  { id: "baliho", label: "Baliho", prefix: "ex-baliho", baseImgs: [
-    { title: "Baliho", src: "images/baliho.jpg", service: "baliho" },
-    { title: "Baliho Pemilu", src: "images/pemilu.jpg", service: "baliho" },
-    { title: "Baliho Acara", src: "images/acara.jpg", service: "baliho" }
-  ], service: "baliho" },
-  { id: "stand-banner", label: "Stand Banner", prefix: "ex-standbanner", baseImgs: [
-    { title: "Stand Banner", src: "images/stand-banner.jpg", service: "stand-banner" },
-    { title: "Lainnya", src: "images/lainnya.jpg", service: "stand-banner" }
-  ], service: "stand-banner" },
-  { id: "web-app", label: "Pembuatan Website", prefix: "ex-website", baseImgs: [
-    { title: "Pembuatan Website", src: "images/web-app.jpg", service: "web-app" }
-  ], service: "web-app" },
-  { id: "npwp", label: "NPWP / NIB", prefix: "ex-npwp", baseImgs: [
-    { title: "Layanan NPWP / NIB", src: "images/studio.jpg", service: "npwp" }
-  ], service: "npwp" },
-  { id: "proposal", label: "Proposal", prefix: "ex-proposal", baseImgs: [
-    { title: "Pembuatan Proposal", src: "images/studio.jpg", service: "proposal" }
-  ], service: "proposal" }
+// 3. KATEGORI LAYANAN CETAK (COVERFLOW -> KLIK MUNCUL DAFTAR DESAIN MENURUN)
+const PRINT_CATEGORIES = [
+  { id: "spanduk-umkm", label: "Spanduk UMKM", cover: "images/umkm.jpg", prefix: "ex-umkm", service: "spanduk" },
+  { id: "spanduk-acara", label: "Spanduk Acara", cover: "images/acara.jpg", prefix: "ex-acara", service: "spanduk" },
+  { id: "spanduk-haribesar", label: "Spanduk Hari Besar", cover: "images/haribesar.jpg", prefix: "ex-haribesar", service: "spanduk" },
+  { id: "spanduk-pemilu", label: "Spanduk Pemilu", cover: "images/pemilu.jpg", prefix: "ex-pemilu", service: "baliho" },
+  { id: "spanduk-umum", label: "Spanduk Umum", cover: "images/spanduk.jpg", prefix: "ex-spanduk", service: "spanduk" },
+  { id: "baliho", label: "Baliho", cover: "images/baliho.jpg", prefix: "ex-baliho", service: "baliho" },
+  { id: "stand-banner", label: "Stand Banner", cover: "images/stand-banner.jpg", prefix: "ex-standbanner", service: "stand-banner" },
+  { id: "lainnya", label: "Lainnya", cover: "images/lainnya.jpg", prefix: "ex-lainnya", service: "stand-banner" }
 ];
 
 const categoryPills = document.getElementById("categoryPills");
@@ -132,10 +96,13 @@ const coverflowStage = document.getElementById("coverflowStage");
 const coverflowCounter = document.getElementById("coverflowCounter");
 const prevSlideBtn = document.getElementById("prevSlide");
 const nextSlideBtn = document.getElementById("nextSlide");
-const btnOrderActive = document.getElementById("btnOrderActive");
+const btnViewDesigns = document.getElementById("btnViewDesigns");
 
-let currentCategory = CATEGORIES[0];
-let activeSlides = [];
+const designListSection = document.getElementById("designListSection");
+const designListTitle = document.getElementById("designListTitle");
+const designListContainer = document.getElementById("designListContainer");
+const btnOrderFromList = document.getElementById("btnOrderFromList");
+
 let activeIndex = 0;
 
 function checkImageExists(url) {
@@ -147,53 +114,36 @@ function checkImageExists(url) {
   });
 }
 
-async function loadCategorySlides(cat) {
-  const found = [...cat.baseImgs];
-  if (cat.prefix) {
-    for (let i = 1; i <= 20; i++) {
-      const path = `images/${cat.prefix}${i}.jpg`;
-      if (await checkImageExists(path)) {
-        found.push({ title: `${cat.label} #${i}`, src: path, service: cat.service });
-      }
-    }
-  }
-  return found;
-}
-
 function renderPills() {
   categoryPills.innerHTML = "";
-  CATEGORIES.forEach((cat) => {
+  PRINT_CATEGORIES.forEach((cat, idx) => {
     const btn = document.createElement("button");
-    btn.className = "pill-btn" + (cat.id === currentCategory.id ? " active" : "");
+    btn.className = "pill-btn" + (idx === activeIndex ? " active" : "");
     btn.textContent = cat.label;
-    btn.addEventListener("click", () => selectCategory(cat));
+    btn.addEventListener("click", () => {
+      activeIndex = idx;
+      updateCoverflowPositions();
+      openDesignList(cat);
+    });
     categoryPills.appendChild(btn);
   });
 }
 
-async function selectCategory(cat) {
-  currentCategory = cat;
-  renderPills();
-  activeSlides = await loadCategorySlides(cat);
-  activeIndex = Math.min(2, Math.floor(activeSlides.length / 2));
-  renderCoverflow();
-}
-
 function renderCoverflow() {
   coverflowStage.innerHTML = "";
-  const total = activeSlides.length;
+  const total = PRINT_CATEGORIES.length;
 
-  activeSlides.forEach((item, idx) => {
+  PRINT_CATEGORIES.forEach((cat, idx) => {
     const card = document.createElement("div");
     card.className = "cf-card " + getPositionClass(idx, activeIndex, total);
     card.innerHTML = `
-      <img src="${item.src}" alt="${item.title}">
-      <div class="cf-card-zoom">&#x26F6;</div>
-      <div class="cf-card-badge">${item.title}</div>
+      <img src="${cat.cover}" alt="${cat.label}">
+      <div class="cf-card-zoom">Lihat Desain</div>
+      <div class="cf-card-badge">${cat.label}</div>
     `;
     card.addEventListener("click", () => {
       if (idx === activeIndex) {
-        openLightbox(item, currentCategory);
+        openDesignList(cat);
       } else {
         activeIndex = idx;
         updateCoverflowPositions();
@@ -203,6 +153,7 @@ function renderCoverflow() {
   });
 
   coverflowCounter.textContent = `${activeIndex + 1} / ${total}`;
+  renderPills();
 }
 
 function updateCoverflowPositions() {
@@ -212,11 +163,13 @@ function updateCoverflowPositions() {
     card.className = "cf-card " + getPositionClass(idx, activeIndex, total);
   });
   coverflowCounter.textContent = `${activeIndex + 1} / ${total}`;
+  document.querySelectorAll(".pill-btn").forEach((b, i) => {
+    b.classList.toggle("active", i === activeIndex);
+  });
 }
 
 function getPositionClass(idx, active, total) {
   if (idx === active) return "pos-center";
-  if (total === 1) return "pos-hidden";
   const diff = (idx - active + total) % total;
   if (diff === 1) return "pos-right-1";
   if (diff === total - 1) return "pos-left-1";
@@ -226,21 +179,59 @@ function getPositionClass(idx, active, total) {
 }
 
 prevSlideBtn.addEventListener("click", () => {
-  if (!activeSlides.length) return;
-  activeIndex = (activeIndex - 1 + activeSlides.length) % activeSlides.length;
+  activeIndex = (activeIndex - 1 + PRINT_CATEGORIES.length) % PRINT_CATEGORIES.length;
   updateCoverflowPositions();
 });
 
 nextSlideBtn.addEventListener("click", () => {
-  if (!activeSlides.length) return;
-  activeIndex = (activeIndex + 1) % activeSlides.length;
+  activeIndex = (activeIndex + 1) % PRINT_CATEGORIES.length;
   updateCoverflowPositions();
 });
 
-btnOrderActive.addEventListener("click", () => {
-  const currentItem = activeSlides[activeIndex];
-  openOrderModal(currentItem ? currentItem.service : currentCategory.service, currentItem ? currentItem.title : currentCategory.label);
+btnViewDesigns.addEventListener("click", () => {
+  openDesignList(PRINT_CATEGORIES[activeIndex]);
 });
+
+// Buka Daftar Desain Menurun ke Bawah
+async function openDesignList(cat) {
+  designListTitle.textContent = `Daftar Desain ${cat.label}`;
+  designListContainer.innerHTML = `<p style="color:#64748b; padding:18px;">Memuat contoh desain...</p>`;
+  designListSection.style.display = "block";
+  btnOrderFromList.onclick = () => openOrderModal(cat.service, cat.label);
+
+  // Scroll halus ke daftar desain
+  setTimeout(() => {
+    designListSection.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, 80);
+
+  const items = [{ title: `${cat.label} — Utama`, src: cat.cover, service: cat.service }];
+  // Otomatis deteksi file tambahan ex-[prefix]1.jpg s/d 20.jpg di folder images/
+  for (let i = 1; i <= 20; i++) {
+    const path = `images/${cat.prefix}${i}.jpg`;
+    if (await checkImageExists(path)) {
+      items.push({ title: `${cat.label} #${i}`, src: path, service: cat.service });
+    }
+  }
+
+  designListContainer.innerHTML = "";
+  items.forEach((item) => {
+    const div = document.createElement("div");
+    div.className = "dl-item";
+    div.innerHTML = `
+      <img src="${item.src}" alt="${item.title}">
+      <div class="dl-item-footer">
+        <span>${item.title}</span>
+        <span>Klik untuk memperbesar</span>
+      </div>
+    `;
+    div.addEventListener("click", () => openLightbox(item, cat));
+    designListContainer.appendChild(div);
+  });
+}
+
+function closeDesignList() {
+  designListSection.style.display = "none";
+}
 
 // 4. FULLSCREEN LIGHTBOX
 const lightbox = document.getElementById("lightbox");
@@ -387,7 +378,7 @@ function calculatePrice() {
     totalPriceDisplay.textContent = "Mulai Rp300.000";
     return;
   } else if (service === "web-app") {
-    priceNote.textContent = "*Mulai Rp1.000.000 tergantung fitur.";
+    priceNote.textContent = "*Mulai Rp1.000.000 tergantung fitur (via semetonweb.store).";
     totalPriceDisplay.textContent = "Mulai Rp1.000.000";
     return;
   }
@@ -423,9 +414,10 @@ function sendToWhatsApp(event) {
   window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
 }
 
-selectCategory(CATEGORIES[0]);
+renderCoverflow();
 updateCalcFields();
-// 6. MODE DISPLAY / VIDEO OTOMATIS UNTUK LAYAR STUDIO
+
+// 6. MODE DISPLAY / VIDEO OTOMATIS (IKON SAJA, KHUSUS DESKTOP)
 let isDisplayPlaying = false;
 let displayScrollTimer = null;
 let displayPauseTimer = null;
@@ -434,28 +426,21 @@ let galleryAutoTimer = null;
 function toggleDisplayMode() {
   const btn = document.getElementById("btnDisplayMode");
   const icon = document.getElementById("displayModeIcon");
-  const text = document.getElementById("displayModeText");
 
   if (!isDisplayPlaying) {
     isDisplayPlaying = true;
     btn.classList.add("playing");
     icon.textContent = "❚❚";
-    text.textContent = "Stop";
 
-    // Masuk fullscreen (jika didukung browser)
     if (document.documentElement.requestFullscreen) {
       document.documentElement.requestFullscreen().catch(() => {});
     }
 
-    // Geser otomatis galeri layanan setiap 3.5 detik
     galleryAutoTimer = setInterval(() => {
-      if (activeSlides.length > 1) {
-        activeIndex = (activeIndex + 1) % activeSlides.length;
-        updateCoverflowPositions();
-      }
+      activeIndex = (activeIndex + 1) % PRINT_CATEGORIES.length;
+      updateCoverflowPositions();
     }, 3500);
 
-    // Mulai auto-scroll mulus dari atas
     window.scrollTo({ top: 0, behavior: "smooth" });
     setTimeout(startAutoScrollLoop, 1200);
   } else {
@@ -470,7 +455,6 @@ function startAutoScrollLoop() {
   displayScrollTimer = setInterval(() => {
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
     if (window.scrollY >= maxScroll - 2) {
-      // Sampai paling bawah: jeda 4 detik lalu ulang dari atas
       clearInterval(displayScrollTimer);
       displayPauseTimer = setTimeout(() => {
         if (!isDisplayPlaying) return;
@@ -478,7 +462,7 @@ function startAutoScrollLoop() {
         setTimeout(startAutoScrollLoop, 2000);
       }, 4000);
     } else {
-      window.scrollBy(0, 1); // kecepatan scroll: 1 = pelan & mulus, 2 = lebih cepat
+      window.scrollBy(0, 1);
     }
   }, 18);
 }
@@ -491,20 +475,16 @@ function stopDisplayMode() {
 
   const btn = document.getElementById("btnDisplayMode");
   const icon = document.getElementById("displayModeIcon");
-  const text = document.getElementById("displayModeText");
   if (btn) btn.classList.remove("playing");
   if (icon) icon.textContent = "▶";
-  if (text) text.textContent = "Play Display";
 
   if (document.fullscreenElement && document.exitFullscreen) {
     document.exitFullscreen().catch(() => {});
   }
 }
 
-// Otomatis berhenti kalau user keluar fullscreen pakai tombol ESC
 document.addEventListener("fullscreenchange", () => {
   if (!document.fullscreenElement && isDisplayPlaying) {
     stopDisplayMode();
   }
 });
-
