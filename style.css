@@ -24,7 +24,7 @@ body {
   overflow-x: hidden;
 }
 
-/* NAVBAR PUTIH (Tampil Penuh di Mobile & Laptop) */
+/* NAVBAR PUTIH */
 .navbar {
   position: fixed;
   top: 0; left: 0; width: 100%;
@@ -116,8 +116,21 @@ body {
 .btn-primary { background: #fff; color: var(--dark-blue); }
 .btn-orange { background: var(--accent-orange); color: #fff; }
 .hero-center { display: flex; justify-content: center; }
-.hero-visual-card { width: 100%; max-width: 420px; animation: floatAnim 5s ease-in-out infinite; }
-.hero-visual-card img { width: 100%; height: auto; border-radius: 16px; filter: drop-shadow(0 20px 35px rgba(0,0,0,0.35)); }
+.hero-visual-card {
+  width: 100%;
+  max-width: 420px;
+  will-change: transform;
+  animation:
+    heroZoomFade 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards,
+    floatAnim 5s ease-in-out 1.2s infinite;
+}
+.hero-visual-card img {
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  box-shadow: 0 20px 35px rgba(0, 0, 0, 0.35);
+  display: block;
+}
 @keyframes floatAnim { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 .hero-desc { font-size: 0.92rem; line-height: 1.7; opacity: 0.85; }
 .hero-swatches { position: relative; z-index: 3; display: flex; gap: 14px; margin-top: 34px; justify-content: center; }
@@ -128,7 +141,7 @@ body {
 .swatch[data-theme="theme-violet"] { background: #503d9e; }
 .swatch.active { transform: scale(1.22); border-color: #fff; }
 
-/* 2. LAYANAN — COVERFLOW GALLERY */
+/* 2. LAYANAN CETAK — COVERFLOW GALLERY */
 .gallery-section {
   padding: 84px 4% 72px;
   background: #ffffff;
@@ -142,11 +155,11 @@ body {
 .gallery-heading {
   font-size: clamp(1.85rem, 3.8vw, 2.65rem); font-weight: 800; color: #111827; margin-bottom: 8px;
 }
-.gallery-sub { font-size: 0.92rem; color: #6b7280; margin-bottom: 26px; max-width: 520px; margin-inline: auto; }
+.gallery-sub { font-size: 0.92rem; color: #6b7280; margin-bottom: 26px; max-width: 580px; margin-inline: auto; }
 
 .category-pills {
   display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
-  max-width: 900px; margin: 0 auto 38px;
+  max-width: 960px; margin: 0 auto 38px;
 }
 .pill-btn {
   padding: 7px 18px; border-radius: 999px;
@@ -176,16 +189,16 @@ body {
 .cf-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .cf-card-badge {
   position: absolute; bottom: 12px; left: 12px;
-  background: rgba(15, 23, 42, 0.78); color: #fff;
-  padding: 5px 12px; border-radius: 999px; font-size: 0.72rem; font-weight: 700;
+  background: rgba(15, 23, 42, 0.82); color: #fff;
+  padding: 6px 14px; border-radius: 999px; font-size: 0.74rem; font-weight: 700;
   backdrop-filter: blur(6px);
 }
 .cf-card-zoom {
   position: absolute; top: 12px; right: 12px;
-  width: 32px; height: 32px; border-radius: 50%;
+  padding: 5px 10px; border-radius: 999px;
   background: rgba(255,255,255,0.92); color: #111827;
   display: flex; align-items: center; justify-content: center;
-  font-size: 0.85rem; font-weight: 800; opacity: 0; transition: opacity 0.25s;
+  font-size: 0.72rem; font-weight: 800; opacity: 0; transition: opacity 0.25s;
 }
 .cf-card.pos-center .cf-card-zoom { opacity: 1; }
 
@@ -212,8 +225,151 @@ body {
 }
 .coverflow-counter { margin-top: 10px; font-size: 0.8rem; font-weight: 600; color: #6b7280; }
 
-/* 3 & 4. WORKSHOP & STUDIO */
-.features-section { background: #f8fafc; padding: 80px 6%; }
+/* DAFTAR DESAIN MENURUN (VERTICAL SHOWCASE) */
+.design-list-section {
+  max-width: 900px;
+  margin: 44px auto 0;
+  padding: 32px 24px;
+  border-radius: 24px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.06);
+  animation: fadeSlideDown 0.4s var(--ease-smooth);
+}
+@keyframes fadeSlideDown {
+  from { opacity: 0; transform: translateY(-16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.design-list-header { text-align: center; margin-bottom: 24px; }
+.dl-eyebrow {
+  display: inline-block; font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 2px; color: var(--accent-orange); margin-bottom: 4px;
+}
+.design-list-header h3 { font-size: clamp(1.4rem, 3vw, 2rem); color: var(--dark-blue); margin-bottom: 6px; }
+.dl-hint { font-size: 0.9rem; font-weight: 600; color: #475569; margin-bottom: 16px; }
+.dl-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.btn-close-list {
+  padding: 10px 20px; border-radius: 999px; border: 1px solid #cbd5e1;
+  background: #fff; color: #334155; font-size: 0.85rem; font-weight: 700; cursor: pointer;
+}
+.btn-close-list:hover { background: #e2e8f0; }
+
+.design-list-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.dl-item {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.07);
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.dl-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 32px rgba(15, 23, 42, 0.12);
+}
+.dl-item img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+.dl-item-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: #fff;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--dark-blue);
+}
+.dl-item-footer span:last-child {
+  font-size: 0.78rem;
+  color: var(--accent-orange);
+}
+
+/* 3. LAYANAN LAINNYA */
+.other-services-section {
+  padding: 84px 6%;
+  background: linear-gradient(180deg, #f8fafc 0%, #eef4ff 100%);
+  text-align: center;
+}
+.other-header { max-width: 680px; margin: 0 auto 44px; }
+.other-header h2 {
+  font-size: clamp(1.8rem, 3.6vw, 2.5rem);
+  font-weight: 900;
+  color: var(--dark-blue);
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+}
+.other-header p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.65; }
+
+.other-grid {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.other-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  padding: 28px 22px;
+  border-radius: 20px;
+  background: #fff;
+  border: 1px solid #dbe4f3;
+  box-shadow: 0 14px 30px rgba(0, 59, 142, 0.06);
+  text-decoration: none;
+  color: var(--text-dark);
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.other-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 42px rgba(0, 59, 142, 0.14);
+  border-color: var(--primary-blue);
+}
+.other-card.highlight-web {
+  background: linear-gradient(155deg, #003B8E 0%, #001F4D 100%);
+  color: #fff;
+  border-color: transparent;
+}
+.other-badge {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--accent-orange);
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 800;
+}
+.other-icon { font-size: 1.9rem; margin-bottom: 14px; }
+.other-card h3 { font-size: 1.08rem; font-weight: 800; margin-bottom: 8px; line-height: 1.3; }
+.other-card p { font-size: 0.85rem; line-height: 1.6; color: var(--text-muted); margin-bottom: 18px; flex: 1; }
+.other-card.highlight-web p { color: rgba(255,255,255,0.85); }
+.other-price {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--dark-blue);
+  margin-bottom: 6px;
+}
+.other-card.highlight-web .other-price { color: var(--bright-orange); }
+.other-cta { font-size: 0.8rem; font-weight: 700; color: var(--accent-orange); }
+.other-card.highlight-web .other-cta { color: #fff; }
+
+/* 4 & 5. WORKSHOP & STUDIO */
+.features-section { background: #ffffff; padding: 80px 6%; }
 .feature-row {
   max-width: 1180px; margin: 0 auto 72px;
   display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; gap: 48px;
@@ -232,7 +388,7 @@ body {
   position: relative; width: 100%; aspect-ratio: 4/3; border-radius: 20px;
   overflow: hidden; background: #e2e8f0; box-shadow: 0 15px 35px rgba(0,0,0,0.08);
 }
-.feature-image img, .feature-video { width: 100%; height: 100%; object-fit: cover; }
+.feature-image img, .feature-video { width: 100%; height: 100%; object-fit: cover; display: block; }
 .clickable-card { cursor: pointer; }
 .click-hint {
   position: absolute; bottom: 12px; right: 12px;
@@ -240,8 +396,8 @@ body {
   padding: 6px 12px; border-radius: 999px; font-size: 0.74rem; font-weight: 700;
 }
 
-/* 5. MAPS */
-.map-section { padding: 80px 6%; background: #fff; }
+/* 6. MAPS */
+.map-section { padding: 80px 6%; background: #f8fafc; }
 .map-header { text-align: center; margin-bottom: 28px; }
 .map-header h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); color: var(--dark-blue); margin-bottom: 6px; }
 .map-header p { color: var(--text-muted); font-size: 0.95rem; }
@@ -251,10 +407,10 @@ body {
 }
 .map-footer {
   display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
-  padding: 18px 22px; background: #f8fafc; font-size: 0.9rem; color: var(--text-muted);
+  padding: 18px 22px; background: #fff; font-size: 0.9rem; color: var(--text-muted);
 }
 
-/* 6. KENAPA MEMILIH KAMI */
+/* 7. KENAPA MEMILIH KAMI */
 .why-section {
   padding: 85px 6%;
   background: linear-gradient(135deg, #003B8E 0%, #001F4D 100%);
@@ -376,8 +532,47 @@ body {
   border-radius: 12px; font-size: 0.95rem; font-weight: 800; cursor: pointer;
 }
 
-/* RESPONSIVE (Navbar Tetap Muncul Sama seperti Laptop) */
+/* TOMBOL MODE DISPLAY (IKON SAJA, POJOK KANAN BAWAH) */
+.btn-display-mode {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  z-index: 800;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  background: rgba(0, 59, 142, 0.92);
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 24px rgba(0, 27, 66, 0.3);
+  transition: all 0.25s ease;
+}
+.btn-display-mode:hover {
+  background: var(--accent-orange);
+  border-color: var(--accent-orange);
+  transform: scale(1.08);
+}
+.btn-display-mode.playing {
+  background: rgba(220, 38, 38, 0.88);
+  opacity: 0.55;
+}
+.btn-display-mode.playing:hover { opacity: 1; }
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .other-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
 @media (max-width: 820px) {
+  /* Sembunyikan tombol Play Display di HP */
+  .btn-display-mode { display: none !important; }
+
   .logo-img {
     height: 36px;
     transform: scale(1.45);
@@ -392,126 +587,51 @@ body {
   .hero-visual-card { max-width: 280px; }
   .coverflow-wrapper { height: 300px; }
   .cf-card { width: min(60vw, 220px); height: 260px; }
+  .other-grid { grid-template-columns: 1fr; }
   .feature-row, .feature-row.reverse { grid-template-columns: 1fr; gap: 26px; }
   .feature-row.reverse .feature-text { order: unset; }
   .why-grid { grid-template-columns: 1fr; }
 }
-/* TOMBOL MODE DISPLAY / VIDEO OTOMATIS */
-.btn-display-mode {
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
-  z-index: 800;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 18px;
-  border-radius: 999px;
-  border: 1.5px solid rgba(255, 255, 255, 0.35);
-  background: rgba(0, 59, 142, 0.9);
-  color: #fff;
-  font-family: inherit;
-  font-size: 0.82rem;
-  font-weight: 700;
-  cursor: pointer;
-  backdrop-filter: blur(8px);
-  box-shadow: 0 10px 24px rgba(0, 27, 66, 0.3);
-  transition: all 0.25s ease;
-}
 
-.btn-display-mode:hover {
-  background: var(--accent-orange);
-  border-color: var(--accent-orange);
-  transform: translateY(-2px);
-}
-
-.btn-display-mode.playing {
-  background: rgba(220, 38, 38, 0.88);
-  border-color: rgba(255, 255, 255, 0.5);
-  opacity: 0.55; /* agak transparan biar tidak mengganggu tampilan saat diputar */
-}
-
-.btn-display-mode.playing:hover {
-  opacity: 1;
-}
 /* =========================================
    ANIMASI PREMIUM ALA UNDANGAN DIGITAL
-   (Variatif & Tidak Monoton)
    ========================================= */
-
-/* Keyframes untuk Hero saat pertama dibuka */
 @keyframes heroBlurUp {
-  0% { opacity: 0; transform: translateY(26px); filter: blur(8px); }
+  0% { opacity: 0; transform: translateY(26px); filter: blur(6px); }
   100% { opacity: 1; transform: translateY(0); filter: blur(0); }
 }
-
 @keyframes heroZoomFade {
-  0% { opacity: 0; transform: scale(0.86) rotate(-2deg); filter: blur(6px); }
-  100% { opacity: 1; transform: scale(1) rotate(0deg); filter: blur(0); }
+  0% { opacity: 0; transform: scale(0.9) rotate(-1.5deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
 }
-
 @keyframes heroPopBounce {
-  0% { opacity: 0; transform: scale(0.8) translateY(14px); }
-  70% { opacity: 1; transform: scale(1.04) translateY(-2px); }
+  0% { opacity: 0; transform: scale(0.84) translateY(14px); }
+  70% { opacity: 1; transform: scale(1.03) translateY(-2px); }
   100% { opacity: 1; transform: scale(1) translateY(0); }
 }
 
-/* Terapkan animasi berurutan di Hero */
-.hero-badge {
-  opacity: 0;
-  animation: heroBlurUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
-}
-.hero-title {
-  opacity: 0;
-  animation: heroBlurUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
-}
-.hero-subtitle {
-  opacity: 0;
-  animation: heroBlurUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.4s forwards;
-}
-.hero-actions {
-  opacity: 0;
-  animation: heroPopBounce 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards;
-}
-.hero-visual-card {
-  opacity: 0;
-  animation:
-    heroZoomFade 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.3s forwards,
-    floatAnim 5s ease-in-out 1.4s infinite;
-}
-.hero-desc {
-  opacity: 0;
-  animation: heroBlurUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards;
-}
-.hero-swatches {
-  opacity: 0;
-  animation: heroPopBounce 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.7s forwards;
-}
+.hero-badge { opacity: 0; animation: heroBlurUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards; }
+.hero-title { opacity: 0; animation: heroBlurUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards; }
+.hero-subtitle { opacity: 0; animation: heroBlurUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.4s forwards; }
+.hero-actions { opacity: 0; animation: heroPopBounce 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards; }
+.hero-desc { opacity: 0; animation: heroBlurUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards; }
+.hero-swatches { opacity: 0; animation: heroPopBounce 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.7s forwards; }
 
-/* Kelas dasar animasi scroll (ditambahkan otomatis oleh JS) */
 .anim-item {
   opacity: 0;
-  will-change: transform, opacity, filter, clip-path;
+  will-change: transform, opacity;
   transition:
-    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-    filter 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-    clip-path 1s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
 }
+.anim-blur-up   { transform: translateY(30px); }
+.anim-left      { transform: translateX(-44px); }
+.anim-right     { transform: translateX(44px); }
+.anim-zoom-in   { transform: scale(0.9); }
+.anim-zoom-out  { transform: scale(1.06); }
+.anim-pop       { transform: translateY(24px) scale(0.92); }
 
-/* Variasi gerakan masuk */
-.anim-blur-up   { transform: translateY(34px); filter: blur(6px); }
-.anim-left      { transform: translateX(-48px); }
-.anim-right     { transform: translateX(48px); }
-.anim-zoom-in   { transform: scale(0.88); }
-.anim-zoom-out  { transform: scale(1.08); }
-.anim-curtain   { clip-path: inset(0 100% 0 0 round 20px); transform: scale(1.03); }
-.anim-pop       { transform: translateY(28px) scale(0.9); }
-
-/* Saat elemen masuk layar (.in-view) */
 .anim-item.in-view {
   opacity: 1;
   transform: translate(0, 0) scale(1);
-  filter: blur(0);
 }
-
