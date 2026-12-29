@@ -985,4 +985,24 @@ body {
     pointer-events: auto;
   }
 }
+/* Menu Admin tersembunyi: hanya tampil di Desktop saat hamburger dibuka */
+.nav-admin-desktop {
+  font-size: 0.9rem;
+  opacity: 0.45;
+  text-decoration: none;
+  padding: 4px 6px;
+  transition: opacity 0.2s;
+}
+.nav-admin-desktop:hover {
+  opacity: 1;
+}
+.nav-wrapper.open .nav-links {
+  max-width: 820px;
+}
+
+@media (max-width: 900px) {
+  .nav-admin-desktop {
+    display: none !important;
+  }
+}
 
