@@ -1,5 +1,5 @@
 /* =====================================================================
-   RAYA BANNER — SCRIPT.JS (Versi Modal Instan + Cloudinary Optimized)
+   RAYA BANNER — SCRIPT.JS (Full Sync: Modal Instan + Cloudinary + WA)
    ===================================================================== */
 
 const WHATSAPP_NUMBER = "6285956684081";
@@ -127,7 +127,12 @@ const PRINT_CATEGORIES = [
   }
 ];
 
-// 2. AMBIL ELEMEN DOM
+// 2. VARIABEL GLOBAL & ELEMEN DOM
+let activeIndex = 0;
+let includeDesignFee = false;
+let selectedTemplateName = "";
+let displayModeInterval = null;
+
 const categoryPills = document.getElementById("categoryPills");
 const coverflowStage = document.getElementById("coverflowStage");
 const coverflowCounter = document.getElementById("coverflowCounter");
@@ -140,9 +145,32 @@ const designListTitle = document.getElementById("designListTitle");
 const designListContainer = document.getElementById("designListContainer");
 const btnOrderFromList = document.getElementById("btnOrderFromList");
 
-let activeIndex = 0;
+// 3. HERO SWATCHES (Ganti Tema Warna & Teks Hero)
+function initHeroSwatches() {
+  const hero = document.getElementById("hero");
+  const bgText = document.getElementById("heroBgText");
+  const title = document.getElementById("heroTitle");
+  const subtitle = document.getElementById("heroSubtitle");
+  const swatches = document.querySelectorAll(".swatch");
 
-// 3. RENDER PILLS & COVERFLOW
+  swatches.forEach((sw) => {
+    sw.addEventListener("click", () => {
+      swatches.forEach((s) => s.classList.remove("active"));
+      sw.classList.add("active");
+
+      const theme = sw.dataset.theme;
+      if (hero) {
+        hero.classList.remove("theme-blue", "theme-darkblue", "theme-orange", "theme-violet");
+        hero.classList.add(theme);
+      }
+      if (bgText) bgText.textContent = sw.dataset.bgtext || "RAYA";
+      if (title) title.innerHTML = sw.dataset.title || "";
+      if (subtitle) subtitle.textContent = sw.dataset.sub || "";
+    });
+  });
+}
+
+// 4. RENDER PILLS & COVERFLOW GALLERY
 function initGallery() {
   if (!categoryPills || !coverflowStage) return;
 
@@ -150,7 +178,6 @@ function initGallery() {
   coverflowStage.innerHTML = "";
 
   PRINT_CATEGORIES.forEach((cat, idx) => {
-    // Tombol kategori (pills)
     const pill = document.createElement("button");
     pill.type = "button";
     pill.className = "pill-btn" + (idx === activeIndex ? " active" : "");
@@ -162,7 +189,6 @@ function initGallery() {
     });
     categoryPills.appendChild(pill);
 
-    // Kartu coverflow
     const card = document.createElement("div");
     card.className = "cf-card";
     card.innerHTML = `
@@ -229,7 +255,7 @@ if (btnNextCard) {
   });
 }
 
-// 4. MODAL DAFTAR DESAIN (Muncul Instan Tanpa Scroll)
+// 5. MODAL DAFTAR DESAIN (Muncul Instan Tanpa Scroll)
 function openDesignList(cat) {
   if (!designListSection || !designListContainer) return;
 
@@ -274,53 +300,220 @@ function closeDesignList() {
   document.body.style.overflow = "";
 }
 
-// 5. LIGHTBOX ZOOM GAMBAR (Aman jika elemen belum ada)
+// 6. FULLSCREEN LIGHTBOX
 function openLightbox(item, cat) {
-  const lb = document.getElementById("imageLightbox") || document.getElementById("lightboxModal");
+  const lb = document.getElementById("lightbox");
   const lbImg = document.getElementById("lightboxImg");
   const lbCaption = document.getElementById("lightboxCaption");
+  const btnOrder = document.getElementById("btnOrderFromLightbox");
 
-  if (lb && lbImg) {
-    lbImg.src = item.src;
-    if (lbCaption) lbCaption.textContent = item.title || cat.label;
-    lb.classList.add("open");
-    lb.style.display = "flex";
-  } else {
-    window.open(item.src, "_blank");
+  if (!lb || !lbImg) return;
+  lbImg.src = item.src;
+  if (lbCaption) lbCaption.textContent = item.title || cat.label;
+  if (btnOrder) {
+    btnOrder.onclick = () => {
+      closeLightbox();
+      closeDesignList();
+      openOrderModal(cat.service, item.title);
+    };
   }
+  lb.classList.add("open");
 }
 
 function closeLightbox() {
-  const lb = document.getElementById("imageLightbox") || document.getElementById("lightboxModal");
-  if (lb) {
-    lb.classList.remove("open");
-    lb.style.display = "none";
+  const lb = document.getElementById("lightbox");
+  if (lb) lb.classList.remove("open");
+}
+
+// 7. MODAL PEMESANAN & KALKULATOR OTOMATIS
+function openOrderModal(service, templateName = "") {
+  const modal = document.getElementById("orderModal");
+  const select = document.getElementById("serviceSelect");
+  if (!modal || !select) return;
+
+  if (service) select.value = service;
+  if (templateName) {
+    selectedTemplateName = templateName;
+    const box = document.getElementById("selectedTemplateBox");
+    const lbl = document.getElementById("selectedTemplateLabel");
+    if (box && lbl) {
+      lbl.textContent = `Contoh Desain: ${templateName}`;
+      box.style.display = "flex";
+    }
+  }
+  updateCalcFields();
+  modal.classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+
+function closeOrderModal() {
+  const modal = document.getElementById("orderModal");
+  if (modal) modal.classList.remove("open");
+  document.body.style.overflow = "";
+}
+
+function clearSelectedTemplate() {
+  selectedTemplateName = "";
+  const box = document.getElementById("selectedTemplateBox");
+  if (box) box.style.display = "none";
+}
+
+function setSize(p, up, l, ul) {
+  document.getElementById("bannerPanjang").value = p;
+  document.getElementById("unitPanjang").value = up;
+  document.getElementById("bannerLebar").value = l;
+  document.getElementById("unitLebar").value = ul;
+  calculatePrice();
+}
+
+function toMeter(val, unit) {
+  const n = parseFloat(val) || 0;
+  if (unit === "cm") return n / 100;
+  if (unit === "mm") return n / 1000;
+  return n;
+}
+
+function updateCalcFields() {
+  const service = document.getElementById("serviceSelect").value;
+  const printFields = document.getElementById("printFields");
+  const standQtyField = document.getElementById("standQtyField");
+  const designToggleWrap = document.getElementById("designToggleWrap");
+
+  const isPrintArea = service === "spanduk" || service === "baliho";
+  printFields.style.display = isPrintArea ? "block" : "none";
+  standQtyField.style.display = service === "stand-banner" ? "block" : "none";
+  designToggleWrap.style.display = (isPrintArea || service === "stand-banner") ? "block" : "none";
+
+  calculatePrice();
+}
+
+function toggleDesignFee() {
+  includeDesignFee = !includeDesignFee;
+  const btn = document.getElementById("btnToggleDesign");
+  const txt = document.getElementById("toggleDesignText");
+  btn.classList.toggle("active", includeDesignFee);
+  txt.textContent = includeDesignFee
+    ? "✓ Jasa Desain Ditambahkan — Rp15.000"
+    : "+ Tambah Jasa Desain (Belum punya desain) — Rp15.000";
+  calculatePrice();
+}
+
+function formatRupiah(num) {
+  return "Rp" + Math.round(num).toLocaleString("id-ID");
+}
+
+function calculatePrice() {
+  const service = document.getElementById("serviceSelect").value;
+  const display = document.getElementById("totalPriceDisplay");
+  const note = document.getElementById("priceNote");
+
+  let total = 0;
+  let noteText = "";
+
+  if (service === "spanduk" || service === "baliho") {
+    const p = toMeter(document.getElementById("bannerPanjang").value, document.getElementById("unitPanjang").value);
+    const l = toMeter(document.getElementById("bannerLebar").value, document.getElementById("unitLebar").value);
+    const qty = parseInt(document.getElementById("bannerQty").value, 10) || 1;
+    const area = p * l;
+    total = area * 35000 * qty + (includeDesignFee ? 15000 : 0);
+    noteText = `*Luas ${area.toFixed(3)} m² × ${qty} pcs | Cetak Rp35.000/m²${includeDesignFee ? " + Desain Rp15.000" : " (belum termasuk desain)"}.`;
+  } else if (service === "stand-banner") {
+    const qty = parseInt(document.getElementById("standQty").value, 10) || 1;
+    total = qty * 120000 + (includeDesignFee ? 15000 : 0);
+    noteText = `*${qty} unit × Rp120.000${includeDesignFee ? " + Desain Rp15.000" : ""}.`;
+  } else if (service === "web-app") {
+    total = 1000000;
+    noteText = "*Harga mulai dari Rp1.000.000 (menyesuaikan fitur di semetonweb.store).";
+  } else if (service === "npwp") {
+    total = 100000;
+    noteText = "*Sudah termasuk jasa pendaftaran resmi + cetak kartu fisik.";
+  } else if (service === "nib") {
+    total = 300000;
+    noteText = "*Penerbitan NIB resmi OSS.";
+  } else if (service === "proposal") {
+    total = 300000;
+    noteText = "*Harga mulai dari Rp300.000 (menyesuaikan ketebalan & riset).";
+  }
+
+  display.textContent = formatRupiah(total);
+  note.textContent = noteText;
+}
+
+function sendToWhatsApp(e) {
+  e.preventDefault();
+  const serviceSelect = document.getElementById("serviceSelect");
+  const serviceLabel = serviceSelect.options[serviceSelect.selectedIndex].text;
+  const name = document.getElementById("custName").value.trim();
+  const phone = document.getElementById("custPhone").value.trim();
+  const notes = document.getElementById("orderNotes").value.trim();
+  const total = document.getElementById("totalPriceDisplay").textContent;
+  const noteDetail = document.getElementById("priceNote").textContent;
+
+  let message = `Halo *RAYA BANNER*, saya mau pesan:\n\n`;
+  message += `*Layanan:* ${serviceLabel}\n`;
+  if (selectedTemplateName) {
+    message += `*Contoh Desain:* ${selectedTemplateName}\n`;
+  }
+  message += `*Estimasi:* ${total}\n${noteDetail}\n\n`;
+  message += `*Nama:* ${name}\n*No. WA:* ${phone}\n`;
+  if (notes) message += `*Catatan:* ${notes}\n`;
+
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank");
+  closeOrderModal();
+}
+
+// 8. MODE DISPLAY STUDIO (Auto-slide di Desktop)
+function toggleDisplayMode() {
+  const btn = document.getElementById("btnDisplayMode");
+  const icon = document.getElementById("displayModeIcon");
+  if (displayModeInterval) {
+    clearInterval(displayModeInterval);
+    displayModeInterval = null;
+    btn.classList.remove("playing");
+    icon.textContent = "▶";
+  } else {
+    displayModeInterval = setInterval(() => {
+      activeIndex = (activeIndex + 1) % PRINT_CATEGORIES.length;
+      updateCoverflow();
+    }, 3500);
+    btn.classList.add("playing");
+    icon.textContent = "❚❚";
   }
 }
 
-// 6. ORDER VIA WHATSAPP
-function openOrderModal(service, label) {
-  const modal = document.getElementById("orderModal");
-  if (modal) {
-    modal.classList.add("open");
-    const select = document.getElementById("orderService") || modal.querySelector("select");
-    if (select && service) select.value = service;
+// 9. SCROLL REVEAL
+function initReveal() {
+  const items = document.querySelectorAll(".reveal");
+  if (!("IntersectionObserver" in window)) {
+    items.forEach((el) => el.classList.add("visible"));
     return;
   }
-
-  const text = encodeURIComponent(
-    `Halo RAYA BANNER, saya mau pesan *${label || service}*. Mohon info harga dan prosesnya.`
+  const obs = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          obs.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
   );
-  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, "_blank");
+  items.forEach((el) => obs.observe(el));
 }
 
-// 7. TUTUP MODAL DENGAN TOMBOL ESC
+// 10. KEYBOARD SHORTCUT & START
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
     closeLightbox();
     closeDesignList();
+    closeOrderModal();
   }
 });
 
-// 8. JALANKAN SAAT HALAMAN SIAP
-document.addEventListener("DOMContentLoaded", initGallery);
+document.addEventListener("DOMContentLoaded", () => {
+  initHeroSwatches();
+  initGallery();
+  initReveal();
+  calculatePrice();
+});
