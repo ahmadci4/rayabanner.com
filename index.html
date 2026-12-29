@@ -89,19 +89,23 @@
     <p class="coverflow-counter" id="coverflowCounter">1 / 1</p>
 
     <!-- DAFTAR DESAIN MENURUN (Muncul saat kategori/kartu diklik) -->
-    <div id="designListSection" class="design-list-section" style="display: none;">
-      <div class="design-list-header">
-        <span class="dl-eyebrow">CONTOH DESAIN</span>
-        <h3 id="designListTitle">Daftar Desain</h3>
-        <p class="dl-hint">Klik gambar untuk memperbesar</p>
-        <div class="dl-actions">
-          <button type="button" class="btn-orange" id="btnOrderFromList">Pesan Kategori Ini</button>
-          <button type="button" class="btn-close-list" onclick="closeDesignList()">Tutup Daftar</button>
+       <div id="designListSection" class="design-modal-overlay" onclick="if(event.target===this) closeDesignList()">
+        <div class="design-modal-panel">
+          <div class="design-list-header">
+            <div>
+              <span class="dl-eyebrow">CONTOH DESAIN</span>
+              <h3 id="designListTitle">Daftar Desain</h3>
+              <p class="dl-hint">Klik gambar untuk memperbesar</p>
+            </div>
+            <div class="dl-actions">
+              <button type="button" class="btn-orange" id="btnOrderFromList">Pesan Kategori Ini</button>
+              <button type="button" class="btn-close-list" onclick="closeDesignList()">← Kembali</button>
+            </div>
+          </div>
+          <div id="designListContainer" class="design-list-container"></div>
         </div>
       </div>
-      <div id="designListContainer" class="design-list-container"></div>
-    </div>
-  </section>
+
 
   <!-- 3. LAYANAN LAINNYA (SUDAH MENGGUNAKAN GAMBAR CLOUDINARY) -->
   <section id="layanan-lainnya" class="other-services-section">
