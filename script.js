@@ -1,172 +1,139 @@
+/* =====================================================================
+   RAYA BANNER — SCRIPT.JS (Versi Modal Instan + Cloudinary Optimized)
+   ===================================================================== */
+
 const WHATSAPP_NUMBER = "6285956684081";
 
-// 1. Hero Theme Switcher
-const heroSection = document.getElementById('hero');
-const heroBgText = document.getElementById('heroBgText');
-const heroTitle = document.getElementById('heroTitle');
-const heroSubtitle = document.getElementById('heroSubtitle');
-const swatches = document.querySelectorAll('.swatch');
-
-swatches.forEach((swatch) => {
-  swatch.addEventListener('click', () => {
-    swatches.forEach((s) => s.classList.remove('active'));
-    swatch.classList.add('active');
-    heroSection.className = 'hero-section ' + swatch.dataset.theme;
-    heroBgText.style.opacity = '0';
-    setTimeout(() => {
-      heroBgText.textContent = swatch.dataset.bgtext;
-      heroTitle.innerHTML = swatch.dataset.title;
-      heroSubtitle.textContent = swatch.dataset.sub;
-      heroBgText.style.opacity = '1';
-    }, 180);
-  });
-});
-
-// 2. SCROLL REVEAL VARIATIF (ALA UNDANGAN DIGITAL)
-function setupRichAnimations() {
-  const animConfigs = [
-    { selector: ".gallery-eyebrow", effect: "anim-blur-up", delay: 0 },
-    { selector: ".gallery-heading", effect: "anim-blur-up", delay: 100 },
-    { selector: ".gallery-sub", effect: "anim-blur-up", delay: 180 },
-    { selector: ".category-pills", effect: "anim-zoom-in", delay: 220 },
-    { selector: ".coverflow-wrapper", effect: "anim-pop", delay: 260 },
-    { selector: ".coverflow-controls", effect: "anim-blur-up", delay: 320 },
-
-    { selector: ".other-header", effect: "anim-blur-up", delay: 100 },
-
-    { selector: "#workshop .feature-row:not(.reverse) .feature-text", effect: "anim-left", delay: 100 },
-    { selector: "#workshop .feature-row:not(.reverse) .feature-video-container", effect: "anim-zoom-in", delay: 180 },
-
-    { selector: "#workshop .feature-row.reverse .feature-image", effect: "anim-zoom-out", delay: 100 },
-    { selector: "#workshop .feature-row.reverse .feature-text", effect: "anim-right", delay: 200 },
-
-    { selector: ".map-header", effect: "anim-blur-up", delay: 100 },
-    { selector: ".map-card", effect: "anim-zoom-in", delay: 200 },
-
-    { selector: ".why-eyebrow", effect: "anim-blur-up", delay: 0 },
-    { selector: ".why-section h2", effect: "anim-blur-up", delay: 100 },
-    { selector: ".why-lead", effect: "anim-blur-up", delay: 180 }
-  ];
-
-  animConfigs.forEach(({ selector, effect, delay }) => {
-    document.querySelectorAll(selector).forEach((el) => {
-      el.classList.add("anim-item", effect);
-      el.style.transitionDelay = `${delay}ms`;
-    });
-  });
-
-  document.querySelectorAll(".other-card").forEach((card, i) => {
-    card.classList.add("anim-item", "anim-pop");
-    card.style.transitionDelay = `${100 + i * 120}ms`;
-  });
-
-  document.querySelectorAll(".why-card").forEach((card, i) => {
-    card.classList.add("anim-item", "anim-pop");
-    card.style.transitionDelay = `${120 + i * 140}ms`;
-  });
-
-  const animObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("in-view");
-        animObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12 });
-
-  document.querySelectorAll(".anim-item").forEach((el) => animObserver.observe(el));
-  document.querySelectorAll(".reveal").forEach((el) => el.classList.add("visible"));
-}
-setupRichAnimations();
-
-// 3. KATEGORI LAYANAN CETAK (COVERFLOW -> KLIK MUNCUL DAFTAR DESAIN MENURUN)
-// Semua gambar sudah menggunakan CDN Cloudinary yang dioptimasi (f_auto,q_auto,w_600)
+// 1. DAFTAR KATEGORI & CONTOH DESAIN (Cloudinary Direct + Auto Optimize)
 const PRINT_CATEGORIES = [
   {
     id: "spanduk-umkm",
     label: "Spanduk UMKM",
     cover: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_600/v1798513784/Gemini_Generated_Image_3_ukaoip.jpg",
-    prefix: "ex-umkm",
-    service: "spanduk"
+    service: "spanduk",
+    examples: [
+      {
+        title: "Ngemil Yuk — Camilan Pedas",
+        src: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_800/v1798518592/ngemil_yitfnw.jpg"
+      },
+      {
+        title: "ZFresh — Minuman Segar",
+        src: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_800/v1798518531/jus_khyu3s.jpg"
+      },
+      {
+        title: "Warung Makan — Menu Lengkap",
+        src: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_800/v1798518527/warung_makan_2_usd1nz.jpg"
+      },
+      {
+        title: "Mie Ayam & Bakso Wonogiri",
+        src: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_800/v1798518526/bakso_rg7dms.jpg"
+      },
+      {
+        title: "Sarapan Pagi Bu Tika",
+        src: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_800/v1798518525/warung_makan_tn8us9.jpg"
+      }
+    ]
   },
   {
     id: "spanduk-acara",
     label: "Spanduk Acara",
     cover: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_600/v1798513819/Gemini_Generated_Image_4_i8nsux.jpg",
-    prefix: "ex-acara",
-    service: "spanduk"
+    service: "spanduk",
+    examples: [
+      {
+        title: "Workshop Persiapan PKL & Kerja",
+        src: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_800/v1798518956/workshop2_vpuml3.jpg"
+      },
+      {
+        title: "Class Meeting SMKN 1 Bayan",
+        src: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_800/v1798518951/clas_meeting_xudk7e.jpg"
+      },
+      {
+        title: "Workshop Pemuda & Kapasitas",
+        src: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_800/v1798518948/workshop_bqi2ws.jpg"
+      },
+      {
+        title: "Super Youth — Kegiatan Pemuda",
+        src: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_800/v1798518947/super_youth_urekjk.jpg"
+      },
+      {
+        title: "Goes To Campus SMAN 1 Bayan",
+        src: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_800/v1798518946/goes_to_kampus_fz5zm0.jpg"
+      }
+    ]
   },
   {
     id: "spanduk-haribesar",
     label: "Spanduk Hari Besar",
     cover: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_600/v1798513803/Gemini_Generated_Image_5_rlpvpf.jpg",
-    prefix: "ex-haribesar",
-    service: "spanduk"
+    service: "spanduk",
+    examples: []
   },
   {
     id: "spanduk-pemilu",
     label: "Spanduk Pemilu",
     cover: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_600/v1798513809/Gemini_Generated_Image_6_amh1o9.jpg",
-    prefix: "ex-pemilu",
-    service: "baliho"
+    service: "baliho",
+    examples: []
   },
   {
     id: "spanduk-lainnya",
     label: "Spanduk Lainnya",
     cover: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_600/v1798513785/Gemini_Generated_Image_7_xwspk4.jpg",
-    prefix: "ex-spanduk",
-    service: "spanduk"
+    service: "spanduk",
+    examples: []
   },
   {
     id: "baliho",
     label: "Baliho",
     cover: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_600/v1798513796/Gemini_Generated_Image_8_z90dcs.jpg",
-    prefix: "ex-baliho",
-    service: "baliho"
+    service: "baliho",
+    examples: []
   },
   {
     id: "stand-banner",
     label: "Stand Banner",
     cover: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_600/v1798515205/Gemini_Generated_Image_13_bduoln.jpg",
-    prefix: "ex-standbanner",
-    service: "stand-banner"
+    service: "stand-banner",
+    examples: []
   },
   {
     id: "website",
     label: "Website & Web App",
     cover: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_600/v1798514399/Gemini_Generated_Image_11_usz4lg.jpg",
-    prefix: "ex-website",
-    service: "web-app"
+    service: "web-app",
+    examples: []
   },
   {
     id: "npwp",
     label: "Jasa NPWP",
     cover: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_600/v1798513797/Gemini_Generated_Image_12_zq1xzb.jpg",
-    prefix: "ex-npwp",
-    service: "npwp"
+    service: "npwp",
+    examples: []
   },
   {
     id: "nib",
     label: "Jasa NIB",
     cover: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_600/v1798513788/Gemini_Generated_Image_10_w9z72i.jpg",
-    prefix: "ex-nib",
-    service: "nib"
+    service: "nib",
+    examples: []
   },
   {
     id: "proposal",
     label: "Jasa Proposal",
     cover: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_600/v1798513785/Gemini_Generated_Image_9_gqdms5.jpg",
-    prefix: "ex-proposal",
-    service: "proposal"
+    service: "proposal",
+    examples: []
   }
 ];
 
+// 2. AMBIL ELEMEN DOM
 const categoryPills = document.getElementById("categoryPills");
 const coverflowStage = document.getElementById("coverflowStage");
 const coverflowCounter = document.getElementById("coverflowCounter");
-const prevSlideBtn = document.getElementById("prevSlide");
-const nextSlideBtn = document.getElementById("nextSlide");
-const btnViewDesigns = document.getElementById("btnViewDesigns");
+const btnPrevCard = document.getElementById("btnPrevCard");
+const btnNextCard = document.getElementById("btnNextCard");
+const btnOrderActive = document.getElementById("btnOrderActive");
 
 const designListSection = document.getElementById("designListSection");
 const designListTitle = document.getElementById("designListTitle");
@@ -175,113 +142,112 @@ const btnOrderFromList = document.getElementById("btnOrderFromList");
 
 let activeIndex = 0;
 
-function checkImageExists(url) {
-  return new Promise((resolve) => {
-    const img = new Image();
-    img.onload = () => resolve(true);
-    img.onerror = () => resolve(false);
-    img.src = url;
-  });
-}
+// 3. RENDER PILLS & COVERFLOW
+function initGallery() {
+  if (!categoryPills || !coverflowStage) return;
 
-function renderPills() {
   categoryPills.innerHTML = "";
+  coverflowStage.innerHTML = "";
+
   PRINT_CATEGORIES.forEach((cat, idx) => {
-    const btn = document.createElement("button");
-    btn.className = "pill-btn" + (idx === activeIndex ? " active" : "");
-    btn.textContent = cat.label;
-    btn.addEventListener("click", () => {
+    // Tombol kategori (pills)
+    const pill = document.createElement("button");
+    pill.type = "button";
+    pill.className = "pill-btn" + (idx === activeIndex ? " active" : "");
+    pill.textContent = cat.label;
+    pill.addEventListener("click", () => {
       activeIndex = idx;
-      updateCoverflowPositions();
+      updateCoverflow();
       openDesignList(cat);
     });
-    categoryPills.appendChild(btn);
-  });
-}
+    categoryPills.appendChild(pill);
 
-function renderCoverflow() {
-  coverflowStage.innerHTML = "";
-  const total = PRINT_CATEGORIES.length;
-
-  PRINT_CATEGORIES.forEach((cat, idx) => {
+    // Kartu coverflow
     const card = document.createElement("div");
-    card.className = "cf-card " + getPositionClass(idx, activeIndex, total);
+    card.className = "cf-card";
     card.innerHTML = `
       <img src="${cat.cover}" alt="${cat.label}" loading="lazy">
-      <div class="cf-card-zoom">Lihat Desain</div>
       <div class="cf-card-badge">${cat.label}</div>
+      <div class="cf-card-zoom">Lihat Desain</div>
     `;
     card.addEventListener("click", () => {
       if (idx === activeIndex) {
         openDesignList(cat);
       } else {
         activeIndex = idx;
-        updateCoverflowPositions();
+        updateCoverflow();
       }
     });
     coverflowStage.appendChild(card);
   });
 
-  coverflowCounter.textContent = `${activeIndex + 1} / ${total}`;
-  renderPills();
+  updateCoverflow();
 }
 
-function updateCoverflowPositions() {
-  const cards = coverflowStage.querySelectorAll(".cf-card");
-  const total = cards.length;
-  cards.forEach((card, idx) => {
-    card.className = "cf-card " + getPositionClass(idx, activeIndex, total);
+function updateCoverflow() {
+  const total = PRINT_CATEGORIES.length;
+  const pills = categoryPills ? categoryPills.querySelectorAll(".pill-btn") : [];
+  const cards = coverflowStage ? coverflowStage.querySelectorAll(".cf-card") : [];
+
+  pills.forEach((p, i) => p.classList.toggle("active", i === activeIndex));
+
+  cards.forEach((card, i) => {
+    card.className = "cf-card";
+    let diff = i - activeIndex;
+    if (diff > total / 2) diff -= total;
+    if (diff < -total / 2) diff += total;
+
+    if (diff === 0) card.classList.add("pos-center");
+    else if (diff === -1) card.classList.add("pos-left-1");
+    else if (diff === 1) card.classList.add("pos-right-1");
+    else if (diff === -2) card.classList.add("pos-left-2");
+    else if (diff === 2) card.classList.add("pos-right-2");
+    else card.classList.add("pos-hidden");
   });
-  coverflowCounter.textContent = `${activeIndex + 1} / ${total}`;
-  document.querySelectorAll(".pill-btn").forEach((b, i) => {
-    b.classList.toggle("active", i === activeIndex);
-  });
-}
 
-function getPositionClass(idx, active, total) {
-  if (idx === active) return "pos-center";
-  const diff = (idx - active + total) % total;
-  if (diff === 1) return "pos-right-1";
-  if (diff === total - 1) return "pos-left-1";
-  if (diff === 2 && total >= 4) return "pos-right-2";
-  if (diff === total - 2 && total >= 4) return "pos-left-2";
-  return "pos-hidden";
-}
-
-prevSlideBtn.addEventListener("click", () => {
-  activeIndex = (activeIndex - 1 + PRINT_CATEGORIES.length) % PRINT_CATEGORIES.length;
-  updateCoverflowPositions();
-});
-
-nextSlideBtn.addEventListener("click", () => {
-  activeIndex = (activeIndex + 1) % PRINT_CATEGORIES.length;
-  updateCoverflowPositions();
-});
-
-btnViewDesigns.addEventListener("click", () => {
-  openDesignList(PRINT_CATEGORIES[activeIndex]);
-});
-
-// Buka Daftar Desain Menurun ke Bawah
-async function openDesignList(cat) {
-  designListTitle.textContent = `Daftar Desain ${cat.label}`;
-  designListContainer.innerHTML = `<p style="color:#64748b; padding:18px;">Memuat contoh desain...</p>`;
-  designListSection.style.display = "block";
-  btnOrderFromList.onclick = () => openOrderModal(cat.service, cat.label);
-
-  // Scroll halus ke daftar desain
-  setTimeout(() => {
-    designListSection.scrollIntoView({ behavior: "smooth", block: "start" });
-  }, 80);
-
-  const items = [{ title: `${cat.label} — Utama`, src: cat.cover, service: cat.service }];
-  // Otomatis deteksi file tambahan ex-[prefix]1.jpg s/d 20.jpg di folder images/
-  for (let i = 1; i <= 20; i++) {
-    const path = `images/${cat.prefix}${i}.jpg`;
-    if (await checkImageExists(path)) {
-      items.push({ title: `${cat.label} #${i}`, src: path, service: cat.service });
-    }
+  if (coverflowCounter) {
+    coverflowCounter.textContent = `${activeIndex + 1} / ${total} — ${PRINT_CATEGORIES[activeIndex].label}`;
   }
+
+  if (btnOrderActive) {
+    const activeCat = PRINT_CATEGORIES[activeIndex];
+    btnOrderActive.onclick = () => openOrderModal(activeCat.service, activeCat.label);
+  }
+}
+
+if (btnPrevCard) {
+  btnPrevCard.addEventListener("click", () => {
+    activeIndex = (activeIndex - 1 + PRINT_CATEGORIES.length) % PRINT_CATEGORIES.length;
+    updateCoverflow();
+  });
+}
+
+if (btnNextCard) {
+  btnNextCard.addEventListener("click", () => {
+    activeIndex = (activeIndex + 1) % PRINT_CATEGORIES.length;
+    updateCoverflow();
+  });
+}
+
+// 4. MODAL DAFTAR DESAIN (Muncul Instan Tanpa Scroll)
+function openDesignList(cat) {
+  if (!designListSection || !designListContainer) return;
+
+  if (designListTitle) {
+    designListTitle.textContent = `Daftar Desain ${cat.label}`;
+  }
+
+  if (btnOrderFromList) {
+    btnOrderFromList.onclick = () => {
+      closeDesignList();
+      openOrderModal(cat.service, cat.label);
+    };
+  }
+
+  const items = [
+    { title: `${cat.label} — Utama`, src: cat.cover, service: cat.service },
+    ...(cat.examples || []).map((ex) => ({ ...ex, service: cat.service }))
+  ];
 
   designListContainer.innerHTML = "";
   items.forEach((item) => {
@@ -297,264 +263,64 @@ async function openDesignList(cat) {
     div.addEventListener("click", () => openLightbox(item, cat));
     designListContainer.appendChild(div);
   });
+
+  designListSection.classList.add("open");
+  document.body.style.overflow = "hidden";
 }
 
 function closeDesignList() {
-  designListSection.style.display = "none";
+  if (!designListSection) return;
+  designListSection.classList.remove("open");
+  document.body.style.overflow = "";
 }
 
-// 4. FULLSCREEN LIGHTBOX
-const lightbox = document.getElementById("lightbox");
-const lightboxImg = document.getElementById("lightboxImg");
-const lightboxCaption = document.getElementById("lightboxCaption");
-const btnOrderFromLightbox = document.getElementById("btnOrderFromLightbox");
-let lightboxSelection = null;
+// 5. LIGHTBOX ZOOM GAMBAR (Aman jika elemen belum ada)
+function openLightbox(item, cat) {
+  const lb = document.getElementById("imageLightbox") || document.getElementById("lightboxModal");
+  const lbImg = document.getElementById("lightboxImg");
+  const lbCaption = document.getElementById("lightboxCaption");
 
-function openLightbox(item, category) {
-  lightboxSelection = { item, category };
-  lightboxImg.src = item.src;
-  lightboxCaption.textContent = item.title;
-  lightbox.classList.add("open");
-}
-function closeLightbox() { lightbox.classList.remove("open"); }
-lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
-btnOrderFromLightbox.addEventListener("click", () => {
-  if (!lightboxSelection) return;
-  closeLightbox();
-  openOrderModal(lightboxSelection.item.service || lightboxSelection.category.service, lightboxSelection.item.title);
-});
-
-// 5. FORM PEMESANAN MENGAMBANG & KALKULATOR (Dukung m, cm, mm)
-const orderModal = document.getElementById("orderModal");
-const serviceSelect = document.getElementById("serviceSelect");
-const printFields = document.getElementById("printFields");
-const standQtyField = document.getElementById("standQtyField");
-const designToggleWrap = document.getElementById("designToggleWrap");
-const btnToggleDesign = document.getElementById("btnToggleDesign");
-const toggleDesignText = document.getElementById("toggleDesignText");
-const bannerPanjang = document.getElementById("bannerPanjang");
-const bannerLebar = document.getElementById("bannerLebar");
-const unitPanjang = document.getElementById("unitPanjang");
-const unitLebar = document.getElementById("unitLebar");
-const bannerQty = document.getElementById("bannerQty");
-const standQty = document.getElementById("standQty");
-const totalPriceDisplay = document.getElementById("totalPriceDisplay");
-const priceNote = document.getElementById("priceNote");
-const selectedTemplateBox = document.getElementById("selectedTemplateBox");
-const selectedTemplateLabel = document.getElementById("selectedTemplateLabel");
-
-let selectedTemplateName = "";
-let includeDesignFee = false;
-
-const PRICES = {
-  meterSpanduk: 35000,
-  desainSpanduk: 15000,
-  standBanner: 120000,
-  npwp: 100000,
-  nib: 300000,
-  proposal: 300000,
-  webApp: 1000000
-};
-
-function setSize(p, up = "m", l = 1, ul = "m") {
-  bannerPanjang.value = p;
-  unitPanjang.value = up;
-  bannerLebar.value = l;
-  unitLebar.value = ul;
-  calculatePrice();
-}
-
-function toMeter(nilai, satuan) {
-  if (satuan === "cm") return nilai / 100;
-  if (satuan === "mm") return nilai / 1000;
-  return nilai;
-}
-
-function openOrderModal(serviceId = "spanduk", templateLabel = "") {
-  serviceSelect.value = serviceId;
-  if (templateLabel) {
-    selectedTemplateName = templateLabel;
-    selectedTemplateLabel.textContent = `Contoh Desain: ${templateLabel}`;
-    selectedTemplateBox.style.display = "flex";
-  } else if (!selectedTemplateName) {
-    selectedTemplateBox.style.display = "none";
-  }
-  updateCalcFields();
-  orderModal.classList.add("open");
-}
-
-function closeOrderModal() { orderModal.classList.remove("open"); }
-orderModal.addEventListener("click", (e) => { if (e.target === orderModal) closeOrderModal(); });
-function clearSelectedTemplate() { selectedTemplateName = ""; selectedTemplateBox.style.display = "none"; }
-
-function toggleDesignFee() {
-  includeDesignFee = !includeDesignFee;
-  if (includeDesignFee) {
-    btnToggleDesign.classList.add("active");
-    toggleDesignText.textContent = "✓ Jasa Desain Ditambahkan (+Rp15.000) — Tekan untuk batal";
+  if (lb && lbImg) {
+    lbImg.src = item.src;
+    if (lbCaption) lbCaption.textContent = item.title || cat.label;
+    lb.classList.add("open");
+    lb.style.display = "flex";
   } else {
-    btnToggleDesign.classList.remove("active");
-    toggleDesignText.textContent = "+ Tambah Jasa Desain (Belum punya desain) — Rp15.000";
+    window.open(item.src, "_blank");
   }
-  calculatePrice();
 }
 
-function updateCalcFields() {
-  const service = serviceSelect.value;
-  if (service === "spanduk" || service === "baliho") {
-    printFields.style.display = "block";
-    standQtyField.style.display = "none";
-    designToggleWrap.style.display = "block";
-  } else if (service === "stand-banner") {
-    printFields.style.display = "none";
-    standQtyField.style.display = "flex";
-    designToggleWrap.style.display = "block";
-  } else {
-    printFields.style.display = "none";
-    standQtyField.style.display = "none";
-    designToggleWrap.style.display = "none";
+function closeLightbox() {
+  const lb = document.getElementById("imageLightbox") || document.getElementById("lightboxModal");
+  if (lb) {
+    lb.classList.remove("open");
+    lb.style.display = "none";
   }
-  calculatePrice();
 }
 
-function calculatePrice() {
-  const service = serviceSelect.value;
-  let total = 0;
-
-  if (service === "spanduk" || service === "baliho") {
-    const pMeter = toMeter(parseFloat(bannerPanjang.value) || 0, unitPanjang.value);
-    const lMeter = toMeter(parseFloat(bannerLebar.value) || 0, unitLebar.value);
-    const qty = parseInt(bannerQty.value) || 1;
-    let hargaPerPcs = pMeter * lMeter * PRICES.meterSpanduk;
-    if (includeDesignFee) hargaPerPcs += PRICES.desainSpanduk;
-    total = Math.round(hargaPerPcs * qty);
-    priceNote.textContent = includeDesignFee
-      ? `*Luas ${(pMeter * lMeter).toFixed(3)} m² | Cetak Rp35.000/m² + Desain Rp15.000.`
-      : `*Luas ${(pMeter * lMeter).toFixed(3)} m² | Cetak Rp35.000/m² (belum termasuk desain).`;
-  } else if (service === "stand-banner") {
-    const qty = parseInt(standQty.value) || 1;
-    total = (PRICES.standBanner + (includeDesignFee ? PRICES.desainSpanduk : 0)) * qty;
-    priceNote.textContent = includeDesignFee
-      ? "*Stand Banner Rp120.000 + Jasa Desain Rp15.000."
-      : "*Stand Banner Rp120.000 / unit (belum termasuk jasa desain).";
-  } else if (service === "npwp") {
-    total = PRICES.npwp;
-    priceNote.textContent = "*Urus NPWP resmi + cetak jadi kartu fisik.";
-  } else if (service === "nib") {
-    total = PRICES.nib;
-    priceNote.textContent = "*Penerbitan Nomor Induk Berusaha (NIB) resmi.";
-  } else if (service === "proposal") {
-    priceNote.textContent = "*Mulai Rp300.000 tergantung kerumitan & ketebalan.";
-    totalPriceDisplay.textContent = "Mulai Rp300.000";
-    return;
-  } else if (service === "web-app") {
-    priceNote.textContent = "*Mulai Rp1.000.000 tergantung fitur (via semetonweb.store).";
-    totalPriceDisplay.textContent = "Mulai Rp1.000.000";
+// 6. ORDER VIA WHATSAPP
+function openOrderModal(service, label) {
+  const modal = document.getElementById("orderModal");
+  if (modal) {
+    modal.classList.add("open");
+    const select = document.getElementById("orderService") || modal.querySelector("select");
+    if (select && service) select.value = service;
     return;
   }
 
-  totalPriceDisplay.textContent = "Rp" + total.toLocaleString("id-ID");
+  const text = encodeURIComponent(
+    `Halo RAYA BANNER, saya mau pesan *${label || service}*. Mohon info harga dan prosesnya.`
+  );
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, "_blank");
 }
 
-function sendToWhatsApp(event) {
-  event.preventDefault();
-  const serviceText = serviceSelect.options[serviceSelect.selectedIndex].text;
-  const serviceValue = serviceSelect.value;
-  const custName = document.getElementById("custName").value.trim();
-  const custPhone = document.getElementById("custPhone").value.trim();
-  const notes = document.getElementById("orderNotes").value.trim();
-  const estTotal = totalPriceDisplay.textContent;
-
-  let detailOrder = selectedTemplateName ? `\n- Contoh Desain: ${selectedTemplateName}` : "";
-  if (serviceValue === "spanduk" || serviceValue === "baliho") {
-    detailOrder += `\n- Ukuran: ${bannerPanjang.value} ${unitPanjang.value} x ${bannerLebar.value} ${unitLebar.value}\n- Jumlah: ${bannerQty.value} Pcs\n- Jasa Desain: ${includeDesignFee ? "Ya (+Rp15.000)" : "Tidak (Punya file sendiri)"}`;
-  } else if (serviceValue === "stand-banner") {
-    detailOrder += `\n- Jumlah: ${standQty.value} Unit\n- Jasa Desain: ${includeDesignFee ? "Ya (+Rp15.000)" : "Tidak"}`;
-  }
-
-  const msg = `*PESANAN BARU — RAYA BANNER*
-----------------------------
-*Nama:* ${custName}
-*No. HP:* ${custPhone}
-*Layanan:* ${serviceText}${detailOrder}
-*Catatan:* ${notes || "-"}
-----------------------------
-*Estimasi Total:* ${estTotal}`;
-
-  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
-}
-
-renderCoverflow();
-updateCalcFields();
-
-// 6. MODE DISPLAY / VIDEO OTOMATIS (IKON SAJA, KHUSUS DESKTOP)
-let isDisplayPlaying = false;
-let displayScrollTimer = null;
-let displayPauseTimer = null;
-let galleryAutoTimer = null;
-
-function toggleDisplayMode() {
-  const btn = document.getElementById("btnDisplayMode");
-  const icon = document.getElementById("displayModeIcon");
-
-  if (!isDisplayPlaying) {
-    isDisplayPlaying = true;
-    btn.classList.add("playing");
-    icon.textContent = "❚❚";
-
-    if (document.documentElement.requestFullscreen) {
-      document.documentElement.requestFullscreen().catch(() => {});
-    }
-
-    galleryAutoTimer = setInterval(() => {
-      activeIndex = (activeIndex + 1) % PRINT_CATEGORIES.length;
-      updateCoverflowPositions();
-    }, 3500);
-
-    window.scrollTo({ top: 0, behavior: "smooth" });
-    setTimeout(startAutoScrollLoop, 1200);
-  } else {
-    stopDisplayMode();
-  }
-}
-
-function startAutoScrollLoop() {
-  if (!isDisplayPlaying) return;
-  clearInterval(displayScrollTimer);
-
-  displayScrollTimer = setInterval(() => {
-    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-    if (window.scrollY >= maxScroll - 2) {
-      clearInterval(displayScrollTimer);
-      displayPauseTimer = setTimeout(() => {
-        if (!isDisplayPlaying) return;
-        window.scrollTo({ top: 0, behavior: "smooth" });
-        setTimeout(startAutoScrollLoop, 2000);
-      }, 4000);
-    } else {
-      window.scrollBy(0, 1);
-    }
-  }, 18);
-}
-
-function stopDisplayMode() {
-  isDisplayPlaying = false;
-  clearInterval(displayScrollTimer);
-  clearTimeout(displayPauseTimer);
-  clearInterval(galleryAutoTimer);
-
-  const btn = document.getElementById("btnDisplayMode");
-  const icon = document.getElementById("displayModeIcon");
-  if (btn) btn.classList.remove("playing");
-  if (icon) icon.textContent = "▶";
-
-  if (document.fullscreenElement && document.exitFullscreen) {
-    document.exitFullscreen().catch(() => {});
-  }
-}
-
-document.addEventListener("fullscreenchange", () => {
-  if (!document.fullscreenElement && isDisplayPlaying) {
-    stopDisplayMode();
+// 7. TUTUP MODAL DENGAN TOMBOL ESC
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    closeLightbox();
+    closeDesignList();
   }
 });
+
+// 8. JALANKAN SAAT HALAMAN SIAP
+document.addEventListener("DOMContentLoaded", initGallery);
