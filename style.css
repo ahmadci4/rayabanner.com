@@ -141,124 +141,97 @@ body {
 .swatch[data-theme="theme-violet"] { background: #503d9e; }
 .swatch.active { transform: scale(1.22); border-color: #fff; }
 
-/* 2. LAYANAN CETAK — COVERFLOW GALLERY */
-.gallery-section {
-  padding: 84px 4% 72px;
-  background: #ffffff;
-  text-align: center;
-  overflow: hidden;
-}
-.gallery-eyebrow {
-  display: inline-block; font-size: 0.72rem; font-weight: 700;
-  letter-spacing: 2px; color: #64748b; margin-bottom: 8px;
-}
-.gallery-heading {
-  font-size: clamp(1.85rem, 3.8vw, 2.65rem); font-weight: 800; color: #111827; margin-bottom: 8px;
-}
-.gallery-sub { font-size: 0.92rem; color: #6b7280; margin-bottom: 26px; max-width: 580px; margin-inline: auto; }
-
-.category-pills {
-  display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
-  max-width: 960px; margin: 0 auto 38px;
-}
-.pill-btn {
-  padding: 7px 18px; border-radius: 999px;
-  border: 1px solid #d1d5db; background: #fff; color: #374151;
-  font-size: 0.8rem; font-weight: 600; cursor: pointer; font-family: inherit;
-  transition: all 0.2s ease;
-}
-.pill-btn:hover { border-color: #111827; color: #111827; }
-.pill-btn.active {
-  background: #0f172a; border-color: #0f172a; color: #fff;
-}
-
-.coverflow-wrapper {
-  position: relative; width: 100%; max-width: 1120px;
-  margin: 0 auto; height: 390px; display: flex; align-items: center; justify-content: center;
-}
-.coverflow-stage { position: relative; width: 100%; height: 100%; }
-
-.cf-card {
-  position: absolute; top: 50%; left: 50%;
-  width: min(68vw, 310px); height: 350px;
-  border-radius: 20px; overflow: hidden;
-  background: #0f172a; box-shadow: 0 22px 44px rgba(15, 23, 42, 0.2);
-  cursor: pointer; user-select: none;
-  transition: transform 0.5s var(--ease-smooth), opacity 0.45s ease;
-}
-.cf-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.cf-card-badge {
-  position: absolute; bottom: 12px; left: 12px;
-  background: rgba(15, 23, 42, 0.82); color: #fff;
-  padding: 6px 14px; border-radius: 999px; font-size: 0.74rem; font-weight: 700;
+/* MODAL DAFTAR DESAIN */
+.design-modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  background: rgba(15, 23, 42, 0.78);
   backdrop-filter: blur(6px);
+  padding: 20px;
+  overflow-y: auto;
+  align-items: flex-start;
+  justify-content: center;
 }
-.cf-card-zoom {
-  position: absolute; top: 12px; right: 12px;
-  padding: 5px 10px; border-radius: 999px;
-  background: rgba(255,255,255,0.92); color: #111827;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 0.72rem; font-weight: 800; opacity: 0; transition: opacity 0.25s;
-}
-.cf-card.pos-center .cf-card-zoom { opacity: 1; }
 
-.cf-card.pos-center  { transform: translate(-50%, -50%) scale(1.06); z-index: 10; opacity: 1; }
-.cf-card.pos-left-1  { transform: translate(-112%, -50%) scale(0.84); z-index: 7; opacity: 0.92; }
-.cf-card.pos-right-1 { transform: translate(12%, -50%) scale(0.84); z-index: 7; opacity: 0.92; }
-.cf-card.pos-left-2  { transform: translate(-165%, -50%) scale(0.68); z-index: 4; opacity: 0.65; }
-.cf-card.pos-right-2 { transform: translate(65%, -50%) scale(0.68); z-index: 4; opacity: 0.65; }
-.cf-card.pos-hidden  { transform: translate(-50%, -50%) scale(0.5); z-index: 1; opacity: 0; pointer-events: none; }
+.design-modal-overlay.open {
+  display: flex;
+}
 
-.coverflow-controls {
-  display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 22px;
+.design-modal-panel {
+  background: #ffffff;
+  width: 100%;
+  max-width: 960px;
+  border-radius: 20px;
+  padding: 24px;
+  margin: 24px auto;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  animation: modalFadeIn 0.2s ease-out;
 }
-.circle-nav-btn {
-  width: 40px; height: 40px; border-radius: 50%;
-  border: 1px solid #9ca3af; background: #fff; color: #111827;
-  font-size: 1rem; font-weight: 700; cursor: pointer; transition: all 0.2s;
-}
-.circle-nav-btn:hover { background: #111827; color: #fff; border-color: #111827; }
-.btn-order-active {
-  padding: 11px 26px; border-radius: 999px; border: none;
-  background: var(--accent-orange); color: #fff; font-weight: 700; font-size: 0.88rem;
-  cursor: pointer; font-family: inherit; box-shadow: 0 8px 18px rgba(255, 122, 0, 0.25);
-}
-.coverflow-counter { margin-top: 10px; font-size: 0.8rem; font-weight: 600; color: #6b7280; }
 
-/* DAFTAR DESAIN MENURUN (VERTICAL SHOWCASE) */
-.design-list-section {
-  max-width: 900px;
-  margin: 44px auto 0;
-  padding: 32px 24px;
-  border-radius: 24px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.06);
-  animation: fadeSlideDown 0.4s var(--ease-smooth);
+@keyframes modalFadeIn {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
-@keyframes fadeSlideDown {
-  from { opacity: 0; transform: translateY(-16px); }
-  to { opacity: 1; transform: translateY(0); }
+
+.design-modal-panel .design-list-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: left;
 }
-.design-list-header { text-align: center; margin-bottom: 24px; }
+
 .dl-eyebrow {
-  display: inline-block; font-size: 0.72rem; font-weight: 700;
-  letter-spacing: 2px; color: var(--accent-orange); margin-bottom: 4px;
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--accent-orange);
+  margin-bottom: 4px;
 }
-.design-list-header h3 { font-size: clamp(1.4rem, 3vw, 2rem); color: var(--dark-blue); margin-bottom: 6px; }
-.dl-hint { font-size: 0.9rem; font-weight: 600; color: #475569; margin-bottom: 16px; }
-.dl-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+
+.dl-hint {
+  font-size: 0.82rem;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+.dl-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
 .btn-close-list {
-  padding: 10px 20px; border-radius: 999px; border: 1px solid #cbd5e1;
-  background: #fff; color: #334155; font-size: 0.85rem; font-weight: 700; cursor: pointer;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #0f172a;
+  font-weight: 700;
+  font-size: 0.84rem;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.2s ease;
 }
-.btn-close-list:hover { background: #e2e8f0; }
+
+.btn-close-list:hover {
+  background: #e2e8f0;
+}
 
 .design-list-container {
   display: flex;
   flex-direction: column;
   gap: 20px;
 }
+
 .dl-item {
   position: relative;
   border-radius: 16px;
@@ -269,16 +242,19 @@ body {
   cursor: pointer;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
+
 .dl-item:hover {
   transform: translateY(-3px);
   box-shadow: 0 16px 32px rgba(15, 23, 42, 0.12);
 }
+
 .dl-item img {
   width: 100%;
   height: auto;
   display: block;
   object-fit: cover;
 }
+
 .dl-item-footer {
   display: flex;
   justify-content: space-between;
@@ -289,6 +265,7 @@ body {
   font-weight: 700;
   color: var(--dark-blue);
 }
+
 .dl-item-footer span:last-child {
   font-size: 0.78rem;
   color: var(--accent-orange);
