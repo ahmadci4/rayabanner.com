@@ -574,3 +574,66 @@ document.addEventListener("DOMContentLoaded", () => {
 document.addEventListener("DOMContentLoaded", () => {
   initContestPopup();
 });
+// 14. DUKUNGAN TOMBOL "BACK" DI HP (Tutup Modal, Bukan Keluar Website)
+function pushModalHistory(modalName) {
+  if (history.state?.rbModal !== modalName) {
+    history.pushState({ rbModal: modalName }, "");
+  }
+}
+
+// Intercept saat membuka modal/pop-up agar masuk ke history browser
+const _origOpenDesignList = openDesignList;
+openDesignList = function (cat) {
+  pushModalHistory("designList");
+  _origOpenDesignList(cat);
+};
+
+const _origOpenLightbox = openLightbox;
+openLightbox = function (item, cat) {
+  pushModalHistory("lightbox");
+  _origOpenLightbox(item, cat);
+};
+
+const _origOpenOrderModal = openOrderModal;
+openOrderModal = function (service, templateName = "") {
+  pushModalHistory("orderModal");
+  _origOpenOrderModal(service, templateName);
+};
+
+const _origInitContestPopup = initContestPopup;
+initContestPopup = function () {
+  if (sessionStorage.getItem("rb_contest_popup_shown")) return;
+  setTimeout(() => {
+    const popup = document.getElementById("contestPopup");
+    if (popup) {
+      pushModalHistory("contestPopup");
+      popup.classList.add("open");
+      sessionStorage.setItem("rb_contest_popup_shown", "1");
+    }
+  }, 7000);
+};
+
+// Saat tombol "Back" di HP ditekan
+window.addEventListener("popstate", () => {
+  const lb = document.getElementById("lightbox");
+  const dl = document.getElementById("designListSection");
+  const om = document.getElementById("orderModal");
+  const cp = document.getElementById("contestPopup");
+
+  if (lb && lb.classList.contains("open")) {
+    closeLightbox();
+    return;
+  }
+  if (cp && cp.classList.contains("open")) {
+    closeContestPopup();
+    return;
+  }
+  if (om && om.classList.contains("open")) {
+    closeOrderModal();
+    return;
+  }
+  if (dl && dl.classList.contains("open")) {
+    closeDesignList();
+    return;
+  }
+});
