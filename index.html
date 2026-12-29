@@ -443,6 +443,20 @@
   <button type="button" id="btnDisplayMode" class="btn-display-mode" onclick="toggleDisplayMode()" title="Play Display Studio">
     <span id="displayModeIcon">▶</span>
   </button>
+   <!-- POP-UP POSTER LOMBA (Muncul 7 Detik Setelah Dibuka) -->
+  <div id="contestPopup" class="contest-popup-overlay" onclick="if(event.target===this) closeContestPopup()">
+    <div class="contest-popup-card">
+      <button type="button" class="contest-popup-close" onclick="closeContestPopup()" aria-label="Tutup">&times;</button>
+      <a href="#lomba-desain" onclick="closeContestPopup()">
+        <img
+          src="https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_800/v1798525702/Gemini_Generated_Image_14_ldnyuy.jpg"
+          alt="Lomba Desain Poster Promosi RAYA BANNER"
+          loading="lazy"
+        >
+        <div class="contest-popup-cta">Ikuti Lomba &amp; Kirim Karya →</div>
+      </a>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 
