@@ -517,3 +517,44 @@ document.addEventListener("DOMContentLoaded", () => {
   initReveal();
   calculatePrice();
 });
+// 11. POP-UP POSTER LOMBA (Muncul 7 detik setelah dibuka, 1x per sesi)
+function closeContestPopup() {
+  const popup = document.getElementById("contestPopup");
+  if (popup) popup.classList.remove("open");
+}
+
+function initContestPopup() {
+  if (sessionStorage.getItem("rb_contest_popup_shown")) return;
+  setTimeout(() => {
+    const popup = document.getElementById("contestPopup");
+    if (popup) {
+      popup.classList.add("open");
+      sessionStorage.setItem("rb_contest_popup_shown", "1");
+    }
+  }, 7000);
+}
+
+// 12. KIRIM PENDAFTARAN LOMBA KE WHATSAPP
+function submitContestForm(e) {
+  e.preventDefault();
+  const name = document.getElementById("cName").value.trim();
+  const phone = document.getElementById("cPhone").value.trim();
+  const origin = document.getElementById("cOrigin").value.trim() || "-";
+  const tool = document.getElementById("cTool").value;
+  const link = document.getElementById("cLink").value.trim();
+
+  let msg = `Halo *RAYA BANNER*, saya mau daftar *Lomba Desain Poster Promosi*:\n\n`;
+  msg += `*Nama:* ${name}\n`;
+  msg += `*No. WA:* ${phone}\n`;
+  msg += `*Asal / Instansi:* ${origin}\n`;
+  msg += `*Tools:* ${tool}\n`;
+  msg += `*Link Karya:* ${link}\n\n`;
+  msg += `Terima kasih!`;
+
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+  e.target.reset();
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  initContestPopup();
+});
