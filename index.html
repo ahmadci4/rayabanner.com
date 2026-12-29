@@ -46,7 +46,6 @@
         </div>
       </div>
 
-
       <div class="hero-right">
         <p class="hero-desc">
           Kami membantu UMKM, instansi, dan acara di Lombok Utara tampil profesional lewat cetak presisi tinggi dan layanan digital terpercaya.
@@ -62,7 +61,7 @@
     </div>
   </section>
 
-  <!-- 2. LAYANAN CETAK (COVERFLOW GALLERY -> KLIK MUNCUL DAFTAR MENURUN) -->
+  <!-- 2. LAYANAN CETAK (COVERFLOW GALLERY -> KLIK MUNCUL MODAL INSTAN) -->
   <section id="layanan" class="gallery-section">
     <div class="gallery-header-wrap">
       <span class="gallery-eyebrow">GALLERY & LAYANAN CETAK</span>
@@ -79,35 +78,35 @@
     </div>
 
     <div class="coverflow-controls">
-      <button type="button" class="circle-nav-btn" id="prevSlide" aria-label="Sebelumnya">&#8592;</button>
-      <button type="button" class="circle-nav-btn" id="nextSlide" aria-label="Berikutnya">&#8594;</button>
+      <button type="button" class="circle-nav-btn" id="btnPrevCard" aria-label="Sebelumnya">&#8592;</button>
+      <button type="button" class="circle-nav-btn" id="btnNextCard" aria-label="Berikutnya">&#8594;</button>
     </div>
     <div style="margin-top: 14px;">
-      <button type="button" class="btn-order-active" id="btnViewDesigns">Lihat Daftar Desain</button>
+      <button type="button" class="btn-order-active" id="btnOrderActive">Pesan Kategori Ini</button>
     </div>
 
     <p class="coverflow-counter" id="coverflowCounter">1 / 1</p>
 
-    <!-- DAFTAR DESAIN MENURUN (Muncul saat kategori/kartu diklik) -->
-       <div id="designListSection" class="design-modal-overlay" onclick="if(event.target===this) closeDesignList()">
-        <div class="design-modal-panel">
-          <div class="design-list-header">
-            <div>
-              <span class="dl-eyebrow">CONTOH DESAIN</span>
-              <h3 id="designListTitle">Daftar Desain</h3>
-              <p class="dl-hint">Klik gambar untuk memperbesar</p>
-            </div>
-            <div class="dl-actions">
-              <button type="button" class="btn-orange" id="btnOrderFromList">Pesan Kategori Ini</button>
-              <button type="button" class="btn-close-list" onclick="closeDesignList()">← Kembali</button>
-            </div>
+    <!-- MODAL DAFTAR DESAIN (Muncul langsung di atas halaman) -->
+    <div id="designListSection" class="design-modal-overlay" onclick="if(event.target===this) closeDesignList()">
+      <div class="design-modal-panel">
+        <div class="design-list-header">
+          <div>
+            <span class="dl-eyebrow">CONTOH DESAIN</span>
+            <h3 id="designListTitle">Daftar Desain</h3>
+            <p class="dl-hint">Klik gambar untuk memperbesar</p>
           </div>
-          <div id="designListContainer" class="design-list-container"></div>
+          <div class="dl-actions">
+            <button type="button" class="btn-orange" id="btnOrderFromList">Pesan Kategori Ini</button>
+            <button type="button" class="btn-close-list" onclick="closeDesignList()">← Kembali</button>
+          </div>
         </div>
+        <div id="designListContainer" class="design-list-container"></div>
       </div>
+    </div>
+  </section>
 
-
-  <!-- 3. LAYANAN LAINNYA (SUDAH MENGGUNAKAN GAMBAR CLOUDINARY) -->
+  <!-- 3. LAYANAN LAINNYA -->
   <section id="layanan-lainnya" class="other-services-section">
     <div class="other-header">
       <span class="gallery-eyebrow">SOLUSI DIGITAL & LEGALITAS</span>
@@ -116,7 +115,6 @@
     </div>
 
     <div class="other-grid">
-      <!-- Pembuatan Website -> langsung ke semetonweb.store -->
       <a href="https://semetonweb.store" target="_blank" rel="noopener" class="other-card highlight-web">
         <div class="other-badge">Anak Perusahaan RAYA BANNER</div>
         <div class="other-card-img-wrap">
@@ -130,7 +128,6 @@
         </div>
       </a>
 
-      <!-- NPWP -->
       <div class="other-card" onclick="openOrderModal('npwp')">
         <div class="other-card-img-wrap">
           <img src="https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_600/v1798513797/Gemini_Generated_Image_12_zq1xzb.jpg" alt="Pembuatan NPWP + Cetak Kartu" loading="lazy" class="other-card-img">
@@ -143,7 +140,6 @@
         </div>
       </div>
 
-      <!-- NIB -->
       <div class="other-card" onclick="openOrderModal('nib')">
         <div class="other-card-img-wrap">
           <img src="https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_600/v1798513788/Gemini_Generated_Image_10_w9z72i.jpg" alt="Pembuatan NIB" loading="lazy" class="other-card-img">
@@ -156,7 +152,6 @@
         </div>
       </div>
 
-      <!-- Proposal -->
       <div class="other-card" onclick="openOrderModal('proposal')">
         <div class="other-card-img-wrap">
           <img src="https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_600/v1798513785/Gemini_Generated_Image_9_gqdms5.jpg" alt="Pembuatan Proposal" loading="lazy" class="other-card-img">
@@ -171,7 +166,7 @@
     </div>
   </section>
 
-  <!-- 4. WORKSHOP DESAIN GRAFIS (Autoplay tanpa controls) -->
+  <!-- 4. WORKSHOP DESAIN GRAFIS -->
   <section id="workshop" class="features-section">
     <div class="feature-row reveal">
       <div class="feature-text">
@@ -185,7 +180,6 @@
           <source src="https://res.cloudinary.com/dsup83qpv/video/upload/f_auto,q_auto/v1798517423/video-desaingrafis_y1bq3w.mp4" type="video/mp4">
         </video>
       </div>
-
     </div>
 
     <!-- 5. STUDIO -->
@@ -200,7 +194,6 @@
         <img src="https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_800/v1798517497/studio_fct5ex.jpg" alt="Studio RAYA BANNER" loading="lazy">
         <div class="click-hint">Tekan untuk memesan</div>
       </div>
-
     </div>
   </section>
 
@@ -392,7 +385,7 @@
     </div>
   </div>
 
-  <!-- TOMBOL MODE DISPLAY (IKON SAJA, HANYA MUNCUL DI DESKTOP) -->
+  <!-- TOMBOL MODE DISPLAY -->
   <button type="button" id="btnDisplayMode" class="btn-display-mode" onclick="toggleDisplayMode()" title="Play Display Studio">
     <span id="displayModeIcon">▶</span>
   </button>
