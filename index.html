@@ -250,6 +250,60 @@
       </div>
     </div>
   </section>
+  <!-- 8. LOMBA DESAIN POSTER -->
+  <section id="lomba-desain" class="contest-section reveal">
+    <div class="contest-container">
+      <div class="contest-info">
+        <span class="contest-eyebrow">EVENT &amp; KOMPETISI</span>
+        <h2>Lomba Desain Poster<br>Promosi RAYA BANNER</h2>
+        <p class="contest-desc">
+          Punya bakat desain? Ikuti lomba pembuatan poster promosi <strong>RAYA BANNER</strong> dan menangkan <strong>total hadiah jutaan rupiah</strong> untuk <strong>3 pemenang dengan engagement tertinggi</strong>!
+        </p>
+        <ul class="contest-rules">
+          <li>Bebas menggunakan tools apa saja: <strong>CorelDRAW, Photoshop, Canva, bahkan AI</strong>.</li>
+          <li>Desain terpilih berkesempatan <strong>direkrut / digunakan jasanya</strong> oleh RAYA BANNER.</li>
+          <li>Upload karya ke sosial media (IG / TikTok / FB) atau Google Drive (pastikan link <strong>publik</strong>).</li>
+        </ul>
+      </div>
+
+      <div class="contest-form-card">
+        <h3>Kirim Karya Anda</h3>
+        <form id="contestForm" onsubmit="submitContestForm(event)">
+          <div class="c-group">
+            <label for="cName">Nama Lengkap</label>
+            <input type="text" id="cName" placeholder="Nama Anda" required>
+          </div>
+          <div class="c-row">
+            <div class="c-group">
+              <label for="cPhone">No. WhatsApp</label>
+              <input type="tel" id="cPhone" placeholder="08..." required>
+            </div>
+            <div class="c-group">
+              <label for="cOrigin">Asal / Instansi</label>
+              <input type="text" id="cOrigin" placeholder="Umum / Sekolah / Kampus">
+            </div>
+          </div>
+          <div class="c-group">
+            <label for="cTool">Tools yang Digunakan</label>
+            <select id="cTool" required>
+              <option value="Canva">Canva</option>
+              <option value="CorelDRAW">CorelDRAW</option>
+              <option value="Adobe Photoshop">Adobe Photoshop</option>
+              <option value="AI (Gemini / Midjourney / dll)">AI (Gemini / Midjourney / dll)</option>
+              <option value="Lainnya / Gabungan">Lainnya / Gabungan</option>
+            </select>
+          </div>
+          <div class="c-group">
+            <label for="cLink">Link Desain (Sosmed / Google Drive)</label>
+            <input type="url" id="cLink" placeholder="https://..." required>
+          </div>
+          <button type="submit" class="btn-submit-wa" style="width:100%; margin-top:6px;">
+            Kirim Pendaftaran via WhatsApp
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
 
   <!-- FOOTER -->
   <footer class="footer">
