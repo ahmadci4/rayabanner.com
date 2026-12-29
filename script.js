@@ -637,3 +637,36 @@ window.addEventListener("popstate", () => {
     return;
   }
 });
+// 15. SWIPE KIRI/KANAN DI HP UNTUK COVERFLOW GALLERY
+function initCoverflowSwipe() {
+  const stage = document.getElementById("coverflowStage");
+  if (!stage) return;
+
+  let startX = 0;
+  let endX = 0;
+
+  stage.addEventListener("touchstart", (e) => {
+    startX = e.touches[0].clientX;
+  }, { passive: true });
+
+  stage.addEventListener("touchend", (e) => {
+    endX = e.changedTouches[0].clientX;
+    const diff = endX - startX;
+
+    // Minimal geser 40px biar tidak ketuker dengan klik biasa
+    if (Math.abs(diff) > 40) {
+      if (diff < 0) {
+        // Geser ke kiri -> Next
+        activeIndex = (activeIndex + 1) % PRINT_CATEGORIES.length;
+      } else {
+        // Geser ke kanan -> Prev
+        activeIndex = (activeIndex - 1 + PRINT_CATEGORIES.length) % PRINT_CATEGORIES.length;
+      }
+      updateCoverflow();
+    }
+  }, { passive: true });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  initCoverflowSwipe();
+});
