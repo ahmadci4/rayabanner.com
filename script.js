@@ -80,15 +80,85 @@ function setupRichAnimations() {
 setupRichAnimations();
 
 // 3. KATEGORI LAYANAN CETAK (COVERFLOW -> KLIK MUNCUL DAFTAR DESAIN MENURUN)
+// Semua gambar sudah menggunakan CDN Cloudinary yang dioptimasi (f_auto,q_auto,w_600)
 const PRINT_CATEGORIES = [
-  { id: "spanduk-umkm", label: "Spanduk UMKM", cover: "images/umkm.jpg", prefix: "ex-umkm", service: "spanduk" },
-  { id: "spanduk-acara", label: "Spanduk Acara", cover: "images/acara.jpg", prefix: "ex-acara", service: "spanduk" },
-  { id: "spanduk-haribesar", label: "Spanduk Hari Besar", cover: "images/haribesar.jpg", prefix: "ex-haribesar", service: "spanduk" },
-  { id: "spanduk-pemilu", label: "Spanduk Pemilu", cover: "images/pemilu.jpg", prefix: "ex-pemilu", service: "baliho" },
-  { id: "spanduk-lainnya", label: "Spanduk Lainnya", cover: "images/lainnya.jpg", prefix: "ex-spanduk", service: "spanduk" },
-  { id: "baliho", label: "Baliho", cover: "images/baliho.jpg", prefix: "ex-baliho", service: "baliho" },
-  { id: "stand-banner", label: "Stand Banner", cover: "images/stand-banner.jpg", prefix: "ex-standbanner", service: "stand-banner" },
-  { id: "lainnya", label: "Lainnya", cover: "images/lainnya.jpg", prefix: "ex-lainnya", service: "stand-banner" }
+  {
+    id: "spanduk-umkm",
+    label: "Spanduk UMKM",
+    cover: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_600/v1798513784/Gemini_Generated_Image_3_ukaoip.jpg",
+    prefix: "ex-umkm",
+    service: "spanduk"
+  },
+  {
+    id: "spanduk-acara",
+    label: "Spanduk Acara",
+    cover: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_600/v1798513819/Gemini_Generated_Image_4_i8nsux.jpg",
+    prefix: "ex-acara",
+    service: "spanduk"
+  },
+  {
+    id: "spanduk-haribesar",
+    label: "Spanduk Hari Besar",
+    cover: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_600/v1798513803/Gemini_Generated_Image_5_rlpvpf.jpg",
+    prefix: "ex-haribesar",
+    service: "spanduk"
+  },
+  {
+    id: "spanduk-pemilu",
+    label: "Spanduk Pemilu",
+    cover: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_600/v1798513809/Gemini_Generated_Image_6_amh1o9.jpg",
+    prefix: "ex-pemilu",
+    service: "baliho"
+  },
+  {
+    id: "spanduk-lainnya",
+    label: "Spanduk Lainnya",
+    cover: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_600/v1798513785/Gemini_Generated_Image_7_xwspk4.jpg",
+    prefix: "ex-spanduk",
+    service: "spanduk"
+  },
+  {
+    id: "baliho",
+    label: "Baliho",
+    cover: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_600/v1798513796/Gemini_Generated_Image_8_z90dcs.jpg",
+    prefix: "ex-baliho",
+    service: "baliho"
+  },
+  {
+    id: "stand-banner",
+    label: "Stand Banner",
+    cover: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_600/v1798515205/Gemini_Generated_Image_13_bduoln.jpg",
+    prefix: "ex-standbanner",
+    service: "stand-banner"
+  },
+  {
+    id: "website",
+    label: "Website & Web App",
+    cover: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_600/v1798514399/Gemini_Generated_Image_11_usz4lg.jpg",
+    prefix: "ex-website",
+    service: "web-app"
+  },
+  {
+    id: "npwp",
+    label: "Jasa NPWP",
+    cover: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_600/v1798513797/Gemini_Generated_Image_12_zq1xzb.jpg",
+    prefix: "ex-npwp",
+    service: "npwp"
+  },
+  {
+    id: "nib",
+    label: "Jasa NIB",
+    cover: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_600/v1798513788/Gemini_Generated_Image_10_w9z72i.jpg",
+    prefix: "ex-nib",
+    service: "nib"
+  },
+  {
+    id: "proposal",
+    label: "Jasa Proposal",
+    cover: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_600/v1798513785/Gemini_Generated_Image_9_gqdms5.jpg",
+    prefix: "ex-proposal",
+    service: "proposal"
+  }
 ];
 
 const categoryPills = document.getElementById("categoryPills");
@@ -137,7 +207,7 @@ function renderCoverflow() {
     const card = document.createElement("div");
     card.className = "cf-card " + getPositionClass(idx, activeIndex, total);
     card.innerHTML = `
-      <img src="${cat.cover}" alt="${cat.label}">
+      <img src="${cat.cover}" alt="${cat.label}" loading="lazy">
       <div class="cf-card-zoom">Lihat Desain</div>
       <div class="cf-card-badge">${cat.label}</div>
     `;
@@ -218,7 +288,7 @@ async function openDesignList(cat) {
     const div = document.createElement("div");
     div.className = "dl-item";
     div.innerHTML = `
-      <img src="${item.src}" alt="${item.title}">
+      <img src="${item.src}" alt="${item.title}" loading="lazy">
       <div class="dl-item-footer">
         <span>${item.title}</span>
         <span>Klik untuk memperbesar</span>
