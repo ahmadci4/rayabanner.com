@@ -964,17 +964,24 @@ body {
 }
 
 /* Di layar HP agar tidak sempit, turun ke bawah dengan rapi */
+/* Tetap meluncur ke samping (kiri) baik di Laptop maupun HP */
 @media (max-width: 768px) {
+  .nav-wrapper {
+    max-width: calc(100vw - 110px); /* kasih ruang buat logo di kiri */
+  }
+  .nav-links {
+    gap: 12px;
+    overflow-x: auto; /* kalau layar HP sangat kecil, bisa digeser ke samping */
+    scrollbar-width: none;
+  }
+  .nav-links::-webkit-scrollbar {
+    display: none;
+  }
   .nav-wrapper.open .nav-links {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    background: #ffffff;
-    flex-direction: column;
-    padding: 16px 20px;
-    gap: 14px;
-    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.1);
-    max-width: 100%;
+    max-width: 72vw;
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: auto;
   }
 }
+
