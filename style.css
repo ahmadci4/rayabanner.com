@@ -894,3 +894,87 @@ body {
   .contest-container { grid-template-columns: 1fr; gap: 28px; }
   .c-row { grid-template-columns: 1fr; }
 }
+/* TOGGLE NAVBAR KE KIRI */
+.nav-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  transform: translateX(18px);
+  pointer-events: none;
+  transition: max-width 0.4s ease, opacity 0.3s ease, transform 0.35s ease;
+}
+
+.nav-wrapper.open .nav-links {
+  max-width: 720px;
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+.nav-toggle {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+  transition: background 0.2s ease, border-color 0.2s ease;
+  flex-shrink: 0;
+}
+
+.nav-toggle:hover {
+  background: #fff7ed;
+  border-color: var(--accent-orange);
+}
+
+.nav-toggle span {
+  display: block;
+  width: 20px;
+  height: 2.5px;
+  background: var(--dark-blue);
+  border-radius: 2px;
+  transition: transform 0.3s ease, opacity 0.2s ease;
+}
+
+/* Animasi tombol berubah jadi tanda silang (X) saat dibuka */
+.nav-wrapper.open .nav-toggle span:nth-child(1) {
+  transform: translateY(7.5px) rotate(45deg);
+}
+.nav-wrapper.open .nav-toggle span:nth-child(2) {
+  opacity: 0;
+}
+.nav-wrapper.open .nav-toggle span:nth-child(3) {
+  transform: translateY(-7.5px) rotate(-45deg);
+}
+
+/* Di layar HP agar tidak sempit, turun ke bawah dengan rapi */
+@media (max-width: 768px) {
+  .nav-wrapper.open .nav-links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #ffffff;
+    flex-direction: column;
+    padding: 16px 20px;
+    gap: 14px;
+    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.1);
+    max-width: 100%;
+  }
+}
