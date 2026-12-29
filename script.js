@@ -554,6 +554,22 @@ function submitContestForm(e) {
   window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
   e.target.reset();
 }
+// 13. TOGGLE NAVBAR KE KIRI
+function toggleNavbar() {
+  const wrapper = document.querySelector(".nav-wrapper");
+  if (wrapper) wrapper.classList.toggle("open");
+}
+
+// Tutup navbar otomatis setelah salah satu link diklik
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll("#navLinks a").forEach((link) => {
+    link.addEventListener("click", () => {
+      const wrapper = document.querySelector(".nav-wrapper");
+      if (wrapper) wrapper.classList.remove("open");
+    });
+  });
+});
+
 
 document.addEventListener("DOMContentLoaded", () => {
   initContestPopup();
