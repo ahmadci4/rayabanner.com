@@ -15,15 +15,23 @@
     <div class="nav-brand">
       <img src="images/logo.png" alt="RAYA BANNER" class="logo-img">
     </div>
-    <nav class="nav-links">
-      <a href="#hero">Beranda</a>
-      <a href="#layanan">Layanan</a>
-      <a href="#layanan-lainnya">Lainnya</a>
-      <a href="#workshop">Workshop</a>
-      <a href="#lokasi">Lokasi</a>
-      <button type="button" class="btn-nav" onclick="openOrderModal('spanduk')">Pesan</button>
-    </nav>
+    <div class="nav-wrapper">
+      <nav class="nav-links" id="navLinks">
+        <a href="#hero">Beranda</a>
+        <a href="#layanan">Layanan</a>
+        <a href="#layanan-lainnya">Lainnya</a>
+        <a href="#workshop">Workshop</a>
+        <a href="#lokasi">Lokasi</a>
+        <button type="button" class="btn-nav" onclick="openOrderModal('spanduk')">Pesan</button>
+      </nav>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Menu Navigasi" onclick="toggleNavbar()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
   </header>
+
 
   <!-- 1. HERO SECTION -->
   <section id="hero" class="hero-section theme-blue">
