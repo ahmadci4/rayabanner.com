@@ -67,7 +67,28 @@ const PRINT_CATEGORIES = [
     label: "Spanduk Hari Besar",
     cover: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_600/v1798513803/Gemini_Generated_Image_5_rlpvpf.jpg",
     service: "spanduk",
-    examples: []
+    examples: [
+      {
+        title: "Spanduk Selamat Hari Guru",
+        src: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_800/v1798601856/Gemini_Generated_Image_15_yyxnvm.jpg"
+      },
+      {
+        title: "Spanduk Dirgahayu RI Ke-81",
+        src: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_800/v1798601845/Gemini_Generated_Image_16_xy6ryw.jpg"
+      },
+      {
+        title: "Spanduk Hari Santri Nasional 2026",
+        src: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_800/v1798601850/Gemini_Generated_Image_17_wsikjr.jpg"
+      },
+      {
+        title: "Spanduk Hari Lahir Pancasila",
+        src: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_800/v1798601844/Gemini_Generated_Image_18_jyurnj.jpg"
+      },
+      {
+        title: "Spanduk Idul Fitri 1 Syawal 1446 H",
+        src: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_800/v1798601841/Gemini_Generated_Image_19_xuyakv.jpg"
+      }
+    ]
   },
   {
     id: "spanduk-pemilu",
@@ -158,7 +179,28 @@ const PRINT_CATEGORIES = [
     label: "Stand Banner",
     cover: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_600/v1798515205/Gemini_Generated_Image_13_bduoln.jpg",
     service: "stand-banner",
-    examples: []
+    examples: [
+      {
+        title: "Stand Banner Chicken Burger",
+        src: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_800/v1798601840/Gemini_Generated_Image_20_igm2ca.jpg"
+      },
+      {
+        title: "Stand Banner Travel Wisata",
+        src: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_800/v1798601838/Gemini_Generated_Image_21_aemsfj.jpg"
+      },
+      {
+        title: "Stand Banner AgriNova Palm' Or",
+        src: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_800/v1798601844/Gemini_Generated_Image_22_r7hxky.jpg"
+      },
+      {
+        title: "Stand Banner Zizy Fresh",
+        src: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_800/v1798601837/Gemini_Generated_Image_23_j554mi.jpg"
+      },
+      {
+        title: "Stand Banner Delicious Pizza",
+        src: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_800/v1798601836/Gemini_Generated_Image_24_lqhlpu.jpg"
+      }
+    ]
   }
 ];
 
