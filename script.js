@@ -4,7 +4,7 @@
 
 const WHATSAPP_NUMBER = "6285956684081";
 
-// 1. DAFTAR KATEGORI & CONTOH DESAIN (Cloudinary Direct + Auto Optimize)
+// 1. DAFTAR KATEGORI & CONTOH DESAIN (KHUSUS CETAK — Cloudinary Direct + Auto Optimize)
 const PRINT_CATEGORIES = [
   {
     id: "spanduk-umkm",
@@ -74,55 +74,90 @@ const PRINT_CATEGORIES = [
     label: "Spanduk Pemilu",
     cover: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_600/v1798513809/Gemini_Generated_Image_6_amh1o9.jpg",
     service: "baliho",
-    examples: []
+    examples: [
+      {
+        title: "Desain Spanduk Pemilu #1",
+        src: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_800/v1798599495/pemilu_kpjtby.jpg"
+      },
+      {
+        title: "Desain Spanduk Pemilu #2",
+        src: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_800/v1798599512/pemilu2_yv2c4u.jpg"
+      },
+      {
+        title: "Desain Spanduk Pemilu #3",
+        src: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_800/v1798599493/pemilu3_ae4cdx.jpg"
+      },
+      {
+        title: "Desain Spanduk Pemilu #4",
+        src: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_800/v1798599491/pemilu4_dharwy.jpg"
+      },
+      {
+        title: "Desain Spanduk Pemilu #5",
+        src: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_800/v1798599494/pemilu5_swwd0x.jpg"
+      }
+    ]
   },
   {
     id: "spanduk-lainnya",
     label: "Spanduk Lainnya",
     cover: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_600/v1798513785/Gemini_Generated_Image_7_xwspk4.jpg",
     service: "spanduk",
-    examples: []
+    examples: [
+      {
+        title: "Desain Spanduk Lainnya #1",
+        src: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_800/v1798598978/lainnya1_ezgvhd.jpg"
+      },
+      {
+        title: "Desain Spanduk Lainnya #2",
+        src: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_800/v1798598978/lainnya2_roypzs.jpg"
+      },
+      {
+        title: "Desain Spanduk Lainnya #3",
+        src: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_800/v1798598978/lainnya3_wt4wue.jpg"
+      },
+      {
+        title: "Desain Spanduk Lainnya #4",
+        src: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_800/v1798598976/lainnya4_fzodsj.jpg"
+      },
+      {
+        title: "Desain Spanduk Lainnya #5",
+        src: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_800/v1798598992/lainnya5_o55p2f.jpg"
+      }
+    ]
   },
   {
     id: "baliho",
     label: "Baliho",
     cover: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_600/v1798513796/Gemini_Generated_Image_8_z90dcs.jpg",
     service: "baliho",
-    examples: []
+    examples: [
+      {
+        title: "Desain Baliho #1",
+        src: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_800/v1798599386/baliho1_dbmkvu.jpg"
+      },
+      {
+        title: "Desain Baliho #2",
+        src: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_800/v1798599396/baliho2_nqa0fy.jpg"
+      },
+      {
+        title: "Desain Baliho #3",
+        src: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_800/v1798599386/baliho3_ysoqyl.jpg"
+      },
+      {
+        title: "Desain Baliho #4",
+        src: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_800/v1798599396/baliho4_qsyq8e.jpg"
+      },
+      {
+        title: "Desain Baliho #5",
+        src: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_800/v1798599391/baliho5_bggtru.jpg"
+      }
+    ]
   },
   {
     id: "stand-banner",
     label: "Stand Banner",
     cover: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_600/v1798515205/Gemini_Generated_Image_13_bduoln.jpg",
     service: "stand-banner",
-    examples: []
-  },
-  {
-    id: "website",
-    label: "Website & Web App",
-    cover: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_600/v1798514399/Gemini_Generated_Image_11_usz4lg.jpg",
-    service: "web-app",
-    examples: []
-  },
-  {
-    id: "npwp",
-    label: "Jasa NPWP",
-    cover: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_600/v1798513797/Gemini_Generated_Image_12_zq1xzb.jpg",
-    service: "npwp",
-    examples: []
-  },
-  {
-    id: "nib",
-    label: "Jasa NIB",
-    cover: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_600/v1798513788/Gemini_Generated_Image_10_w9z72i.jpg",
-    service: "nib",
-    examples: []
-  },
-  {
-    id: "proposal",
-    label: "Jasa Proposal",
-    cover: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_600/v1798513785/Gemini_Generated_Image_9_gqdms5.jpg",
-    service: "proposal",
     examples: []
   }
 ];
@@ -517,6 +552,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initReveal();
   calculatePrice();
 });
+
 // 11. POP-UP POSTER LOMBA (Muncul 7 detik setelah dibuka, 1x per sesi)
 function closeContestPopup() {
   const popup = document.getElementById("contestPopup");
@@ -554,6 +590,7 @@ function submitContestForm(e) {
   window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
   e.target.reset();
 }
+
 // 13. TOGGLE NAVBAR KE KIRI
 function toggleNavbar() {
   const wrapper = document.querySelector(".nav-wrapper");
@@ -570,10 +607,10 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 
-
 document.addEventListener("DOMContentLoaded", () => {
   initContestPopup();
 });
+
 // 14. DUKUNGAN TOMBOL "BACK" DI HP (Tutup Modal, Bukan Keluar Website)
 function pushModalHistory(modalName) {
   if (history.state?.rbModal !== modalName) {
@@ -637,6 +674,7 @@ window.addEventListener("popstate", () => {
     return;
   }
 });
+
 // 15. SWIPE KIRI/KANAN DI HP UNTUK COVERFLOW GALLERY
 function initCoverflowSwipe() {
   const stage = document.getElementById("coverflowStage");
