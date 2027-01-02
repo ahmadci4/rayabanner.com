@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jasa Pembuatan Website — RAYA BANNER</title>
+  <meta name="description" content="Portofolio dan kategori jasa pembuatan website profesional oleh RAYA BANNER. Mulai dari website toko online, wisata, undangan digital, desa, hingga profil perusahaan." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ================================================================
+       RAYA BANNER — WEBSITE.HTML (Self-contained Styles)
+       ================================================================ */
+    :root {
+      --bg-dark: #070b14;
+      --bg-surface: #0e1626;
+      --card-bg: #111b2e;
+      --text-main: #f4f7fb;
+      --text-muted: #9fb0c9;
+      --accent: #ff6b1a;
+      --accent-hover: #ff823d;
+      --primary: #2563eb;
+      --primary-glow: rgba(37, 99, 235, 0.35);
+      --hero-grad-1: #0b1e4b;
+      --hero-grad-2: #070b14;
+      --border: rgba(255, 255, 255, 0.1);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --shadow-card: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    body.theme-blue {
+      --primary: #2563eb;
+      --primary-glow: rgba(37, 99, 235, 0.38);
+      --hero-grad-1: #0d2b6b;
+      --accent: #ff6b1a;
+    }
+
+    body.theme-darkblue {
+      --primary: #3b82f6;
+      --primary-glow: rgba(30, 64, 175, 0.42);
+      --hero-grad-1: #09152e;
+      --accent: #f97316;
+    }
+
+    body.theme-orange {
+      --primary: #ea580c;
+      --primary-glow: rgba(234, 88, 12, 0.36);
+      --hero-grad-1: #4a1c06;
+      --accent: #ffb020;
+    }
+
+    body.theme-violet {
+      --primary: #7c3aed;
+      --primary-glow: rgba(124, 58, 237, 0.4);
+      --hero-grad-1: #23104c;
+      --accent: #ff6b1a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ---------------- NAVBAR ---------------- */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(7, 11, 20, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 16px;
+    }
+
+    .brand-logo {
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: 0.04em;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      white-space: nowrap;
+    }
+
+    .brand-logo .dot {
+      color: var(--accent);
+      font-size: 1.6rem;
+      line-height: 0.8;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-links a.active {
+      color: #fff;
+      background: var(--primary);
+      box-shadow: 0 0 18px var(--primary-glow);
+    }
+
+    .nav-cta {
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff !important;
+      font-weight: 700 !important;
+      font-size: 0.88rem;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .nav-cta:hover {
+      background: var(--accent-hover) !important;
+      transform: translateY(-1px);
+    }
+
+    .nav-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      color: #fff;
+      font-size: 1.3rem;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ---------------- HERO SECTION ---------------- */
+    .hero {
+      position: relative;
+      padding: 72px 0 56px;
+      background: radial-gradient(circle at 20% 20%, var(--hero-grad-1), var(--hero-grad-2) 68%);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+      transition: background 0.45s ease;
+    }
+
+    .hero-watermark {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(6rem, 22vw, 18rem);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.032);
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #dbeafe;
+      margin-bottom: 18px;
+    }
+
+    .hero-badge .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    .hero h1 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(2rem, 5vw, 3.35rem);
+      line-height: 1.12;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: clamp(0.96rem, 1.8vw, 1.08rem);
+      max-width: 650px;
+      margin-bottom: 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.94rem;
+      box-shadow: 0 10px 26px rgba(255, 107, 26, 0.32);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.94rem;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.15);
+      transform: translateY(-2px);
+    }
+
+    /* Theme Swatches (Selaras dengan index.html) */
+    .swatch-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+    }
+
+    .swatch-bar span {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-right: 4px;
+    }
+
+    .swatch {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .swatch.active,
+    .swatch:hover {
+      transform: scale(1.16);
+      border-color: #fff;
+    }
+
+    .sw-blue { background: #2563eb; }
+    .sw-darkblue { background: #1e3a8a; }
+    .sw-orange { background: #ea580c; }
+    .sw-violet { background: #7c3aed; }
+
+    /* ---------------- SECTION FILTER & STATS ---------------- */
+    .catalog-section {
+      padding: 58px 0 76px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 26px;
+    }
+
+    .section-head h2 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      max-width: 560px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+
+    .pill-btn {
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      transition: all 0.2s ease;
+    }
+
+    .pill-btn:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.11);
+    }
+
+    .pill-btn.active {
+      color: #fff;
+      background: var(--primary);
+      border-color: var(--primary);
+      box-shadow: 0 6px 18px var(--primary-glow);
+    }
+
+    /* ---------------- CATEGORY CARDS GRID ---------------- */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+      gap: 22px;
+    }
+
+    .cat-card {
+      position: relative;
+      min-height: 290px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 24px;
+      cursor: pointer;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .cat-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(255, 107, 26, 0.6);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55);
+    }
+
+    .cat-card-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      transition: transform 0.55s ease;
+      z-index: 0;
+    }
+
+    .cat-card:hover .cat-card-bg {
+      transform: scale(1.07);
+    }
+
+    .cat-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(7, 11, 20, 0.18) 0%,
+        rgba(7, 11, 20, 0.58) 46%,
+        rgba(7, 11, 20, 0.95) 100%
+      );
+      z-index: 1;
+    }
+
+    .cat-card-top {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      right: 18px;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .cat-tag {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      background: rgba(15, 23, 42, 0.76);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(8px);
+      color: #f8fafc;
+    }
+
+    .cat-count {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: rgba(255, 107, 26, 0.9);
+      color: #fff;
+    }
+
+    .cat-card-body {
+      position: relative;
+      z-index: 2;
+    }
+
+    .cat-card-body h3 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.38rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+
+    .cat-card-body p {
+      font-size: 0.89rem;
+      color: #cbd5e1;
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    .cat-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .cat-domain-hint {
+      font-size: 0.79rem;
+      color: #93c5fd;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cat-cta-arrow {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .cat-card:hover .cat-cta-arrow {
+      color: var(--accent);
+      transform: translateX(3px);
+    }
+
+    /* ---------------- CTA BOTTOM ---------------- */
+    .cta-box {
+      margin-top: 64px;
+      padding: 40px 32px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.22), rgba(255, 107, 26, 0.16));
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .cta-box h3 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(1.3rem, 2.6vw, 1.75rem);
+      margin-bottom: 6px;
+    }
+
+    .cta-box p {
+      color: #cbd5e1;
+      max-width: 580px;
+      font-size: 0.94rem;
+    }
+
+    /* ---------------- MODAL DAFTAR WEBSITE ---------------- */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(4, 7, 15, 0.82);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 780px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #0d1526;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 24px;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.7);
+      animation: modalPop 0.24s ease;
+    }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-hero {
+      position: relative;
+      padding: 32px 26px 24px;
+      background-size: cover;
+      background-position: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7, 11, 20, 0.55), rgba(13, 21, 38, 0.96));
+    }
+
+    .modal-hero-content {
+      position: relative;
+      z-index: 1;
+      padding-right: 44px;
+    }
+
+    .modal-hero h3 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.65rem;
+      margin: 8px 0 6px;
+    }
+
+    .modal-hero p {
+      color: #cbd5e1;
+      font-size: 0.92rem;
+      max-width: 620px;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      z-index: 2;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(7, 11, 20, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      font-size: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease;
+    }
+
+    .modal-close:hover {
+      background: var(--accent);
+    }
+
+    .modal-body {
+      padding: 22px 26px 28px;
+    }
+
+    .modal-list-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .site-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .site-item {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.22s ease;
+    }
+
+    .site-item:hover {
+      background: rgba(37, 99, 235, 0.12);
+      border-color: rgba(96, 165, 250, 0.45);
+      transform: translateX(4px);
+    }
+
+    .site-item-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .site-title {
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .site-domain {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(37, 99, 235, 0.2);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #93c5fd;
+    }
+
+    .site-badge-temp {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fcd34d;
+      font-size: 0.7rem;
+      font-weight: 700;
+      margin-left: 6px;
+    }
+
+    .site-desc {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      line-height: 1.55;
+    }
+
+    .site-features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .site-chip {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      font-size: 0.75rem;
+      color: #cbd5e1;
+    }
+
+    .site-visit {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
+    .modal-footer {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-footer p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    /* ---------------- FOOTER ---------------- */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    /* ---------------- REVEAL ---------------- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ---------------- RESPONSIVE ---------------- */
+    @media (max-width: 780px) {
+      .nav-toggle {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        position: fixed;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: #0a1120;
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        padding: 16px 20px 22px;
+        display: none;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        width: 100%;
+        text-align: center;
+      }
+
+      .cta-box {
+        padding: 28px 22px;
+      }
+
+      .modal-body {
+        padding: 18px 18px 24px;
+      }
+    }
+  </style>
+</head>
+<body class="theme-blue">
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="/" class="brand-logo">RAYA BANNER<span class="dot">.</span></a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Buka menu">☰</button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="/">Beranda</a></li>
+        <li><a href="/#katalog">Katalog Cetak</a></li>
+        <li><a href="/website" class="active" id="navWebsiteLink">Pembuatan Website</a></li>
+        <li><a href="https://wa.me/6285956684081?text=Halo%20RAYA%20BANNER%2C%20saya%20mau%20konsultasi%20pembuatan%20website." target="_blank" rel="noopener noreferrer" class="nav-cta">Konsultasi WA</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-watermark" id="heroWatermark">WEB</div>
+    <div class="container hero-grid">
+      <div class="hero-badge">
+        <span class="pulse-dot"></span>
+        Solusi Digital &amp; Pembuatan Website — Mulai Rp1.000.000
+      </div>
+
+      <h1>Bangun <span>Website Profesional</span> yang Siap Mendatangkan Pelanggan</h1>
+
+      <p>
+        Pilih kategori website sesuai kebutuhan usaha, komunitas, wisata, hingga instansi Anda.
+        Klik setiap kartu untuk melihat daftar website yang sudah dibangun beserta fitur dan link langsungnya.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#kategori-website" class="btn-primary">Jelajahi Kategori Website ↓</a>
+        <a href="https://wa.me/6285956684081?text=Halo%20RAYA%20BANNER%2C%20saya%20ingin%20membuat%20website.%20Boleh%20konsultasi%20paket%20dan%20harganya%3F" target="_blank" rel="noopener noreferrer" class="btn-secondary">Pesan via WhatsApp</a>
+      </div>
+
+      <div class="swatch-bar" aria-label="Pilih tema warna halaman">
+        <span>Tema:</span>
+        <button class="swatch sw-blue active" data-theme="theme-blue" title="Biru Utama" type="button"></button>
+        <button class="swatch sw-darkblue" data-theme="theme-darkblue" title="Biru Gelap" type="button"></button>
+        <button class="swatch sw-orange" data-theme="theme-orange" title="Oranye" type="button"></button>
+        <button class="swatch sw-violet" data-theme="theme-violet" title="Ungu" type="button"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- KATEGORI & PORTAL WEBSITE -->
+  <main class="catalog-section" id="kategori-website">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Kategori Website</h2>
+          <p>Klik salah satu jenis website di bawah untuk membuka daftar domain contoh yang sudah jadi, deskripsi singkat, dan tombol menuju websitenya langsung.</p>
+        </div>
+      </div>
+
+      <!-- Filter Pills -->
+      <div class="pill-row" id="filterPills"></div>
+
+      <!-- Grid Cards -->
+      <div class="cards-grid" id="cardsGrid"></div>
+
+      <!-- CTA Box -->
+      <div class="cta-box reveal">
+        <div>
+          <h3>Punya ide website di luar kategori di atas?</h3>
+          <p>Kami melayani pembuatan website custom sesuai alur bisnis Anda — mulai dari landing page promosi, sistem reservasi, katalog UMKM, hingga aplikasi berbasis web. Konsultasi gratis lewat WhatsApp.</p>
+        </div>
+        <a href="https://wa.me/6285956684081?text=Halo%20RAYA%20BANNER%2C%20saya%20mau%20pesan%20pembuatan%20website%20custom." target="_blank" rel="noopener noreferrer" class="btn-primary">Chat Admin 0859-5668-4081</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- MODAL DAFTAR WEBSITE -->
+  <div class="modal-backdrop" id="categoryModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <div class="modal-hero" id="modalHero">
+        <button class="modal-close" id="modalCloseBtn" type="button" aria-label="Tutup">&times;</button>
+        <div class="modal-hero-content">
+          <span class="cat-tag" id="modalTag">Kategori</span>
+          <h3 id="modalTitle">Nama Kategori</h3>
+          <p id="modalDesc">Deskripsi kategori</p>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-list-label" id="modalListLabel">Daftar Website yang Sudah Dibuat</div>
+        <div class="site-list" id="siteList"></div>
+
+        <div class="modal-footer">
+          <p>Tertarik membuat website dengan model seperti di atas?</p>
+          <a id="modalWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary">Pesan Jenis Ini</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      &copy; <span id="yearNow"></span> <strong>RAYA BANNER</strong> — Cetak Kreatif &amp; Solusi Digital. WhatsApp: 0859-5668-4081.
+    </div>
+  </footer>
+
+  <script>
+    /* ================================================================
+       1. RAPIIKAN URL MENJADI rayabanner.com/website (tanpa .html)
+       ================================================================ */
+    (function cleanUrlToSlug() {
+      if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+        if (window.location.pathname.endsWith("/website.html")) {
+          const cleanPath = window.location.pathname.replace(/\/website\.html$/, "/website");
+          window.history.replaceState(null, "", cleanPath + window.location.search + window.location.hash);
+        }
+      }
+    })();
+
+    const WHATSAPP_NUMBER = "6285956684081";
+
+    /* ================================================================
+       2. DATA KATEGORI WEBSITE & DAFTAR DOMAIN
+          - Ganti `bgImage` dengan URL Cloudinary (dsup83qpv) hasil upload
+            9 gambar background yang baru dibuat.
+          - Ganti domain/URL bertanda `isPlaceholder: true` dengan daftar
+            domain asli dari screenshot Anda.
+       ================================================================ */
+    const WEB_CATEGORIES = [
+      {
+        id: "toko-online",
+        label: "Toko Online & E-Commerce",
+        shortLabel: "Toko Online",
+        group: "bisnis",
+        bgImage: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_800/GANTI_GAMBAR_TOKO_ONLINE.jpg",
+        fallbackGrad: "linear-gradient(135deg, #0b2447, #1d4ed8 55%, #ea580c)",
+        description:
+          "Website katalog dan transaksi digital yang buka 24 jam penuh. Dilengkapi keranjang belanja, etalase rapi, checkout WhatsApp atau pembayaran otomatis, serta optimasi kecepatan tinggi di HP agar pembeli langsung check-out tanpa ribet.",
+        websites: [
+          {
+            name: "Semeton Web Store",
+            domain: "semetonweb.store",
+            url: "https://semetonweb.store",
+            isPlaceholder: false,
+            description:
+              "Platform toko digital dan etalase layanan web yang dirancang ringan, responsif, dan mudah diakses pelanggan untuk melihat paket produk, harga, hingga pemesanan langsung.",
+            features: ["Etalase Digital", "Responsif HP", "Order Cepat WA"]
+          }
+          // Tambahkan domain toko online lain dari screenshot Anda di sini dengan koma di atas
+        ]
+      },
+      {
+        id: "wisata-travel",
+        label: "Wisata, Travel & Trekking",
+        shortLabel: "Wisata & Travel",
+        group: "bisnis",
+        bgImage: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_800/GANTI_GAMBAR_WISATA.jpg",
+        fallbackGrad: "linear-gradient(135deg, #0f172a, #1e3a5f 55%, #c2410c)",
+        description:
+          "Dirancang khusus untuk operator tur, paket trekking, sewa kendaraan, dan destinasi lokal. Menampilkan galeri memukau, rincian itinerary jelas, estimasi harga transparan, serta tombol booking instan bagi wisatawan lokal maupun mancanegara.",
+        websites: [
+          {
+            name: "Contoh Operator Trekking / Wisata",
+            domain: "contoh-wisata.com",
+            url: "https://contoh-wisata.com",
+            isPlaceholder: true,
+            description:
+              "Slot sementara untuk domain wisata/travel dari screenshot Anda. Ideal untuk menampilkan paket tur harian, trekking gunung, galeri foto, dan pemesanan langsung lewat WhatsApp.",
+            features: ["Itinerary Lengkap", "Multi-Bahasa Ready", "Booking WA"]
+          }
+        ]
+      },
+      {
+        id: "undangan-digital",
+        label: "Undangan Digital & Acara",
+        shortLabel: "Undangan Digital",
+        group: "layanan",
+        bgImage: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_800/GANTI_GAMBAR_UNDANGAN.jpg",
+        fallbackGrad: "linear-gradient(135deg, #111827, #374151 60%, #78350f)",
+        description:
+          "Solusi undangan modern yang elegan, hemat biaya cetak, dan mudah dibagikan lewat WhatsApp. Lengkap dengan nama tamu personal, hitung mundur acara, integrasi peta Google Maps, galeri pre-wedding, RSVP kehadiran, dan amplop digital.",
+        websites: [
+          {
+            name: "Contoh Portal Undangan Digital",
+            domain: "contoh-undangan.com",
+            url: "https://contoh-undangan.com",
+            isPlaceholder: true,
+            description:
+              "Slot sementara untuk domain undangan digital dari screenshot Anda. Siap untuk pernikahan, khitanan, syukuran, hingga acara formal dengan desain eksklusif dan musik latar.",
+            features: ["Nama Tamu Personal", "Peta Lokasi", "RSVP & Ucapan"]
+          }
+        ]
+      },
+      {
+        id: "desa-organisasi",
+        label: "Desa, Komunitas & Organisasi",
+        shortLabel: "Desa & Organisasi",
+        group: "instansi",
+        bgImage: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_800/GANTI_GAMBAR_DESA.jpg",
+        fallbackGrad: "linear-gradient(135deg, #06281e, #14532d 55%, #0f172a)",
+        description:
+          "Wadah informasi resmi dan transparan bagi pemerintahan desa, karang taruna, komunitas sosial, maupun lembaga kemasyarakatan. Memudahkan publikasi berita kegiatan, profil pengurus, galeri program, serta layanan surat atau pengaduan online.",
+        websites: [
+          {
+            name: "Contoh Website Desa / Komunitas",
+            domain: "contoh-desa.id",
+            url: "https://contoh-desa.id",
+            isPlaceholder: true,
+            description:
+              "Slot sementara untuk domain organisasi/desa dari screenshot Anda. Menyajikan transparansi program, berita terkini, struktur organisasi, dan direktori potensi lokal.",
+            features: ["Portal Berita", "Profil & Struktur", "Info Layanan"]
+          }
+        ]
+      },
+      {
+        id: "event-olahraga",
+        label: "Event, Turnamen & Olahraga",
+        shortLabel: "Event & Olahraga",
+        group: "instansi",
+        bgImage: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_800/GANTI_GAMBAR_EVENT.jpg",
+        fallbackGrad: "linear-gradient(135deg, #0b1120, #1d4ed8 50%, #9a3412)",
+        description:
+          "Portal khusus untuk pendaftaran lomba, turnamen olahraga, konser, seminar, atau festival daerah. Mendukung jadwal pertandingan, bagan skor, form registrasi peserta online, informasi sponsor, hingga pengumuman pemenang secara real-time.",
+        websites: [
+          {
+            name: "Contoh Portal Event / Turnamen",
+            domain: "contoh-event.com",
+            url: "https://contoh-event.com",
+            isPlaceholder: true,
+            description:
+              "Slot sementara untuk domain event/olahraga dari screenshot Anda. Memudahkan panitia menerima pendaftaran peserta, membagikan jadwal acara, dan mengunggah dokumentasi.",
+            features: ["Registrasi Online", "Jadwal & Klasemen", "Info Sponsor"]
+          }
+        ]
+      },
+      {
+        id: "company-profile",
+        label: "Company Profile & Portofolio",
+        shortLabel: "Company Profile",
+        group: "bisnis",
+        bgImage: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_800/GANTI_GAMBAR_COMPANY.jpg",
+        fallbackGrad: "linear-gradient(135deg, #0f172a, #312e81 55%, #1e293b)",
+        description:
+          "Kartu nama digital kelas profesional untuk perusahaan, kontraktor, konsultan, agensi kreatif, dan pekerja lepas. Membangun kepercayaan calon klien sejak detik pertama lewat tampilan bersih, daftar layanan jelas, dan portofolio terkurasi.",
+        websites: [
+          {
+            name: "Contoh Profil Usaha / Studio Kreatif",
+            domain: "rayabanner.com",
+            url: "https://rayabanner.com",
+            isPlaceholder: false,
+            description:
+              "Website utama RAYA BANNER yang menggabungkan showcase katalog desain interaktif, kalkulator estimasi harga otomatis, promo terjadwal, dan pemesanan langsung ke WhatsApp.",
+            features: ["Desain Interaktif", "Kalkulator Harga", "Optimasi Mobile"]
+          }
+        ]
+      },
+      {
+        id: "kuliner-umkm",
+        label: "Kuliner, Kafe & UMKM",
+        shortLabel: "Kuliner & UMKM",
+        group: "bisnis",
+        bgImage: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_800/GANTI_GAMBAR_KULINER.jpg",
+        fallbackGrad: "linear-gradient(135deg, #1c1917, #78350f 55%, #0c0a09)",
+        description:
+          "Website menu digital yang menggugah selera untuk kedai kopi, rumah makan, katering, bakery, dan usaha lokal. Pelanggan dapat menelusuri daftar menu beserta foto dan harga, mengecek jam buka, lokasi peta, lalu memesan antar langsung lewat WhatsApp.",
+        websites: [
+          {
+            name: "Contoh Website Kafe & Kuliner",
+            domain: "contoh-kuliner.com",
+            url: "https://contoh-kuliner.com",
+            isPlaceholder: true,
+            description:
+              "Slot contoh untuk jenis website kuliner/UMKM. Dilengkapi daftar menu favorit, kategori makanan & minuman, promo paket hemat, dan tombol pesan antar cepat.",
+            features: ["Menu Digital", "Peta Google Maps", "Pesan Antar WA"]
+          }
+        ]
+      },
+      {
+        id: "pendidikan-kursus",
+        label: "Pendidikan, Sekolah & Kursus",
+        shortLabel: "Pendidikan",
+        group: "instansi",
+        bgImage: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_800/GANTI_GAMBAR_PENDIDIKAN.jpg",
+        fallbackGrad: "linear-gradient(135deg, #0b1930, #1e3a8a 55%, #b45309)",
+        description:
+          "Media informasi akademik untuk sekolah, pesantren, lembaga kursus, bimbel, dan pelatihan keterampilan. Memuat profil lembaga, daftar program belajar, info pendaftaran siswa baru (PPDB), pengumuman resmi, dan galeri prestasi.",
+        websites: [
+          {
+            name: "Contoh Website Sekolah / Lembaga Kursus",
+            domain: "contoh-pendidikan.sch.id",
+            url: "https://contoh-pendidikan.sch.id",
+            isPlaceholder: true,
+            description:
+              "Slot contoh untuk website instansi pendidikan atau kelas kursus. Memudahkan orang tua dan calon siswa mendapatkan info biaya, jadwal kelas, dan formulir pendaftaran.",
+            features: ["Info PPDB Online", "Agenda & Berita", "Profil Pengajar"]
+          }
+        ]
+      },
+      {
+        id: "villa-properti",
+        label: "Villa, Penginapan & Properti",
+        shortLabel: "Villa & Properti",
+        group: "layanan",
+        bgImage: "https://res.cloudinary.com/dsup83qpv/image/upload/f_auto,q_auto,w_800/GANTI_GAMBAR_VILLA.jpg",
+        fallbackGrad: "linear-gradient(135deg, #082f49, #0c4a6e 55%, #1e293b)",
+        description:
+          "Website elegan berfokus visual untuk villa, homestay, hotel butik, maupun agen properti. Menonjolkan foto arsitektur beresolusi tinggi, fasilitas kamar, denah lokasi strategis, hingga sistem pemesanan langsung tanpa potongan komisi aplikasi pihak ketiga.",
+        websites: [
+          {
+            name: "Contoh Website Villa & Properti",
+            domain: "contoh-villa.com",
+            url: "https://contoh-villa.com",
+            isPlaceholder: true,
+            description:
+              "Slot contoh untuk website penginapan atau listing properti. Membantu pemilik menerima reservasi langsung dari tamu maupun calon pembeli melalui halaman yang rapi dan tepercaya.",
+            features: ["Galeri Resolusi Tinggi", "Info Fasilitas", "Direct Booking"]
+          }
+        ]
+      }
+    ];
+
+    const FILTER_TABS = [
+      { id: "all", label: "Semua Kategori" },
+      { id: "bisnis", label: "Bisnis & UMKM" },
+      { id: "instansi", label: "Instansi & Event" },
+      { id: "layanan", label: "Properti & Undangan" }
+    ];
+
+    let currentFilter = "all";
+
+    /* ================================================================
+       3. RENDER FILTER PILLS & KARTU KATEGORI
+       ================================================================ */
+    const filterPillsEl = document.getElementById("filterPills");
+    const cardsGridEl = document.getElementById("cardsGrid");
+
+    function renderFilters() {
+      filterPillsEl.innerHTML = "";
+      FILTER_TABS.forEach((tab) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pill-btn" + (tab.id === currentFilter ? " active" : "");
+        btn.textContent = tab.label;
+        btn.addEventListener("click", () => {
+          currentFilter = tab.id;
+          renderFilters();
+          renderCards();
+        });
+        filterPillsEl.appendChild(btn);
+      });
+    }
+
+    function renderCards() {
+      cardsGridEl.innerHTML = "";
+      const list = currentFilter === "all"
+        ? WEB_CATEGORIES
+        : WEB_CATEGORIES.filter((c) => c.group === currentFilter);
+
+      list.forEach((cat) => {
+        const card = document.createElement("article");
+        card.className = "cat-card reveal";
+        card.setAttribute("tabindex", "0");
+        card.setAttribute("role", "button");
+        card.setAttribute("aria-label", `Lihat daftar website kategori ${cat.label}`);
+
+        const totalSites = cat.websites.length;
+        const sampleDomain = cat.websites[0]?.domain || "";
+
+        card.innerHTML = `
+          <div class="cat-card-bg" style="background-image: url('${cat.bgImage}'), ${cat.fallbackGrad};"></div>
+          <div class="cat-card-overlay"></div>
+          <div class="cat-card-top">
+            <span class="cat-tag">${cat.shortLabel}</span>
+            <span class="cat-count">${totalSites} Website</span>
+          </div>
+          <div class="cat-card-body">
+            <h3>${cat.label}</h3>
+            <p>${cat.description}</p>
+            <div class="cat-card-footer">
+              <span class="cat-domain-hint">${sampleDomain ? "Contoh: " + sampleDomain : "Siap diisi domain"}</span>
+              <span class="cat-cta-arrow">Lihat Daftar →</span>
+            </div>
+          </div>
+        `;
+
+        card.addEventListener("click", () => openCategoryModal(cat));
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openCategoryModal(cat);
+          }
+        });
+
+        cardsGridEl.appendChild(card);
+      });
+
+      initReveal();
+    }
+
+    /* ================================================================
+       4. MODAL DAFTAR WEBSITE (Klik Website -> Langsung ke Domain)
+       ================================================================ */
+    const modalBackdrop = document.getElementById("categoryModal");
+    const modalHero = document.getElementById("modalHero");
+    const modalTag = document.getElementById("modalTag");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalDesc = document.getElementById("modalDesc");
+    const modalListLabel = document.getElementById("modalListLabel");
+    const siteListEl = document.getElementById("siteList");
+    const modalWaBtn = document.getElementById("modalWaBtn");
+    const modalCloseBtn = document.getElementById("modalCloseBtn");
+
+    function openCategoryModal(cat) {
+      modalHero.style.backgroundImage = `url('${cat.bgImage}'), ${cat.fallbackGrad}`;
+      modalTag.textContent = cat.shortLabel;
+      modalTitle.textContent = cat.label;
+      modalDesc.textContent = cat.description;
+      modalListLabel.textContent = `Daftar Website — ${cat.label} (${cat.websites.length})`;
+
+      siteListEl.innerHTML = "";
+      cat.websites.forEach((site) => {
+        const link = document.createElement("a");
+        link.className = "site-item";
+        link.href = site.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+
+        const chipsHtml = (site.features || [])
+          .map((f) => `<span class="site-chip">${f}</span>`)
+          .join("");
+
+        const tempBadge = site.isPlaceholder
+          ? `<span class="site-badge-temp">Domain Sementara</span>`
+          : "";
+
+        link.innerHTML = `
+          <div class="site-item-head">
+            <div class="site-title">${site.name}${tempBadge}</div>
+            <span class="site-domain">${site.domain} ↗</span>
+          </div>
+          <p class="site-desc">${site.description}</p>
+          <div class="site-features">${chipsHtml}</div>
+          <span class="site-visit">Kunjungi Website →</span>
+        `;
+
+        siteListEl.appendChild(link);
+      });
+
+      const waMsg = `Halo *RAYA BANNER*, saya mau tanya paket pembuatan website kategori *${cat.label}*.`;
+      modalWaBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waMsg)}`;
+
+      modalBackdrop.classList.add("open");
+      document.body.style.overflow = "hidden";
+
+      if (window.history.state?.rbWebModal !== cat.id) {
+        window.history.pushState({ rbWebModal: cat.id }, "");
+      }
+    }
+
+    function closeCategoryModal() {
+      modalBackdrop.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    modalCloseBtn.addEventListener("click", closeCategoryModal);
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) closeCategoryModal();
+    });
+
+    window.addEventListener("popstate", () => {
+      if (modalBackdrop.classList.contains("open")) {
+        closeCategoryModal();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modalBackdrop.classList.contains("open")) {
+        closeCategoryModal();
+      }
+    });
+
+    /* ================================================================
+       5. THEME SWITCHER, NAVBAR & REVEAL
+       ================================================================ */
+    function initThemeSwatches() {
+      const swatches = document.querySelectorAll(".swatch");
+      swatches.forEach((sw) => {
+        sw.addEventListener("click", () => {
+          swatches.forEach((s) => s.classList.remove("active"));
+          sw.classList.add("active");
+          document.body.className = sw.dataset.theme;
+        });
+      });
+    }
+
+    function initNavbar() {
+      const toggle = document.getElementById("navToggle");
+      const links = document.getElementById("navLinks");
+      const navWebsiteLink = document.getElementById("navWebsiteLink");
+
+      if (toggle && links) {
+        toggle.addEventListener("click", () => links.classList.toggle("open"));
+        links.querySelectorAll("a").forEach((a) => {
+          a.addEventListener("click", () => links.classList.remove("open"));
+        });
+      }
+
+      // Saat klik menu Pembuatan Website di halaman ini, tetap di rayabanner.com/website tanpa reload
+      if (navWebsiteLink) {
+        navWebsiteLink.addEventListener("click", (e) => {
+          e.preventDefault();
+          closeCategoryModal();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      }
+    }
+
+    function initReveal() {
+      const items = document.querySelectorAll(".reveal");
+      if (!("IntersectionObserver" in window)) {
+        items.forEach((el) => el.classList.add("visible"));
+        return;
+      }
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+      items.forEach((el) => obs.observe(el));
+    }
+
+    /* ================================================================
+       6. INIT
+       ================================================================ */
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("yearNow").textContent = new Date().getFullYear();
+      initThemeSwatches();
+      initNavbar();
+      renderFilters();
+      renderCards();
+    });
+  </script>
+</body>
+</html>
